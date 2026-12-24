@@ -274,7 +274,7 @@ pre.code{
   vertical-align:middle;
 }
 
-@media print{ #doc{transform:none !important; margin-bottom:0 !important;} }
+@media print{ #doc{position:static !important; transform:none !important; width:auto !important} body{height:auto !important; position:static !important} }
 </style>
 
 
@@ -731,4 +731,38 @@ s2 = Student(<span class="tk-s">"Mona"</span>, <span class="tk-n">40</span>)
 </script>
 
 
-</body></html>
+<script id="fit-to-screen">
+(function(){
+  var W = 794;
+  function fit(){
+    var doc = document.getElementById('doc');
+    if (!doc) { return; }
+    var vw = document.documentElement.clientWidth || window.innerWidth || W;
+    var s = vw / W;
+    if (s >= 0.995) {
+      doc.style.position=''; doc.style.top=''; doc.style.left=''; doc.style.width='';
+      doc.style.transform=''; doc.style.transformOrigin='';
+      document.body.style.height=''; document.body.style.position='';
+      document.documentElement.style.overflowX=''; document.body.style.overflowX='';
+      return;
+    }
+    document.body.style.position = 'relative';
+    document.body.style.height = '0';
+    doc.style.position = 'absolute';
+    doc.style.top = '0';
+    doc.style.left = '0';
+    doc.style.width = W + 'px';
+    doc.style.transformOrigin = 'top left';
+    doc.style.transform = 'scale(' + s + ')';
+    var h = doc.scrollHeight || doc.offsetHeight || 0;
+    document.body.style.height = Math.ceil(h * s) + 'px';
+    document.documentElement.style.overflowX = 'hidden';
+    document.body.style.overflowX = 'hidden';
+  }
+  function later(){ setTimeout(fit,50); setTimeout(fit,300); setTimeout(fit,900); setTimeout(fit,2000); }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', later); } else { later(); }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit,250); });
+  try { new ResizeObserver(fit).observe(document.documentElement); } catch(e){}
+})();
+</script></body></html>
