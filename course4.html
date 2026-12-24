@@ -1844,69 +1844,194 @@
                     finalHtml = finalHtml.replace(/<head[^>]*>/i, `$&<base href="${basePath}">`);
                 }
 
-                // حقن نظام الزووم بالصابعين + فك قفل السكرول الأفقي وقت الزووم
+                // حقن نظام الزووم الحر (تكبير في مكان الصابعين + تحريك في كل الاتجاهات)
                 const zoomInjection = `
                     <style id="daheehZoomStyle">
-                        html.is-zoomed, html.is-zoomed body {
-                            overflow: auto !important;
-                            overflow-x: auto !important;
-                            -webkit-overflow-scrolling: touch !important;
-                            align-items: flex-start !important;
+                        html.daheeh-zoom-ready, html.daheeh-zoom-ready body {
+                            margin: 0 !important;
+                            padding: 0 !important;
+                            width: 100% !important;
+                            height: 100% !important;
+                            overflow: hidden !important;
                         }
-                        html.is-zoomed .page-wrapper {
-                            overflow: visible !important;
-                            justify-content: flex-start !important;
+                        #daheehZoomViewport {
+                            position: fixed;
+                            inset: 0;
+                            width: 100%;
+                            height: 100%;
+                            overflow: auto !important;
+                            -webkit-overflow-scrolling: touch;
+                            direction: ltr !important;
+                            touch-action: pan-x pan-y;
+                        }
+                        #daheehZoomSizer {
+                            position: relative;
+                            min-width: 100%;
+                            min-height: 100%;
+                        }
+                        #daheehZoomContent {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            transform-origin: 0 0;
+                            box-sizing: border-box;
                         }
                     </style>
                     <script>
                         (function() {
                             let currentZoom = 1;
                             let startDist = 0;
-                            let startZoom = 1;
+                            let startScale = 1;
+                            let anchorContentX = 0;
+                            let anchorContentY = 0;
+                            let vp, sizer, content;
+                            let baseW = 0;
 
-                            function applyZoom(val) {
-                                currentZoom = Math.min(3, Math.max(1, val));
-                                document.body.style.zoom = currentZoom;
-                                if (currentZoom > 1.02) {
-                                    document.documentElement.classList.add('is-zoomed');
-                                } else {
+                            function initZoomContainer() {
+                                if (document.getElementById('daheehZoomViewport')) return;
+
+                                const cs = window.getComputedStyle(document.body);
+                                vp = document.createElement('div');
+                                vp.id = 'daheehZoomViewport';
+                                vp.style.backgroundColor = cs.backgroundColor;
+
+                                sizer = document.createElement('div');
+                                sizer.id = 'daheehZoomSizer';
+
+                                content = document.createElement('div');
+                                content.id = 'daheehZoomContent';
+                                content.style.display = cs.display;
+                                content.style.flexDirection = cs.flexDirection;
+                                content.style.alignItems = cs.alignItems;
+                                content.style.paddingTop = cs.paddingTop;
+                                content.style.paddingBottom = cs.paddingBottom;
+                                content.style.paddingLeft = cs.paddingLeft;
+                                content.style.paddingRight = cs.paddingRight;
+                                content.style.direction = cs.direction || 'rtl';
+
+                                const nodes = Array.from(document.body.childNodes);
+                                nodes.forEach(function(node) {
+                                    if (node.nodeType === 1) {
+                                        const tag = node.tagName;
+                                        const id = node.id || '';
+                                        if (tag === 'SCRIPT' || tag === 'STYLE' || id === 'watermarkGrid' || id === 'antiScreenshotShield') {
+                                            return;
+                                        }
+                                    }
+                                    content.appendChild(node);
+                                });
+
+                                sizer.appendChild(content);
+                                vp.appendChild(sizer);
+                                document.body.insertBefore(vp, document.body.firstChild);
+                                document.documentElement.classList.add('daheeh-zoom-ready');
+
+                                updateBaseWidth();
+                                updateSizer();
+
+                                if (typeof ResizeObserver !== 'undefined') {
+                                    new ResizeObserver(updateSizer).observe(content);
+                                }
+                                window.addEventListener('resize', function() {
+                                    updateBaseWidth();
+                                    updateSizer();
+                                });
+
+                                vp.addEventListener('touchstart', onTouchStart, { passive: true });
+                                vp.addEventListener('touchmove', onTouchMove, { passive: false });
+                                vp.addEventListener('touchend', onTouchEnd, { passive: true });
+                                vp.addEventListener('touchcancel', onTouchEnd, { passive: true });
+                            }
+
+                            function updateBaseWidth() {
+                                if (!vp || !content) return;
+                                baseW = vp.clientWidth || window.innerWidth;
+                                content.style.width = baseW + 'px';
+                            }
+
+                            function updateSizer() {
+                                if (!sizer || !content) return;
+                                const h = content.offsetHeight || content.scrollHeight;
+                                sizer.style.width = Math.ceil(baseW * currentZoom) + 'px';
+                                sizer.style.height = Math.ceil(h * currentZoom) + 'px';
+                            }
+
+                            function setZoomAtPoint(newZoom, cX, cY, screenX, screenY) {
+                                if (!vp || !sizer || !content) return;
+                                currentZoom = Math.min(3.5, Math.max(1, newZoom));
+                                if (currentZoom <= 1.02) {
                                     currentZoom = 1;
-                                    document.body.style.zoom = 1;
-                                    document.documentElement.classList.remove('is-zoomed');
+                                    content.style.transform = 'none';
+                                } else {
+                                    content.style.transform = 'scale(' + currentZoom + ')';
+                                }
+                                updateSizer();
+                                if (currentZoom === 1) {
+                                    vp.scrollLeft = 0;
+                                    vp.scrollTop = Math.max(0, cY - screenY);
+                                } else {
+                                    vp.scrollLeft = Math.max(0, cX * currentZoom - screenX);
+                                    vp.scrollTop = Math.max(0, cY * currentZoom - screenY);
+                                }
+                            }
+
+                            function getDist(touches) {
+                                return Math.hypot(
+                                    touches[0].clientX - touches[1].clientX,
+                                    touches[0].clientY - touches[1].clientY
+                                );
+                            }
+
+                            function getMid(touches) {
+                                return {
+                                    x: (touches[0].clientX + touches[1].clientX) / 2,
+                                    y: (touches[0].clientY + touches[1].clientY) / 2
+                                };
+                            }
+
+                            function onTouchStart(e) {
+                                if (e.touches.length === 2) {
+                                    startDist = getDist(e.touches);
+                                    startScale = currentZoom;
+                                    const mid = getMid(e.touches);
+                                    anchorContentX = (vp.scrollLeft + mid.x) / currentZoom;
+                                    anchorContentY = (vp.scrollTop + mid.y) / currentZoom;
+                                }
+                            }
+
+                            function onTouchMove(e) {
+                                if (e.touches.length === 2 && startDist > 0) {
+                                    e.preventDefault();
+                                    const currDist = getDist(e.touches);
+                                    const mid = getMid(e.touches);
+                                    const targetZoom = startScale * (currDist / startDist);
+                                    setZoomAtPoint(targetZoom, anchorContentX, anchorContentY, mid.x, mid.y);
+                                }
+                            }
+
+                            function onTouchEnd(e) {
+                                if (e.touches.length < 2) {
+                                    startDist = 0;
                                 }
                             }
 
                             window.addEventListener('message', function(e) {
-                                if (!e.data || !e.data.type) return;
-                                if (e.data.type === 'ZOOM_IN') applyZoom(currentZoom + 0.25);
-                                if (e.data.type === 'ZOOM_OUT') applyZoom(currentZoom - 0.25);
-                                if (e.data.type === 'ZOOM_RESET') applyZoom(1);
+                                if (!e.data || !e.data.type || !vp) return;
+                                const midX = vp.clientWidth / 2;
+                                const midY = vp.clientHeight / 2;
+                                const cX = (vp.scrollLeft + midX) / currentZoom;
+                                const cY = (vp.scrollTop + midY) / currentZoom;
+
+                                if (e.data.type === 'ZOOM_IN') setZoomAtPoint(currentZoom + 0.3, cX, cY, midX, midY);
+                                if (e.data.type === 'ZOOM_OUT') setZoomAtPoint(currentZoom - 0.3, cX, cY, midX, midY);
+                                if (e.data.type === 'ZOOM_RESET') setZoomAtPoint(1, cX, cY, midX, midY);
                             });
 
-                            document.addEventListener('touchstart', function(e) {
-                                if (e.touches.length === 2) {
-                                    startDist = Math.hypot(
-                                        e.touches[0].clientX - e.touches[1].clientX,
-                                        e.touches[0].clientY - e.touches[1].clientY
-                                    );
-                                    startZoom = currentZoom;
-                                }
-                            }, { passive: true });
-
-                            document.addEventListener('touchmove', function(e) {
-                                if (e.touches.length === 2 && startDist > 0) {
-                                    e.preventDefault();
-                                    const currDist = Math.hypot(
-                                        e.touches[0].clientX - e.touches[1].clientX,
-                                        e.touches[0].clientY - e.touches[1].clientY
-                                    );
-                                    applyZoom(startZoom * (currDist / startDist));
-                                }
-                            }, { passive: false });
-
-                            document.addEventListener('touchend', function(e) {
-                                if (e.touches.length < 2) startDist = 0;
-                            });
+                            if (document.readyState === 'loading') {
+                                document.addEventListener('DOMContentLoaded', function() { setTimeout(initZoomContainer, 50); });
+                            } else {
+                                setTimeout(initZoomContainer, 50);
+                            }
                         })();
                     <\/script>
                 `;
