@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=794">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Rakkas&family=Reem+Kufi+Fun:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>أسئلة الفاينل — تطبيقات في برمجة الحاسب</title>
 <style>
@@ -247,7 +247,7 @@ pre.code{
 .mbody pre.code{font-size:10.5pt; overflow-x:auto}
 
 /* ------------------------------ الطبع ------------------------------ */
-@media print{
+@media print{ body{zoom:1 !important;} 
   body{background:#fff}
   .page{margin:0; box-shadow:none; break-after:page}
   .page:last-child{break-after:auto}
@@ -274,6 +274,7 @@ pre.code{
   vertical-align:middle;
 }
 
+@media print{ #doc{transform:none !important; margin-bottom:0 !important;} }
 </style>
 
 
@@ -728,4 +729,6 @@ s2 = Student(<span class="tk-s">"Mona"</span>, <span class="tk-n">40</span>)
     });
   });
 </script>
+
+
 </body></html>
