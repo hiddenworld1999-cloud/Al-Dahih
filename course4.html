@@ -751,7 +751,9 @@
             </div>
 
             <!-- شريط الأدوات الذكي -->
-            <div class="header-icons" style="display: flex; align-items: center; gap: 14px;">
+            <div class="header-icons" style="display: flex; align-items: center; gap: 12px;">
+                <span class="material-icons" onclick="zoomHtmlIframe('ZOOM_IN')" style="color: var(--text); cursor: pointer;" title="تكبير">zoom_in</span>
+                <span class="material-icons" onclick="zoomHtmlIframe('ZOOM_OUT')" style="color: var(--text); cursor: pointer;" title="تصغير">zoom_out</span>
                 <span class="material-icons" onclick="openWhiteboard()" style="color: var(--text); cursor: pointer;" title="السبورة الذكية">palette</span>
                 <span class="material-icons" onclick="toggleFloatingCalc()" style="color: var(--text); cursor: pointer;" title="الآلة الحاسبة">calculate</span>
                 <span class="material-icons" id="musicToggleHtml" onclick="toggleMusic()" style="color: var(--text); cursor: pointer;" title="الموسيقى">music_off</span>
@@ -1842,6 +1844,79 @@
                     finalHtml = finalHtml.replace(/<head[^>]*>/i, `$&<base href="${basePath}">`);
                 }
 
+                // حقن نظام الزووم بالصابعين + فك قفل السكرول الأفقي وقت الزووم
+                const zoomInjection = `
+                    <style id="daheehZoomStyle">
+                        html.is-zoomed, html.is-zoomed body {
+                            overflow: auto !important;
+                            overflow-x: auto !important;
+                            -webkit-overflow-scrolling: touch !important;
+                            align-items: flex-start !important;
+                        }
+                        html.is-zoomed .page-wrapper {
+                            overflow: visible !important;
+                            justify-content: flex-start !important;
+                        }
+                    </style>
+                    <script>
+                        (function() {
+                            let currentZoom = 1;
+                            let startDist = 0;
+                            let startZoom = 1;
+
+                            function applyZoom(val) {
+                                currentZoom = Math.min(3, Math.max(1, val));
+                                document.body.style.zoom = currentZoom;
+                                if (currentZoom > 1.02) {
+                                    document.documentElement.classList.add('is-zoomed');
+                                } else {
+                                    currentZoom = 1;
+                                    document.body.style.zoom = 1;
+                                    document.documentElement.classList.remove('is-zoomed');
+                                }
+                            }
+
+                            window.addEventListener('message', function(e) {
+                                if (!e.data || !e.data.type) return;
+                                if (e.data.type === 'ZOOM_IN') applyZoom(currentZoom + 0.25);
+                                if (e.data.type === 'ZOOM_OUT') applyZoom(currentZoom - 0.25);
+                                if (e.data.type === 'ZOOM_RESET') applyZoom(1);
+                            });
+
+                            document.addEventListener('touchstart', function(e) {
+                                if (e.touches.length === 2) {
+                                    startDist = Math.hypot(
+                                        e.touches[0].clientX - e.touches[1].clientX,
+                                        e.touches[0].clientY - e.touches[1].clientY
+                                    );
+                                    startZoom = currentZoom;
+                                }
+                            }, { passive: true });
+
+                            document.addEventListener('touchmove', function(e) {
+                                if (e.touches.length === 2 && startDist > 0) {
+                                    e.preventDefault();
+                                    const currDist = Math.hypot(
+                                        e.touches[0].clientX - e.touches[1].clientX,
+                                        e.touches[0].clientY - e.touches[1].clientY
+                                    );
+                                    applyZoom(startZoom * (currDist / startDist));
+                                }
+                            }, { passive: false });
+
+                            document.addEventListener('touchend', function(e) {
+                                if (e.touches.length < 2) startDist = 0;
+                            });
+                        })();
+                    <\/script>
+                `;
+
+                if (/<\/body>/i.test(finalHtml)) {
+                    finalHtml = finalHtml.replace(/<\/body>/i, zoomInjection + '</body>');
+                } else {
+                    finalHtml += zoomInjection;
+                }
+
                 contentBox.innerHTML = `
                     <div style="width: 100%; height: calc(100vh - 75px); overflow: hidden; -webkit-overflow-scrolling: touch; background: #ffffff;">
                         <iframe id="offlineLectureIframe" 
@@ -1902,6 +1977,13 @@
                 }
             } else if (!cachedHTML) {
                 displayInAppOfflineError();
+            }
+        }
+
+        function zoomHtmlIframe(action) {
+            const iframeEl = document.getElementById('offlineLectureIframe');
+            if (iframeEl && iframeEl.contentWindow) {
+                iframeEl.contentWindow.postMessage({ type: action }, '*');
             }
         }
 
