@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=794">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Rakkas&family=Reem+Kufi+Fun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>امتحان تفاعلي — تطبيقات في برمجة الحاسب</title>
+<style>
+
+
+
+
+
+
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#e8e8e8;
+  direction:rtl;
+  font-family:Arial,"Noto Sans Arabic","Liberation Sans","Helvetica Neue",Helvetica,sans-serif;
+  color:#000;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* ------------------------------ الورقة ------------------------------ */
+.page{
+  position:relative;
+  width:794px; height:1123px;
+  margin:6mm auto;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 2mm 8mm rgba(0,0,0,.18);
+}
+.frame,.wm{position:absolute; inset:0; pointer-events:none}
+.frame{z-index:0; background-image:url(data:image/webp;base64,UklGRk4lAABXRUJQVlA4IEIlAACwmQGdASqEA/gEPnk8nUqko6YhoJIo2MAPCWdu7qcaEBbJrNvW8D/Rfk//S/2v7C3kzu1+9P+k/EvLk7EzI+b/7T+Rn+Q////c+6v0AfNP7w/cF/T7/Tf3P9vv7h9EvT15if1i/xH++/f/5iv8t/Y/9V72P2U/xfuAfyv+q9aR+03sC/zT+1/9T1x/+7/m/hr/aP/1/6P4Hf5z/U/+jrGnqD/Y7uvYDmR/aFsW/PwCHj9oX3x87H6rzY+z+uLyRek/p8k5fIu8sCNvj+qI+Q4+Jo+LQw55xC1rR6yym2egKuH1XFMzTg6ZnkMBSzAvvUG553e12QbF0f3IclKgbD0FWmqpQHoKtNVSgPQFM41hK703TMqc3kTb2cNyQ7/aB6REonvCWhHUoIlI5F7qSMowa22tCEUEfwuNAOK/orbjRLFgkxrR6yym23E6JYsEmNaPWRqmiYCwSY1o9ZZTbbidErigrw92cdu1KuwWlyYHne04GrkcEP7fZlEKBh33VKH/cW9U2AoziJRJg2J/cdsHGv2UxjC657qfqD5mqZoa8auoOS68YsCYCsvyY28Agrz+f5DSqxHcui7zPkQFPN/oTEohvCfJAU0I2ABcGAnJWYDYN8uYhoe/hSfggnul1o59mxeEd1s0CQOiX0u4PQkcLauf/hxU+rCMRyauPYIJvqCynKAIgCb5kNSQuxKInCfsEj1j51DVFkWeikXBFGXpYdrAymqpQHoKtNVSgP5ueEOCby3LMiJ5g/bjrT/bnggFFDhmlk8Sa9R9zQQiwC+QCh9//vMFF6HDluPBw6O43hs9dzcJgb92Wm5/pIEUVwFhJAF0znrmIUVC9k+gKFmw9BVpqqUB6CrTTaRODHINPrvcV7KlfynIapdMW0OSAQbaHLFMDl0aZ7UAc1lh1xMlbWor/9CdXooWyGGA3iKJpNcwqG+WC3PuTKKQ5vhodJJldn0tRrTr5VE48au0rRgy0ObD0FWmqpQHoKtNVSgHkpZrlUthrmh+OlfwsgWjavu31zWbzBfKs4G+cUqBsPQVaaqlAegqzu7O8SL7Cqb+ZTVUoD0FWmqpQHoKtNVSgPQVaaqk99twS8dEmw9BVpqqUB6CrTVUoD0FWmqpQHoKtL/lk7fhwqBsPQVaaqlAegq01VKA9BVpqqUB6Cqg/YvsKg7D0FWmqpQHoKtNVSgPQVaaqlAegq005JLSiYmoGw9BVpqqUB6CrTVUoD0FWmqpQHoKs83n/uZtYPQVaaqlAegq01VKA9BVpqqUB6CrTVLlGNIQHdNWmqpQHoKtNVSgPQVaaqlAegq01VJ77bgl46JNh6CrTVUoD0FWmqpQHoKtNVSgPQVaX/LJ2/DhUDYegq01VKA9BVpqqUB6CrTVUoD0FVB+xfYVB2HoKtNVSgPQVaaqlAegq01VKA9BVppySWlExNQNh6CrTVUoD0FWmqpQHoKtNVSgPQVZ5vP/czawegq01VKA9BVpqqUB6CrTVUoD0FWmqXKMaQgO6atNVSgPQVaaqlAegq01VKA9BVpqqT323BLx0SbD0FWmqpQHoKtNVSgPQVaaqlAegq0v+WTt+HCoGw9BVpqqUB6CrTVUoD0FWmqpQHoKqD9i+wqDsPQVaaqlAegq01VKA9BVpqqUB6CrTTkktKJiagbD0FWmqpQHoKtNVSgPQVaaqlAegqzzef+5m1g9BVpqqUB6CrTVUoD0FWmqpQHoKtNUuUY0hAd01aaqlAegq01VKA9BVpqqUB6CrTVUnvtuCXjok2HoKtNVSgPQVaaqlAegq01VKA9BVpf8snb8OFQNh6CrTVUoD0FWmqpQHoKtNVSgPQVUH7F9hUHYegq01VKA9BVpqqUB6CrTVUoD0FWmnJJaUTE1A2HoKtNVSgPQVaaqlAegq01VKA9BVnm8/9zNrB6CrTVUoD0FWmqpQHoKtNVSgPQVaapcoxpCA7pq01VKA9BVpqqUB6CrTVUoD0FWmqpPfbcEvHRJsPQVaaqlAegq01VKA9BVpqqUB6CrS/5ZO34cKgbD0FWmqpQHoKtNVSgPQVaaqlAegqoP2L7CoOw9BVpqqUB6CrTVUoD0FWmqpQHoKtNOSS0omJqBsPQVaaqlAegq01VKA9BVpqqUB6CrPN5/7mbWD0FWmqpQHoKtNVSgPQVaaqlAegq01S5RjSEB3TVpqqUB6CrTVUoD0FWmqpQHoKtNVSe+24JeOiTYegq01VKA9BVpqqUB6CrTVUoD0FWl/yydvw4VA2HoKtNVSgPQVaaqlAegq01VKA9BVQfsX2FQdh6CrTVUoD0FWmqpQHoKtNVSgPQVaacklpRMTUDYegq01VKA9BVpqqUB6CrTVUoD0FWebz/3M2sHoKtNVSgPQVaaqlAegq01VKA9BVpqlyjGkIDumrTVUoD0FWmqpQHoKtNVSgPQVaaqk99twS8dEmw9BVpqqUB6CrTVUoD0FWmqpQHoKtL/lk7fhwqBsPQVaaqlAegq01VKA9BVpqqUB6Cqg/YvsKg7D0FWmqpQHoKtNVSgPQVaaqlAegq005JLSiYmoGw9BVpqqUB6CrTVUoD0FWmqpQHoKs83n/uZtYPQVaaqlAegq01VKA9BVpqqUB6CrTVLlGNIQHdNWmqpQHoKtNVSgPQVaaqlAegq01VJ77bgl46JNh6CrTVUoD0FWmqpQHoKtNVSgPQVaX/LJ2/DhUDYegq01VKA9BVpqqUB6CrTVUoD0FVB+xfYVB2HoKtNVSgPQVaaqlAegq01VKA9BVppySWlExNQNh6CrTVUoD0FWmqpQHoKtNVSgPQVZ5vP/czawegq01VKA9BVpqqUB6CrTVUoD0FWmqXKMaQgO6atNVSgPQVaaqlAegq01VKA9BVpqqT323BLx0SbD0FWmqpQHoKtNVSgPQVaaqlAegq0v+WTt+HCoGw9BVpqqUB6CrTVUoD0FWmqpQHoKqD9i+wqDsPQVaaqlAegq01VKA9BVpqqUB6CrTTkktKJiagbD0FWmqpQHoKtNVSgPQVaaqlAegqzzef+5m1g9BVpqqUB6CrTVUoD0FWmqpQHoKtNUuUY0hAd01aaqlAegq01VKA9BVpqqUB6CrTVUnvtuCXjok2HoKtNVSgPQVaaqlAegq01VKA9BVpf8snb8OFQNh6CrTVUoD0FWmqpQHoKtNVSgPQVUH7F9hUHYegq01VKA9BVpqqUB6CrTVUoD0FWmnJJaUTE1A2HoKtNVSgPQVaaqlAegq01VKA9BVnm8/9zNrB6CrTVUoD0FWmqpQHoKtNVSgPQVaapcoxpCA7pq01VKA9BVpqqUB6CrTVUoD0FWmqpPfbcEvHRJsPQVaaqlAegq01VKA9BVpqqUB6CrS/5ZO34cKgbD0FWmqpQHoKtNVSgPQVaaqlAegqoP2L7CoOw9BVpqqUB6CrTVUoD0FWmqpQHoKtNOSS0omJqBsPQVaaqlAegq01VKA9BVpqqUB6CrPN5/7mbWD0FWmqpQHoKtNVSgPQVaaqlAegq01S5RjR4qif2N0IWbD0FWmqpQHoKtNVSgPQVaaqlAegqzq90pMfcSaatJDV10eJWElRA2HoKtNVSgPQVaaqk9pLrNZl5wgtq8LDzhBbV4WIUE8ZzIdnt/kDJ0c7zb4O0m8UqkxiU6UvF6ksA28QGw9BVpqqUB6CrTVTwyi2uE2Cj0CwBdfGinjDXv0rRNkK6o6xgwoWsVLmrRyX8Yv/lWZ9RWy9/JSPFZQUuACfMsuifFvr+67WN0F/kv5A/VQHpOH80UcWpmRDQP3r2Ch4nSDCJiZEWRPiNh6CrTVUoD0FWmqpPaSw7nbFDKGQBXqrQFwt/K0nTPANpDd7syLFGXa9cX59CCRTnf4qfrDgZu3y+t/sw4wCjFqU4Tvu1zeSDw64jvTcA7+cdGVgE57WBzLKJFzLuOQMyGtlAyPd51enttZy2h1UjjUc8YAtZpxC5wo0ArFd9hQiN5y1+cgXJoVSdJtRx0Ie4fLz3ZXWj1jddJ7srrR6yym23E6JVn0gWH6jtEsWCTGtHrG66T3ZXWjdk9mhCNHla0wCea5ZoOhTI00+UJrSdzLyXNSAWaeBJ6gllplRbKZkmpq0IQeFeC5SdObMo8MBqOc82ucVUCumt3UUIELJ2EAowIu6elKieM9XXOVLT53Hc/03K0kkUQn/iXDndYIwDg+u1EuSsENYroXddDLKbbcSAlhqSY1o9ZZTbbiQEsWCTGtHrLKbbcSAlaXyCacbP9IElrNBHLDneuMOBmSa7Sd1RYFluA/PgE2PHoYfXtFtEqF99VT8gs2Hoq/sGUpqqUB1KyyLKRVS10sOvQAlhpKd5t90JO1Wkg3ucllQ/ZnJ2BMuUvaH0+sWCdUepHFHprLgeVOYBsNsAAP7/zdIunYxBf1TfcXzXPLdF32s+UPyyfUm/WtJ+HUf6s991GLQL5jKdrET9HjhVJJ1lX2N1+JQqjqBqHnPFeJBhZEDeYlVJ0MCdbsrTeRCWYZPII74L/Tqob1+wFFOMU/Oe+94pcsqKZlcmZRbgaWayseKAuDVKuhKvMQp/TonH4HRCBPORHCMvRhfX2gMMtNE2ja88imHP50hCjoftdqyOjM88oh6yELXj/RCG0ntmxAEytpmTgbUVaxoZsTcco4ZZX1Mey17RvvUl5Fwv94eQfHT3DeFVaH+fjLf980MfzL9FKK7QbJAR9M/CqX7+pT43v7dQjaIP4GjADC8Y6bkIRqqPLIBg5OXV3eYNQm/NHjemITpaZolaHqrF1NPjxsdbvyKO9wWYNnWglMvRIXyPX1aJRaZFjmAtesarlAHnkEDVOuKjAT1093ZwAgUo3naHA6rlo3KdTgOVVNfaQfzle/T4I2nWsbebTqgJLKEM6n0aFYnn68/L/M3RPoGtf/Q7Q7Y/lnbLiBAnEMoNJa3je0djHf1EJfq6JsNxt+M90Zxt6IVbZnTtQmUNQiYN1J2vmo+S1YQRAit49ClUZVN+/cV4xboL7ABA/SHY9s3M5FVN5bo8BZLmSLZUzD1ZSlW1/G1GdLNVyiFCb/riOkAym270jAjJfOUDmcVJD6iWaTh4MX0vLfY6NG0NQOv+KLaOpc5djwjpBPh4WEF8U032JEZo/5KztUa/bwUAlHTsvFvhSWOgcr9gIKdJTSiyHuLu8XyQgm+mT3df1JKEg/COzJSd+bpZJRZ0eY3S3783tSt5B4CeKXylz0ImdmjRiSDx+0un/+KxG8zjsk1L6Qposep28BXED30Dw2rIZ+L++rJwplIpd/K9oB4OxkQPDuTC6dNIESO028gwWQ8wMPsM3T70+nDXAyU7luAavaIK4MMELEyUWpA7m8JgZ02UWdyOhRXoqkBSgCzDgVnHpikRrd0MGHYSv9texLwIsePYomX0mJybZttm5Id6+yR9qLoOcR9OZOckUEbR9l4JqjCtdqpGeRQH0LAD0Osw2mp0/JGPiMap9z5PfhnIa5x91VbIAbWOYSKrWa2SqRNeojGozirwAEsBYtXgZJ+v0DKkR8RpaE6+/hWGaW0fRxrdY4iCbmlbEUzUEUUBbxm7hGq/W6JjMONrGEIdL3cPnF65LdnKcD9/7OWUR9y6/wis4g8PzPhYDPklzrTltygayIfFBNatpR37t0bQx+cdmdZqCEBjxsnJMp9dKqTtFWNIE446S/3LAAAAAAAADaEDx/4iI/ZaMykfzmsiwQma36tzWqxy5+lA/y2OGn03Qm+hlkT1xRpnOnI57MQmCMAWrvhGu7kU5ete2lK3nqBdp7jKN7fT7PtUIjStj6wKA7eWFAwB+vg3ODfGBYpCn5BNOSu4l/9qLU7//57aRBY2g4tapCIh9TF+FeJPM1NzYx+zR32uO2QSFvjDI5zPUJe5z8tj1rvJA4KRzkM16U8Y4WWR6kyeu7+0fpwemCaZDTWDTdUXYAz3KuDyYC1kzD8Mirtkd6lwMc5fN5t5llk9uGPnt7syxv9Mn+CzMRV8p3+YqrMe+n+G2QoYEjYCCPIoBZaP8lKkffFFPXrRsGhZPEBTgPZ7DPhE1X4WWvvg2jhqAqd1q065rHcnrGJj2UAowfIJLGUnAtTXP7WpdsAXO0wydIzfxlO3nm+gz4WfxA7/+p3TbSpQdmdgIMmUTecdIA8Pl86vRwu26yCQ4SYRCNoKUvQl3dkB68V972yFIAAtE83crOlHS7qbJpbFV6fdsoxSMFZyqkOAhnBA3+umfUDL8V0cPVhpqO/orOxcNwQRMpoP0SlkuSjEtHw4mwxRKCsd24K2NDLiyv8OfGw983C9eY92wePfGwMX0PlMl8V/zHBrSfIhZm/6/m+FIxbLIFpth5hpdtJyt0nwgwz37e/77zCmnIo7vKtrcUAzST+XyGf4H57dgA97ddM3mVJ6lZnTM9AgcouwcF/IbbKSoHq/KcHuuuTeVUTt8IiB8/taHoD3V7hIww2Yi3uEHpkM1/d0JEjNOHb7XiGjh0q4SIA04cVb5XBQw/zj2P8Q1qslqoIj4hVt1k8jvkkOpSXzmyCMGHTcMMiC3BTMzjPCsdsQA2cm23nBuMKNWf5kTADsSVyoMyyGilKsbemXebByEcwuqm2sVr1BC//j/GbqyM/8+JMZGaE4oGKZCjCA+CXhIUVA6FFnnHLFf7QzRVZEle1GdJu1XuZvjCSZAwWWsxkdeJuRiNSjgxbpfwAgIwtlrK30D3+9ERon7RT7bfj29NZ0HKSMD6rQYvVo7i00Gur6JGGkeCNBsSgqzKWPzEw/8/fXI0515MRSLrG15rIppuW+LSUAx+DkFs5+SN/VP4pXugJdjyHSLtWnmZq5Sxwfl0hgYKUHSno5OLqq24EECJx/i4vzw5TlFsrEANOI21CseOgy9if15ID3N37XL3bmGcz/Rrz6OEMlhQxNUUQFLb+Q764CyvZQRmP2zWsz4LufODkWUYivvdmN/aEFF9AmdQUAvY0ulY8At8FgP2KX5j2CR2sHYeM05Ba1xq0O41NyZZ8WJ/+XluRCYU0kPgv0vFGBoFKGiU14JT1iQQ4DtAFyCuL1b7waBK4mCr6Wkb6gl4fulSS4WSDJCqpI6asojeHuuazWF5ClTzRTwmY6RAmzHUoRla/6BMizw8+1hQW/DtTIy3mYO7LtrABhkkRamEsSEpDDpd5ov97ZEBQQGy4cQO/cdtxhZurkBPFppkTwZixThXvDNC0SEkGU4S6ZiOvhHxNIPUrGnLXmsRZzfvfseKAAAAAAApdF5/DwAAfNuTaOFGaC6xOafRCYYDFLGBQOBQCgAchd+DHsOADPROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHROQ4AY6JyHADHRIZw7uN4kcHBtFXlbAQeOQAAAaqzeeZ7k4mebm8yEsdwHtkuFSPPmqLGLYp9EW//2aWNJFfk1bXngJlm2E2T9Teur9VlannAOzIQFz3HG87G4585ijVa9wp8sEHxRQgZgAkQE0C+AbL7vuV4X6+fbC6f/zYB3yCCAYyIjUFzZiz/4Kqf7aGIAGmA0JQchPx8RxwvVRaYTBqHkxObrvS3c9UZgE+VMWrjRHS+p6Dggxj/Ozjw32Hi6K93HPrVRRAnWrsCU9BtS9cMlqhIltS3ZgOMebu8/I5KK0uja3aEB4QoS8ihuhVoUwaMpPHoy0sgCulXHaG1u9nnlaHwRgQ6w1V+bSCvnXZWtE9wBed5fu3db6NboVnhcGBTQVBayLtDHvdr0cb3+Mw3XnB9bSp1Aki1vpaBp1QBd/xoG/UcblookBg9kBbdZSiwS0zzDviBLjgOqJtsIuaqIZ+VG5CPKiEe8H4Yyff6NZ4xKq7J5aSeM6HFNy6Q74R4sM45h8zLLGewuKa7gIJVH5NZloMnAt/128PD+jrhKVHnH6R4r9LdAziCY9SXslxKN/3evhYk7l2AdbYqh8oKW8RhbnkRQ9qVVXISwvZCPectDGF/VJey5oGlO4r4ua3r8lR/6YQsuf6K8/EMrewn1BSepLL0VgBMqJw/fLXU5D06ovC/iqns3Qqbw7GRjMbBL2R8UM1RA3/2LqbjvhFppSfGFILdBUHhP/wG4WggI8TzInco3JrWaVUqDt4dfZEuD2WgCP5zopU0laQQrasS8723zOG5B5QOx47bhj1kL8uyzJj/NjuJvHKo4dYtSBNkC1FjEUlNEJRZLy5DC1eYwIvRVel2MsCI5NJOS13Wf8NCN1OM2kyHZCFH+NGsOhAx5ndjyaNE6RD+31ug9fnyLGLVAJDb+1+z5yR4dh4bw3t/4cXexInplp9ukQJC8a10fh7c+VSbQl+Q9GP1SX1a6wv/+HCLyf7YKidHNsabG6Ivlk8anwC9/JdAxgeZzgHvxcB+25OHJwdwKp4JPTGUmkg+F+F4d+ypLMiXwXncvV/j1EtQZxYgS5OceoRXjW/zwHhjyrQFgwocOryIy3MZZtU5pATx8KCbxGH66YCWC+TQT5AWVOzRz8XTJ8ZQFUhHazaedolNAHlYWW47RX48Gt7kVo+eqkGjk4dxbNwq/+50XewZDVw8zdh7JsRA3W0VpbVpUM/rojWTxWduXX8fCIJb9mDx2gkse1bHG+vx13BRejeS53mYuVyGCXiu3ewutqZbtlJ//QAtKvveV38IFXCc5X6e/ifFGYVv/JrYA+WAr9GwsIcyaAo6mRn85RQv2zqWQqo8BJ3uhXuxWu2is/lGLZoAOyNrF0XjHPI8M/8AP0pBuIPCJoT4gF2TpjX5O/+E+SEWNGwZm75YACVj7h1DIVp4X/Kq+pwHzNLdX0lVlKYjZqhYzS84Y2XoaJWSdTWYjr27TPrgWdClPva3crvBnVHkXNofxRjextvVeeqQ3cwtG05vuHMWkQ529oI1M3hPxs9u3E8js+kewkGXGptOTRPgwZ5VInUP/ZRfFTPM+bOAArOFQ/P4F+IcIWTTsrEYPHtcvz6dYVN7R1LiqcsilrBFf7m6S0X9v601+9HitVZg/a/JiSdSzf7bM8aqUFs+vja/ojjFiUX+cMyTJNH5gG8QVUPfkT640BLLIAXx7FBPGvmijyigthT06/uOXOyZYDRGBaCHKgHeMis8cafde5FGDbbbuXOe6qQnIho/Hb0UZkTRi+PwaG2E9uPGIQv+Yl6MBgvuVSG9e2ad+2ptPIq0uSVl3BSSfzXWMOeCrFWKZVpJndhkes1HX50PlcHU1MhtDiZ6uDu5QjKC0I1yf6uebaw5Yil5XoeXVcztOJwHPw6fva9C21wPfI4xdrSxOxdhF7znXuUeTy2PKustIJrFq0i07lTvs8nia/Y8Bzqj6RSYvH50R1v1oY1re3r/k3zW1b0y1rx3I+urLRr63XqfDj8DQljSMpSwDDoG5uEroUty4Y+yY6niP864w1nEKk/W67a4HuuKiSpI9OJOd0pv0uMuG6hVE28QFuVsRAH8+EAoiKNaIwIIIuvh+ZfrsKGZZgjel9N5xcoqsJAvUYgDqb5Adha8ZIyE68VX5yECLDmx0s6LOEmc9E269l8CkieriOq7IEHThWfH02b4J8US4mt+DHSKJXkEwIwCuatQiJNrQ8yW8P0PdKkjRtSMx2X3Jio8cgY9rjzYzl8sNxDIeQmDoJVcc1+wCM+UJBHfay4zuu5HfWauXy8e/0n1fm9tku8QdjxTX3EbMkFYNyUT5XoufUFcG9cPqZ7RP7E4/45/E12jNfScTQSgB++BjfckhMACYQzgPg1GMSSa6l9ljZ46pQs4PfQXsxkQysRRd+5AGHUyhP9vdCQ4Di9uaK+keVZ8oA8N2sQ2jPTt7keQ7/juR84wJ0yvjJ7AOQAf92YpkuM62hCI4SpyJeEslJ64bPTBq+mshUnOnyb7OZtObm8KuIEO1bX+fZjJNueLwxk1JQxYR5ddgjevZALy9XzzrtKa/yngD6o/OHM2IPCRHrt1P7A5SFQ94WrjctAZOIf7Nw1USuy2c1zW5YTT0macLZNUYMY5ZZcZCi/LnMGW4VtLGMvWewzsh7uK3O5lWRF/gyb00OBcj4mYrvv9VOb6In16qKHnV5EtnUvg3OeZ9PkR+ROVi74sZRvsGIvVvBuIPA+e5349KrQ/V3LoOp/yH+rpGXN3/rMPtbotilrS5eMFWww/JULb+gEbBxeicR+ECM4UPf1TTRCLVH65MFkaiRyBZf5VCvSmwXMXDUpumhPIllSIgPluH47DOBCFDLDzvn8b7oLq2ZOiDgpG5688DcmgRvzjshQy5K6O4+tX/IBbUVYn3To+A4MalUnAk00xSu9ef2NMZJxlodad2OR/HXYERBjnqOiq9X5uTcg4Q0/FcSXTUxOlEN1U5LpB0lgrbex+FgbrRscpDl9ue1KGVN5KZWwGpb06e1LLpXAji1/dtc3PsVC+L1Z2O9KQjGH22QTTThKh2VRzU6hIYJpCWwav59Znz6P4AFbrpVrILAlCIqj5fggKFTrFXRvQlR1Oz4p/88KOHJ13HETrvyVMxl8Yp/dbyt1UQEyqOCDIDEGPjrTg2AReWinH7AA1ZCNc0rqMP0cgtXjVEWRJQpS4NCVh71YqgiWqDCI4YV0J7i8Fu/XZeNMpuDb1l3+jTsUT8+1oyLNsNCXue8hfda5zKlYH6Eau+u06YZ0nNIaEnWCPjxMR011iKbJdV2U93jowwZGTyrNcHhBZd7IWJdynWW2DW9F64HimfH7KdmuWbua4fFE2985IaXchbPMFbjtFCoJc/GxjIqEEQhFhPSalHMahEy/MVJeWxGXtseCBCi2/pHcptBctUViA4mmNqtUY3mOxCxOZ0pl2pFyO2NrVk7s5xVAxVlmnA3KviAvb042eB+9m4zpsLM8tlljUap+0CyTAT9rj3mh9qB+O17cs9Y8QLQGJLAvv6UcHwDSKS5p6askB6uyU+yJacl4s63HySj/QS0qv/SqN/nuTTf+Nfrv441+vdKHXjWHtMKpmIkl1oL5mUFw+n3dP2Fe5/g6dDEgTrBzQDf6RNR4frQU6dvdTD7WCWL7537xbr25+lZF/Hf7eh2ub0azJ0NiO9znBYPLjMlIeRnU47f2xDBa0uZf+///imsyHeTFTp5pqshl3qaQsytf4R6kBzkml86DtSqrvln/DMX8bRXaRwO3fiJT2gNo9AcQleP7ur64dbUgny7ng5ljhd7exKHxyDvbvsAcPyqp/ktP37XNz5I9iirNrMuoC3zx+uZBYm3GU0q5Mbkx17Eob1nS6E/uuVHFyJZPrXgTg7AjXJvWley8j4yho+s/3BDEgOxMxv7kI5VYL4qEEv1EClIwYYwpAxJb4ikHSgfq0jqX+ZU6PGyB92JciOvRN2foegmeUabkWyhXES7H309Gc1qVRHmJ3CtzYrBcs/oGxaEDHPpy24PAWopKd5ZDLr16TmZ5yBhfXRj7Ul8mqjj3KKm3eUOmXgV+H+6aNcgjrlRhU6geNiyHWBpyG1J1PtncozmuIS1crHlNQ2by2j7LlVzvXf8uOWhDv/PbEC46sh1FptjZH3dcDHcJP+3jzrciBpPlFkR57ywydG6ECsDjve1Xz6uqn7us66IJJz8UFBOlLj1mv1z++oiqlL2vGY5IWAD8E0uE/KdtkMn7nzwxBdnBugixLL1Vz7viYyz7G1olRKJqbagtmaC0Qw1FiaxAeCvSPbYwCw1pVjPs8Eo5zx1zprRs4eBXMgrsTTDux+pflBAU4EsdLk1UdIIdKAN7qWUMpXlqJ2ZCw13vqWVOxJZkDvBgax7T6IJBKf4fPevIDDmAG4eYbNkdq4mjSYLm0gWlLPCnwE3jTZ8PgAFKWSD7Zc61qnnwn7V+UlYEKQUUiX8c1cNTQgeYklzD118STP2/6b1vRbOAdH93qNs5ZVwjyN6y/r8ng9m9VmhP/5yuYrKTez8UUc/o88Y/TZCYxXxH9thOkrw0DukUzxN8ruQyF/p/b9s5Jr9CMy3mncTcd8O8dc50GWcTmD2yoMhWho1nu0Izq2inh6AocDNE1mADHeVM3HXDyZMHvEDF/NLwBpYqvPacyt+QtNnb6DnESM9BxL29Oo5uA9uudzPwKtV210tB9sm8KBRNxgB9IAAAl2eY3910g6wLhksyZzijRU91bzD180IN/KTe/jiZ/sHwc8ViTBqCpZM9LnkmP9c9SjrdTSvsP8Kh7gm5SlXFtyWSGr1Gj0k/HsogsFGXLNnPA16D1BMK6yXylekEMGThMNU+XTpXNOdoVwswjFf6OFL8jmh70OGrEAPeicDoq/3Tqg0qoxbs85MtTIHnsBi+jiXBpYEshNloQnW8L5fdM1tWDGHU0CFQcNhKq15jXN5qcS4LpYw7DqZjTW/7Z4NG+qyECPWyHePVzwN5Pxu9Q7sK0mJvXGWzKBQAA); background-size:100% 100%; background-repeat:no-repeat}
+.wm{z-index:1; opacity:.15; background-image:url(data:image/webp;base64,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); background-size:118mm auto; background-repeat:no-repeat; background-position:center}
+
+.content,.flow{
+  font-size:14pt;
+  line-height:1.38;
+}
+.content{
+  position:absolute; z-index:2;
+  top:24mm; right:13mm; left:13mm; bottom:20mm;
+  overflow:hidden;
+}
+.flow{width:184mm; margin:0 auto}
+
+/* ------------------------------ الغلاف ------------------------------ */
+.cover{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:243mm;
+}
+.titlebox{
+  width:100%; max-width:172mm;
+  padding:9mm 10mm 10mm;
+  border:.7mm solid #97100C;
+  border-radius:7mm;
+  background:linear-gradient(180deg,#FFFDF4 0%,#FFF6D4 100%);
+  text-align:center;
+  box-shadow:0 0 0 2.4mm #fff, 0 0 0 2.9mm #F5B301;
+}
+.t-kicker{
+  font-family:"Reem Kufi Fun",Arial,sans-serif;
+  font-size:12.5pt; font-weight:700; letter-spacing:.2px;
+  color:#1F7A8C; margin:0 0 3mm;
+}
+.sheet-title{
+  font-family:"Rakkas",serif;
+  font-size:46pt; line-height:1.16;
+  color:#97100C; margin:0;
+  text-shadow:0 .6mm 0 rgba(151,16,12,.14);
+}
+.t-rule{display:flex; align-items:center; justify-content:center; gap:3mm; margin:4mm 0 3.5mm}
+.t-rule i{display:block; width:34mm; height:.6mm; background:linear-gradient(90deg,transparent,#97100C)}
+.t-rule i:last-child{background:linear-gradient(270deg,transparent,#97100C)}
+.t-rule b{width:2.6mm; height:2.6mm; background:#F5B301; transform:rotate(45deg); display:block}
+.sheet-sub{
+  font-family:"Amiri",serif;
+  font-size:23pt; font-weight:700; color:#3A2A2A; margin:0; line-height:1.6;
+}
+.salah{
+  font-family:"Amiri",serif; font-weight:700;
+  font-size:21pt; color:#97100C; text-align:center;
+  margin:11mm 0 0; letter-spacing:.3px;
+}
+.hero{width:176mm; margin:9mm auto 0}
+.hero svg{width:100%; height:auto; display:block}
+
+/* ------------------------------ العناوين ------------------------------ */
+.sec-head{
+  background:#FFFF00; color:#FF0000;
+  font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700;
+  font-size:15.5pt; display:block; text-align:center;
+  padding:1.8mm 3mm 1.4mm; margin:0 0 5mm; border-radius:1.6mm;
+}
+.sec-head span{display:inline-block; border-bottom:.5mm solid #FF0000; padding-bottom:1mm}
+.sub-head{
+  font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700;
+  font-size:13.5pt; color:#97100C; text-align:center;
+  background:#FFF3B0; display:block; border-radius:1.6mm;
+  padding:1.2mm 3mm; margin:7mm 0 4mm;
+}
+.note{font-size:11.6pt; margin:-2mm 0 4mm; text-align:center; color:#333}
+
+/* ------------------------------ الأسئلة ------------------------------ */
+.q{margin:0 0 7.5mm}
+.q:last-child{margin-bottom:0}
+.stem{
+  position:relative;
+  font-weight:700; font-size:16.5pt; line-height:1.42;
+  margin:0 0 1.6mm; padding-left:9.5mm;
+}
+.qn{font-weight:700; color:#97100C; margin-left:1.6mm}
+.opts{margin:.6mm 0 0; padding:0}
+.opt{
+  font-weight:400; font-size:14.5pt; line-height:1.34;
+  margin:0 0 .9mm; padding-right:6mm;
+  text-indent:-6mm;
+}
+.opt .lt{color:#97100C; margin-left:1mm}
+.q-tf .stem{padding-left:20mm}
+.tf-slot{
+  position:absolute; left:8.4mm; top:.6mm; width:9mm; height:5.6mm;
+  border:.35mm solid #9A9A9A; border-radius:1.2mm; background:#fff;
+  display:block;
+}
+.seq{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.mono{font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:isolate; white-space:nowrap; font-weight:400}
+.mono.wrap{white-space:normal; word-break:break-word; display:inline-block}
+
+/* زر الإجابة */
+.abtn{
+  position:absolute; left:0; top:.2mm;
+  width:6.6mm; height:6.6mm; padding:0;
+  border:.35mm solid #97100C; border-radius:50%;
+  background:#fff; color:#97100C; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:background .12s, color .12s;
+}
+.abtn svg{width:3.8mm; height:3.8mm; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.abtn:hover{background:#97100C; color:#fff}
+.abtn:focus-visible{outline:.5mm solid #1F7A8C; outline-offset:.6mm}
+
+/* ------------------------------ كود الطرفية ------------------------------ */
+.term{
+  background:#12151C; border-radius:2.4mm; margin:1.6mm 0 1.2mm; overflow:hidden;
+  box-shadow:inset 0 0 0 .3mm #2A3040;
+}
+.term .bar{display:flex; align-items:center; gap:1.5mm; padding:1.1mm 3mm; background:#1B1F2A; direction:ltr}
+.term .bar i{width:2.3mm; height:2.3mm; border-radius:50%; display:block}
+.term .bar i:nth-child(1){background:#FF5F56}
+.term .bar i:nth-child(2){background:#FFBD2E}
+.term .bar i:nth-child(3){background:#27C93F}
+.term .bar em{
+  font-family:"JetBrains Mono",monospace; font-style:normal;
+  font-size:7.6pt; color:#8B949E; margin-left:auto; letter-spacing:.4px;
+}
+pre.code{
+  margin:0; padding:2.1mm 3mm 2.3mm;
+  direction:ltr; text-align:left; unicode-bidi:isolate;
+  font-family:"JetBrains Mono",monospace;
+  font-size:10.5pt; line-height:1.55; color:#E6EDF3;
+  white-space:pre; overflow:hidden;
+}
+.tk-k{color:#FF7B72}
+.tk-s{color:#A5D6FF}
+.tk-n{color:#79C0FF}
+.tk-b{color:#D2A8FF}
+.tk-f{color:#FFD479}
+.tk-c{color:#8B949E; font-style:italic}
+
+/* ------------------------------ الجداول ------------------------------ */
+.tbl{border-collapse:collapse; margin:1.6mm auto 2mm; width:76%; font-size:10.4pt}
+.tbl th,.tbl td{border:.3mm solid #9A9A9A; padding:.9mm 2.4mm; text-align:center}
+.tbl th{background:#FFF3B0; font-weight:700}
+
+/* ------------------------------ الفوتر ------------------------------ */
+.foot{position:absolute; z-index:4; left:0; right:0; bottom:6.6mm; height:9mm}
+.foot::before{content:""; position:absolute; right:0; left:26mm; top:2.6mm; border-top:.4mm solid #6E6E6E}
+.page-num{
+  position:absolute; left:50%; top:0; transform:translateX(-50%);
+  width:17mm; height:5.4mm; background:#fff;
+  border:.4mm solid #4D4D4D; border-radius:1.2mm;
+  display:flex; align-items:center; justify-content:center;
+  font-family:Arial,"Noto Sans Arabic",sans-serif;
+  font-size:10.5pt; font-weight:700; line-height:1;
+}
+.page-num::before,.page-num::after{
+  content:""; position:absolute; top:-.8mm; bottom:-.8mm; width:2mm;
+  border:.4mm solid #BFBFBF;
+}
+.page-num::before{left:-3.2mm; border-right:0; border-radius:1.4mm 0 0 1.4mm}
+.page-num::after{right:-3.2mm; border-left:0; border-radius:0 1.4mm 1.4mm 0}
+
+.page-cover .wm{display:none}
+.page-cover .cover{padding-top:4mm}
+
+/* ------------------------------ بيانات الإجابات (مخفية) ------------------------------ */
+.adata{display:none}
+.outbox{border:.4mm solid #B9C7D6; background:#F7FAFC; border-radius:1.8mm; padding:1.6mm 2.6mm; margin-top:2.4mm}
+.ansgreen .aval{unicode-bidi:isolate; display:inline-block}
+.ansgreen{display:block; color:#0F7A3D; font-weight:700; font-size:12.4pt; margin:2.6mm 0 0; border:.45mm solid #D6D6D6; background:#F5F5F3; border-radius:1.8mm; padding:1.6mm 3mm; width:100%; max-width:100%}
+.sol-lab{font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700; color:#97100C; font-size:11.5pt; margin:3mm 0 1.2mm}
+.ansbox{font-size:10.9pt; line-height:1.55; color:#1F4E79; margin:1.2mm 0 2.4mm}
+.ansbox.out{border:.4mm solid #B9C7D6; background:#F7FAFC; border-radius:1.8mm; padding:1.4mm 2.4mm}
+.anslab{font-weight:700; color:#0B3D66}
+.ansval{font-weight:700}
+.ansexp{color:#33475B}
+.a-lab{font-weight:700; color:#97100C; margin:1.2mm 0 .6mm}
+.opt.corr{background:#5CD65C; border-radius:1mm; width:max-content; max-width:100%; text-indent:0; padding:0 2mm}
+
+/* ------------------------------ النافذة المنبثقة ------------------------------ */
+.ovl{
+  position:fixed; inset:0; z-index:999;
+  background:rgba(28,16,14,.46);
+  display:none; align-items:center; justify-content:center;
+  padding:12mm 8mm;
+}
+.ovl.on{display:flex}
+.modal{
+  background:#fff; width:100%; max-width:152mm; max-height:82vh;
+  border-radius:4mm; overflow:auto;
+  box-shadow:0 8mm 24mm rgba(0,0,0,.34);
+  border-top:2.6mm solid #97100C;
+  direction:rtl;
+}
+.mhead{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:3.2mm 5mm; border-bottom:.3mm solid #EDEDED;
+  font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700;
+  font-size:13.5pt; color:#97100C; position:sticky; top:0; background:#fff;
+}
+.mclose{
+  border:0; background:#F4F4F4; color:#555; width:8mm; height:8mm;
+  border-radius:50%; font-size:15pt; line-height:1; cursor:pointer; padding:0;
+}
+.mclose:hover{background:#97100C; color:#fff}
+.manswer .a-exp{
+  color:#0B3D66; background:#EAF3FD; border:.45mm solid #A9CDF0;
+  border-radius:2.2mm; padding:2.8mm 3.2mm; font-size:12.2pt; font-weight:600;
+  line-height:1.6;
+}
+.manswer .a-line{margin:0 0 3mm !important}
+.mquestion{
+  border:.4mm solid #E3D9C6; background:#FFFCF2; border-radius:2.4mm;
+  padding:3mm 3.4mm 1mm; margin:0 0 3.4mm;
+}
+.mquestion .stem{padding-left:0; font-size:12.4pt; line-height:1.5; margin:0 0 1.6mm}
+.mquestion .opt{font-size:11.8pt}
+.mquestion .term{margin:2mm 0 1mm}
+.mquestion pre.code{font-size:9.6pt; white-space:pre-wrap; word-break:break-word}
+.mbody{padding:4.5mm 5mm 5.5mm; font-size:12.4pt; line-height:1.62}
+.mbody p{margin:0 0 2.6mm}
+.a-line{margin:0 0 2.6mm !important}
+.a-tag{
+  display:inline-block; background:#E8F7EE; color:#0F7A3D;
+  border:.3mm solid #9ED9B4; border-radius:1.4mm;
+  padding:.4mm 2mm; font-weight:700; font-size:11pt; margin-left:2mm;
+}
+.a-val{font-weight:700}
+.a-exp{color:#2B2B2B; font-size:11.4pt; line-height:1.5; margin:0}
+.a-lab{font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700; color:#97100C; font-size:11.5pt; margin:3mm 0 1.4mm !important}
+.mk-t{font-weight:700; padding:.3mm 2mm; border-radius:1.4mm; display:inline-block}
+.mk-t.ok{background:#E8F7EE; color:#0F7A3D; border:.3mm solid #9ED9B4}
+.mk-t.no{background:#FDECEC; color:#C0271C; border:.3mm solid #F2B5B0}
+.mbody .term{margin:2mm 0}
+.mbody pre.code{font-size:10.5pt; overflow-x:auto}
+
+/* ------------------------------ الطبع ------------------------------ */
+@media print{ body{zoom:1 !important;} 
+  body{background:#fff}
+  .page{margin:0; box-shadow:none; break-after:page}
+  .page:last-child{break-after:auto}
+  
+  .ovl{display:none !important}
+  @page{size:A4; margin:0}
+}
+
+.endblk{margin-top:6mm}
+.endline{display:flex; align-items:center; gap:4mm; margin:0 0 3mm}
+.endline::before,.endline::after{content:""; flex:1; height:.45mm; background:linear-gradient(90deg,transparent,#C9A227);}
+.endline::after{background:linear-gradient(90deg,#C9A227,transparent);}
+.endline span{font-weight:700; color:#97100C; font-size:12.5pt; white-space:nowrap}
+.endnote{text-align:center; color:#6B6B6B; font-size:10.5pt; margin:0}
+.endnote-salah{font-family:"Amiri",serif; font-weight:700; font-size:15pt; color:#97100C; margin-top:1mm}
+
+
+
+.opt.corr, .opt.corr .lt, .opt.corr .seq, .opt.corr .mono{color:#111}
+
+.ans-tag{
+  display:inline-block; margin-right:2.5mm; padding:.2mm 2.2mm;
+  background:#E8F7EE; color:#0F7A3D; border:.3mm solid #9ED9B4;
+  border-radius:1.4mm; font-weight:700; font-size:10.8pt;
+  vertical-align:middle;
+}
+
+@media print{ #doc{position:static !important; transform:none !important; width:auto !important} body{height:auto !important; position:static !important} }
+
+
+/* ================= امتحان تفاعلي ================= */
+body{padding-bottom:26mm}
+.page-num{width:30mm; direction:ltr}
+.exhead{text-align:center; margin:0 0 6mm}
+.exhead .sheet-title{font-size:34pt}
+.exhead .sheet-sub{font-size:18pt}
+.exhead .salah{font-size:17pt; margin:6mm 0 0}
+.exhead .note{font-size:11.4pt; color:#444; margin:5mm 0 0; line-height:1.6}
+
+button.opt{
+  display:block; width:100%; text-align:right; cursor:pointer;
+  font-family:inherit; font-weight:400; font-size:14pt; line-height:1.35;
+  color:#000; background:#fff; border:.4mm solid #E0D8C8; border-radius:2.2mm;
+  padding:1.6mm 3mm; margin:0 0 1.6mm; text-indent:0;
+}
+button.opt:hover{background:#FFF9E6}
+button.opt.sel{background:#EAF7E8; border-color:#1F8A5C; box-shadow:inset 0 0 0 .35mm #1F8A5C}
+button.opt.ok{background:#DFF5DB; border-color:#1F8A5C}
+button.opt.bad{background:#FDECEA; border-color:#97100C}
+button.opt .lt{color:#97100C; margin-left:1.4mm; font-weight:700}
+button.opt:disabled{cursor:default}
+button.opt .mk{font-weight:700; margin-right:2mm}
+button.opt.ok .mk{color:#1F8A5C}
+button.opt.bad .mk{color:#97100C}
+
+.tfrow{display:flex; gap:4mm; margin:3mm 0 0}
+.tfrow button{
+  flex:1; cursor:pointer; font-family:inherit; font-weight:700; font-size:13.5pt;
+  padding:2.6mm 0; border-radius:2.4mm; border:.45mm solid #C9C0AE;
+  background:#fff; color:#333;
+}
+.tfrow button:hover{background:#FFF9E6}
+.tfrow button.sel{background:#EAF7E8; border-color:#1F8A5C}
+.tfrow button.ok{background:#DFF5DB; border-color:#1F8A5C}
+.tfrow button.bad{background:#FDECEA; border-color:#97100C}
+
+.alab{font-size:11.4pt; font-weight:700; color:#444; margin:3mm 0 1.4mm}
+.answerbox{
+  width:100%; min-height:32mm; padding:2.6mm 3mm; border-radius:2.2mm;
+  border:.45mm solid #C9C0AE; background:#FCFCFA; font-family:inherit;
+  font-size:12.6pt; line-height:1.55; resize:vertical; color:#111;
+}
+.answerbox.code{font-family:"JetBrains Mono",monospace; font-size:11pt; line-height:1.65; background:#F7F8FA; min-height:40mm}
+.answerbox:focus{outline:none; border-color:#1F7A8C; box-shadow:0 0 0 .5mm rgba(31,122,140,.22)}
+.answerbox:disabled{background:#F2F1EC; color:#333}
+
+.qexpl-blk{display:none}
+.qexpl-blk.on{display:block; margin:-3mm 0 7mm}
+.qgot{
+  font-family:inherit; font-weight:700; font-size:11pt; color:#1F7A8C;
+  margin:0 0 2mm;
+}
+.qexpl-blk .a-line{margin:0 0 2.4mm; font-size:12.4pt}
+.qexpl-blk .a-tag{font-weight:700; color:#1F7A8C}
+.qexpl-blk .a-val{font-weight:700}
+.qexpl-blk .a-exp{
+  color:#0B3D66; background:#EAF3FD; border:.45mm solid #A9CDF0;
+  border-radius:2.2mm; padding:2.6mm 3.2mm; font-size:11.6pt; font-weight:600;
+  line-height:1.6; margin:0;
+}
+.qexpl-blk .term{margin:2mm 0 1.4mm}
+.qexpl-blk pre.code{font-size:9.6pt; white-space:pre-wrap; word-break:break-word}
+.qexpl-blk .a-lab{font-weight:700; margin:2mm 0 1mm; font-size:11.4pt; color:#333}
+.qexpl-blk .miss{
+  background:#FDECEA; border:.4mm solid #F0B7B2; border-radius:2mm;
+  padding:2.2mm 3mm; margin:0 0 2.4mm; font-size:11.4pt;
+}
+.qexpl-blk .miss b{color:#97100C}
+.qexpl-blk .your{
+  font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:isolate;
+  background:#fff; border:.3mm solid #DDD6C6; border-radius:1.6mm;
+  padding:1mm 2mm; display:inline-block; max-width:100%; white-space:pre-wrap;
+  word-break:break-word; text-align:left;
+}
+
+/* شريط التسليم */
+.submitbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:60;
+  background:rgba(255,255,255,.97); border-top:.5mm solid #D9D2C3;
+  box-shadow:0 -2mm 8mm rgba(0,0,0,.10);
+  display:flex; align-items:center; gap:4mm; padding:3mm 5mm;
+  font-family:inherit;
+}
+.submitbar .prog{font-size:11.5pt; font-weight:700; color:#1F7A8C; white-space:nowrap}
+.submitbar button{
+  flex:1; max-width:90mm; margin-right:auto; cursor:pointer;
+  font-family:inherit; font-weight:700; font-size:13pt; color:#fff;
+  background:#97100C; border:.5mm solid #97100C; border-radius:2.6mm; padding:2.8mm 0;
+}
+.submitbar button.ready{background:#1F8A5C; border-color:#1F8A5C}
+.submitbar button:disabled{background:#8A8A8A; border-color:#8A8A8A}
+
+/* نتيجة */
+.rescard{
+  border:.6mm solid #97100C; border-radius:4mm; background:linear-gradient(180deg,#FFFDF4,#FFF6D4);
+  padding:6mm 7mm; text-align:center; margin:0 0 7mm;
+}
+.rescard .rlab{font-size:12pt; color:#1F7A8C; font-weight:700; margin:0}
+.rescard .rbig{font-family:"Rakkas",serif; font-size:44pt; line-height:1.05; color:#97100C; margin:1mm 0}
+.rescard .rline{font-size:13pt; font-weight:700; margin:0 0 4mm}
+.rescard .rtab{width:100%; font-size:10.6pt; margin:0 0 3mm}
+.rescard .rnote{font-size:11pt; color:#444; margin:0}
+
+/* حوار */
+.overlay{position:fixed; inset:0; z-index:80; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center}
+.overlay.open{display:flex}
+.dialog{
+  width:120mm; background:#fff; border-radius:4mm; padding:6mm 6mm 5mm;
+  border-top:2.6mm solid #97100C; box-shadow:0 8mm 24mm rgba(0,0,0,.35); text-align:center;
+}
+.dialog p{font-size:12.5pt; line-height:1.6; margin:0 0 5mm; font-weight:700}
+.dialog .row{display:flex; gap:3mm}
+.dialog button{
+  flex:1; padding:3mm 0; border-radius:2.6mm; cursor:pointer;
+  font-family:inherit; font-weight:700; font-size:12pt;
+  border:.5mm solid #97100C; background:#fff; color:#97100C;
+}
+.dialog button.main{background:#97100C; color:#fff}
+
+</style>
+</head><body>
+<div id="doc"></div>
+<div class="submitbar">
+  <span class="prog" id="prog">محلول 0 من 124</span>
+  <button type="button" id="submitBtn">تسليم الامتحان</button>
+</div>
+<div class="overlay" id="overlay">
+  <div class="dialog">
+    <p id="dlgtext"></p>
+    <div class="row">
+      <button type="button" id="dlgCancel">رجع أكمل</button>
+      <button type="button" class="main" id="dlgOk">تسليم</button>
+    </div>
+  </div>
+</div>
+<script>
+
+var DATA = [{"t": "mcq", "stem": "<span class=\"qn\">1.</span> أول مرحلة من مراحل حل المشكلات (Problem Solving) هي:", "blocks": [], "exp": "تبدأ العملية بفهم متطلبات المشكلة وجمع المعلومات اللازمة قبل التخطيط والتنفيذ والاختبار.", "ansHtml": "ب) تفهم المشكلة (Problem Understanding)", "ansText": "ب) تفهم المشكلة (Problem Understanding)", "opts": ["<span class=\"lt\">أ)</span> تنفيذ الخطة (Implementing the Solution)", "<span class=\"lt\">ب)</span> تفهم المشكلة (Problem Understanding)", "<span class=\"lt\">ج)</span> فحص النتيجة (Testing and Verification)", "<span class=\"lt\">د)</span> تخطيط الحل (Planning the Solution)"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">2.</span> أي مما يلي يُعد شرطاً أساسياً في الخوارزمية (Algorithm)؟", "blocks": [], "exp": "يجب أن تكون كل تعليمة دقيقة وغير غامضة، وأن تنتهي الخوارزمية بعد عدد محدود من الخطوات.", "ansHtml": "ج) أن تنتهي بعد عدد محدود من الخطوات (Finite steps)", "ansText": "ج) أن تنتهي بعد عدد محدود من الخطوات (Finite steps)", "opts": ["<span class=\"lt\">أ)</span> أن تتكرر خطواتها إلى ما لا نهاية", "<span class=\"lt\">ب)</span> أن تُكتب بلغة الآلة فقط", "<span class=\"lt\">ج)</span> أن تنتهي بعد عدد محدود من الخطوات (Finite steps)", "<span class=\"lt\">د)</span> أن تحتوي على تعليمات غامضة"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">3.</span> ما ناتج التعبير <span class=\"mono\">17 % 5</span> في Python؟", "blocks": [], "exp": "العامل % هو الباقي (Modulus): <span class=\"mono\">17 ÷ 5 = 3</span> والباقي 2.", "ansHtml": "أ) 2", "ansText": "أ) 2", "opts": ["<span class=\"lt\">أ)</span> <span class=\"seq\">2</span>", "<span class=\"lt\">ب)</span> <span class=\"seq\">3</span>", "<span class=\"lt\">ج)</span> 3.4", "<span class=\"lt\">د)</span> <span class=\"seq\">12</span>"], "ans": 0}, {"t": "mcq", "stem": "<span class=\"qn\">4.</span> ما ناتج التعبير <span class=\"mono\">2 ** 3</span> في Python؟", "blocks": [], "exp": "العامل ** هو الأس (Power): <span class=\"mono\">2 ** 3 = 8</span>.", "ansHtml": "د) 8", "ansText": "د) 8", "opts": ["<span class=\"lt\">أ)</span> <span class=\"seq\">5</span>", "<span class=\"lt\">ب)</span> <span class=\"seq\">6</span>", "<span class=\"lt\">ج)</span> <span class=\"seq\">9</span>", "<span class=\"lt\">د)</span> <span class=\"seq\">8</span>"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">5.</span> أي مما يلي اسم متغير (Variable) صحيح في Python؟", "blocks": [], "exp": "لا يبدأ اسم المتغير برقم، ولا يحتوي على شرطة (-)، ولا يكون كلمة محجوزة (Reserved Keyword) مثل for.", "ansHtml": "أ) user_name", "ansText": "أ) user_name", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">user_name</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">1st_name</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">my-name</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">for</span>"], "ans": 0}, {"t": "mcq", "stem": "<span class=\"qn\">6.</span> هيكل البيانات الذي يعمل بمبدأ «أول داخل أول خارج» FIFO هو:", "blocks": [], "exp": "الطابور يضيف العناصر من الخلف ويزيلها من الأمام، مثل الواقفين أمام شباك التذاكر.", "ansHtml": "د) الطابور (Queue)", "ansText": "د) الطابور (Queue)", "opts": ["<span class=\"lt\">أ)</span> المكدس (Stack)", "<span class=\"lt\">ب)</span> الشجرة (Tree)", "<span class=\"lt\">ج)</span> القائمة المرتبطة (Linked List)", "<span class=\"lt\">د)</span> الطابور (Queue)"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">7.</span> أي هيكل بيانات يعمل بمبدأ LIFO ويُستخدم في وظيفة التراجع (Undo) في محرر النصوص؟", "blocks": [], "exp": "المكدس تُضاف عناصره وتُزال من الأعلى فقط بالعمليتين Push و Pop.", "ansHtml": "ب) المكدس (Stack)", "ansText": "ب) المكدس (Stack)", "opts": ["<span class=\"lt\">أ)</span> الطابور (Queue)", "<span class=\"lt\">ب)</span> المكدس (Stack)", "<span class=\"lt\">ج)</span> المصفوفة (Array)", "<span class=\"lt\">د)</span> القاموس (Dictionary)"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">8.</span> في مصفوفة (Array) عدد عناصرها <span class=\"mono\">n</span>، يكون فهرس (Index) العنصر الأخير:", "blocks": [], "exp": "يبدأ الفهرس من 0 لذا فهرس آخر عنصر هو n-1.", "ansHtml": "ج) n - 1", "ansText": "ج) n - 1", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">n</span>", "<span class=\"lt\">ب)</span> <span class=\"seq\">1</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">n - 1</span>", "<span class=\"lt\">د)</span> <span class=\"seq\">0</span>"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">9.</span> كل عقدة (Node) في القائمة المرتبطة (Linked List) تحتوي على:", "blocks": [], "exp": "العقد متصلة بإشارات، وتتيح القائمة المرتبطة تخصيصاً ديناميكياً للذاكرة.", "ansHtml": "أ) بيانات وإشارة (Pointer) إلى العقدة التالية", "ansText": "أ) بيانات وإشارة (Pointer) إلى العقدة التالية", "opts": ["<span class=\"lt\">أ)</span> بيانات وإشارة (Pointer) إلى العقدة التالية", "<span class=\"lt\">ب)</span> فهرس فقط", "<span class=\"lt\">ج)</span> مفتاح (Key) وقيمة (Value)", "<span class=\"lt\">د)</span> بيانات فقط دون أي إشارة"], "ans": 0}, {"t": "mcq", "stem": "<span class=\"qn\">10.</span> تُصنف الشجرة (Tree) ضمن هياكل البيانات:", "blocks": [], "exp": "الشجرة هيكل هرمي له جذر (Root) وفروع (Children)، مثل نظام الملفات.", "ansHtml": "د) غير الخطية (Non-linear) الهرمية", "ansText": "د) غير الخطية (Non-linear) الهرمية", "opts": ["<span class=\"lt\">أ)</span> الخطية (Linear)", "<span class=\"lt\">ب)</span> التسلسلية فقط", "<span class=\"lt\">ج)</span> المصفوفات الثابتة", "<span class=\"lt\">د)</span> غير الخطية (Non-linear) الهرمية"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">11.</span> ما الذي تطبعه الحلقة التالية؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">for</span> x <span class=\"tk-k\">in</span> <span class=\"tk-b\">range</span>(<span class=\"tk-n\">2</span>, <span class=\"tk-n\">6</span>):\n    <span class=\"tk-b\">print</span>(x)</pre></div>"], "exp": "الدالة range(2, 6) تبدأ من 2 وتتوقف قبل 6 دون أن تشملها.", "ansHtml": "ب) 2 3 4 5", "ansText": "ب) 2 3 4 5", "opts": ["<span class=\"lt\">أ)</span> <span class=\"seq\">2 3 4 5 6</span>", "<span class=\"lt\">ب)</span> <span class=\"seq\">2 3 4 5</span>", "<span class=\"lt\">ج)</span> <span class=\"seq\">3 4 5 6</span>", "<span class=\"lt\">د)</span> <span class=\"seq\">0 1 2 3 4 5</span>"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">12.</span> وظيفة الأمر <span class=\"mono\">break</span> داخل الحلقة هي:", "blocks": [], "exp": "break تُنهي الحلقة بالكامل، بينما continue تتخطى التكرار الحالي فقط.", "ansHtml": "ج) إنهاء الحلقة فوراً (Exit the loop)", "ansText": "ج) إنهاء الحلقة فوراً (Exit the loop)", "opts": ["<span class=\"lt\">أ)</span> تخطي التكرار الحالي والانتقال للتالي", "<span class=\"lt\">ب)</span> إعادة الحلقة من البداية", "<span class=\"lt\">ج)</span> إنهاء الحلقة فوراً (Exit the loop)", "<span class=\"lt\">د)</span> طباعة قيمة المتغير"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">13.</span> أي هيكل بيانات في Python مرتب وغير قابل للتعديل (Immutable) بعد إنشائه ويُعرَّف بالأقواس ( )؟", "blocks": [], "exp": "الصف يشبه القائمة لكن لا يمكن تغيير عناصره بعد إنشائه.", "ansHtml": "أ) الصف (Tuple)", "ansText": "أ) الصف (Tuple)", "opts": ["<span class=\"lt\">أ)</span> الصف (Tuple)", "<span class=\"lt\">ب)</span> القائمة (List)", "<span class=\"lt\">ج)</span> المجموعة (Set)", "<span class=\"lt\">د)</span> القاموس (Dictionary)"], "ans": 0}, {"t": "mcq", "stem": "<span class=\"qn\">14.</span> يتكون القاموس (Dictionary) في Python من:", "blocks": [], "exp": "مثال: {\"name\": \"Alice\"} حيث name هو المفتاح و Alice هي القيمة.", "ansHtml": "د) أزواج مفتاح (Key) وقيمة (Value) داخل أقواس { }", "ansText": "د) أزواج مفتاح (Key) وقيمة (Value) داخل أقواس { }", "opts": ["<span class=\"lt\">أ)</span> قيم فقط داخل أقواس مربعة [ ]", "<span class=\"lt\">ب)</span> عناصر مفهرسة بأرقام دون مفاتيح", "<span class=\"lt\">ج)</span> عناصر غير مكررة دون قيم", "<span class=\"lt\">د)</span> أزواج مفتاح (Key) وقيمة (Value) داخل أقواس { }"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">15.</span> المرحلة التي تُنتج وثيقة (SRS) Software Requirements Specification هي:", "blocks": [], "exp": "في مرحلة التحليل تُوثّق المتطلبات في وثيقة SRS لتكون أساساً للمرحلة التالية.", "ansHtml": "ب) التحليل (Analysis)", "ansText": "ب) التحليل (Analysis)", "opts": ["<span class=\"lt\">أ)</span> التخطيط (Planning)", "<span class=\"lt\">ب)</span> التحليل (Analysis)", "<span class=\"lt\">ج)</span> التصميم (Design)", "<span class=\"lt\">د)</span> الاختبار (Testing)"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">16.</span> تركز وثائق التصميم (Design Documents) على:", "blocks": [], "exp": "تحوّل وثائق التصميم المتطلبات في SRS إلى خطة تقنية واضحة قابلة للتنفيذ.", "ansHtml": "أ) كيفية تنفيذ النظام (How) بدلاً من ما يجب فعله (What)", "ansText": "أ) كيفية تنفيذ النظام (How) بدلاً من ما يجب فعله (What)", "opts": ["<span class=\"lt\">أ)</span> كيفية تنفيذ النظام (How) بدلاً من ما يجب فعله (What)", "<span class=\"lt\">ب)</span> جمع المتطلبات من العملاء فقط", "<span class=\"lt\">ج)</span> تنفيذ اختبارات الوحدة", "<span class=\"lt\">د)</span> نشر البرنامج على الخوادم"], "ans": 0}, {"t": "mcq", "stem": "<span class=\"qn\">17.</span> أي نموذج يعتمد على نهج خطي متسلسل تتدفق فيه المراحل من الأعلى إلى الأسفل دون العودة للخلف؟", "blocks": [], "exp": "يناسب نموذج الشلال المشاريع ذات المتطلبات الثابتة والواضحة تماماً.", "ansHtml": "ب) نموذج الشلال (Waterfall Model)", "ansText": "ب) نموذج الشلال (Waterfall Model)", "opts": ["<span class=\"lt\">أ)</span> نموذج Agile", "<span class=\"lt\">ب)</span> نموذج الشلال (Waterfall Model)", "<span class=\"lt\">ج)</span> النموذج الحلزوني (Spiral Model)", "<span class=\"lt\">د)</span> نموذج RAD"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">18.</span> أي نموذج يتكون من حلقات (Spirals) متوسعة تدريجياً مع تركيز شديد على إدارة المخاطر (Risk Management)؟", "blocks": [], "exp": "كل حلقة تنتج نموذجاً أولياً أفضل مع تقليل المخاطر، لكنه مكلف ويناسب المشاريع الكبيرة.", "ansHtml": "ج) النموذج الحلزوني (Spiral Model)", "ansText": "ج) النموذج الحلزوني (Spiral Model)", "opts": ["<span class=\"lt\">أ)</span> نموذج V-Model", "<span class=\"lt\">ب)</span> نموذج الشلال", "<span class=\"lt\">ج)</span> النموذج الحلزوني (Spiral Model)", "<span class=\"lt\">د)</span> نموذج التكرار (Iterative Model)"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">19.</span> في نموذج V-Model تقابل كل مرحلة تطوير:", "blocks": [], "exp": "مثلاً: مرحلة المتطلبات تقابل اختبار القبول (Acceptance Testing)، وتصميم النظام يقابل اختبار النظام (System Testing).", "ansHtml": "أ) مرحلة اختبار مقابلة (Testing)", "ansText": "أ) مرحلة اختبار مقابلة (Testing)", "opts": ["<span class=\"lt\">أ)</span> مرحلة اختبار مقابلة", "<span class=\"lt\">ب)</span> مرحلة نشر", "<span class=\"lt\">ج)</span> مرحلة صيانة", "<span class=\"lt\">د)</span> مرحلة تخطيط"], "ans": 0}, {"t": "mcq", "stem": "<span class=\"qn\">20.</span> تُسمى التكرارات القصيرة (من أسبوعين إلى شهر) في نموذج Agile:", "blocks": [], "exp": "يعمل Agile بتكرارات قصيرة وتسليم نسخة قابلة للاستخدام بعد كل Sprint.", "ansHtml": "ب) السبرنت (Sprints)", "ansText": "ب) السبرنت (Sprints)", "opts": ["<span class=\"lt\">أ)</span> الوحدات (Modules)", "<span class=\"lt\">ب)</span> السبرنت (Sprints)", "<span class=\"lt\">ج)</span> النماذج الأولية (Prototypes)", "<span class=\"lt\">د)</span> التحويل (Cutover)"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">21.</span> القالب الذي تُنشأ منه الكائنات في البرمجة الشيئية (OOP) هو:", "blocks": [], "exp": "الفئة قالب يحدد الخصائص والسلوكيات المشتركة للكائنات.", "ansHtml": "ج) الفئة (Class)", "ansText": "ج) الفئة (Class)", "opts": ["<span class=\"lt\">أ)</span> الكائن (Object)", "<span class=\"lt\">ب)</span> الدالة (Method)", "<span class=\"lt\">ج)</span> الفئة (Class)", "<span class=\"lt\">د)</span> المتغير (Variable)"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">22.</span> الدالة التي تستدعيها Python تلقائياً عند إنشاء كائن جديد لتهيئة خصائصه هي:", "blocks": [], "exp": "تُستخدم __init__() لتعيين قيم الخصائص مثل name و age عند إنشاء الكائن.", "ansHtml": "د) __init__()", "ansText": "د) __init__()", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">__start__()</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">__create__()</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">init()</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">__init__()</span>"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">23.</span> في الوراثة (Inheritance) تُسمى الفئة التي ترث من فئة أخرى:", "blocks": [], "exp": "الفئة الفرعية ترث خصائص وسلوكيات الفئة الأصلية مما يعزز إعادة استخدام الكود.", "ansHtml": "ب) الفئة الفرعية (Child / Derived class)", "ansText": "ب) الفئة الفرعية (Child / Derived class)", "opts": ["<span class=\"lt\">أ)</span> الفئة الأصلية (Parent class)", "<span class=\"lt\">ب)</span> الفئة الفرعية (Child / Derived class)", "<span class=\"lt\">ج)</span> الفئة المجردة (Abstract class)", "<span class=\"lt\">د)</span> الفئة الخاصة (Private class)"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">24.</span> ماذا يحدث عند محاولة طباعة <span class=\"mono\">p1.__age</span> مباشرة من خارج الفئة حيث <span class=\"mono\">__age</span> خاصية خاصة private؟", "blocks": [], "exp": "للوصول إلى الخاصية الخاصة يجب إنشاء دالة get، ولتعديلها دالة set.", "ansHtml": "ب) يظهر الخطأ AttributeError", "ansText": "ب) يظهر الخطأ AttributeError", "opts": ["<span class=\"lt\">أ)</span> تُطبع قيمة العمر", "<span class=\"lt\">ب)</span> يظهر الخطأ AttributeError", "<span class=\"lt\">ج)</span> تتغير القيمة تلقائياً", "<span class=\"lt\">د)</span> يُحذف الكائن"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">25.</span> استدعاء الدالة <span class=\"mono\">move()</span> على كائنات من فئات مختلفة (Car, Boat, Plane) حيث تنفذها كل فئة بطريقتها الخاصة يمثل:", "blocks": [], "exp": "تعدد الأشكال: نفس اسم الدالة على كائنات مختلفة بسلوك مختلف (Fly! / Sail! / Drive!).", "ansHtml": "ج) تعدد الأشكال (Polymorphism)", "ansText": "ج) تعدد الأشكال (Polymorphism)", "opts": ["<span class=\"lt\">أ)</span> الوراثة (Inheritance)", "<span class=\"lt\">ب)</span> التغليف (Encapsulation)", "<span class=\"lt\">ج)</span> تعدد الأشكال (Polymorphism)", "<span class=\"lt\">د)</span> الاستيراد (Import)"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">26.</span> التجريد (Abstraction) في البرمجة الشيئية يعني:", "blocks": [], "exp": "يُستخدم في Python الصنف ABC والمُزخرف @abstractmethod لتعريف الفئات المجردة.", "ansHtml": "د) إخفاء تفاصيل التنفيذ المعقدة وتقديم واجهة بسيطة للمستخدم", "ansText": "د) إخفاء تفاصيل التنفيذ المعقدة وتقديم واجهة بسيطة للمستخدم", "opts": ["<span class=\"lt\">أ)</span> حماية البيانات باستخدام الخصائص الخاصة", "<span class=\"lt\">ب)</span> إنشاء كائنات متعددة من نفس الفئة", "<span class=\"lt\">ج)</span> تكرار الكود في كل فئة", "<span class=\"lt\">د)</span> إخفاء تفاصيل التنفيذ المعقدة وتقديم واجهة بسيطة للمستخدم"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">27.</span> بعد نجاح تسجيل الدخول يحفظ Flask مُعرّف المستخدم <span class=\"mono\">user_id</span> في:", "blocks": [], "exp": "بما أن HTTP لا يحتفظ بحالة (Stateless) فالكوكي تُرسل مع كل طلب ليعرف الخادم المستخدم.", "ansHtml": "د) الجلسة (Session) داخل كوكي موقّعة", "ansText": "د) الجلسة (Session) داخل كوكي موقّعة", "opts": ["<span class=\"lt\">أ)</span> ملف CSS", "<span class=\"lt\">ب)</span> عنوان URL", "<span class=\"lt\">ج)</span> نموذج HTML", "<span class=\"lt\">د)</span> الجلسة (Session) داخل كوكي موقّعة"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">28.</span> أي مما يلي يُعتبر <span class=\"mono\">JSON</span> صحيحاً؟", "blocks": [], "exp": "لازم المفاتيح والنصوص تكون بين علامات تنصيص مزدوجة \"\"، ومفيش فاصلة زايدة في آخر الكائن.", "ansHtml": "د) <span class=\"mono\">{\"name\": \"Ali\", \"age\": 20}", "ansText": "د) {\"name\": \"Ali\", \"age\": 20}", "opts": ["<span class=\"lt\">أ)</span> {'name': 'Ali', 'age': 20}", "<span class=\"lt\">ب)</span> {name: \"Ali\", age: 20}", "<span class=\"lt\">ج)</span> {\"name\": \"Ali\", \"age\": 20},", "<span class=\"lt\">د)</span> {\"name\": \"Ali\", \"age\": 20}"], "ans": 3}, {"t": "mcq", "stem": "<span class=\"qn\">29.</span> أي مقطع <span class=\"mono\">XML</span> صحيح البنية (well-formed)؟", "blocks": [], "exp": "الوسوم كلها مقفولة ومتداخلة صح، وحالة الحروف مطابقة. باقي الاختيارات فيها وسم مفتوح من غير قفل، أو قفل باسم مختلف، أو قفل مش في مكانه.", "ansHtml": "ج) <span class=\"mono\">&lt;student&gt;&lt;name&gt;Ali&lt;/name&gt;&lt;/student&gt;", "ansText": "ج) <student><name>Ali</name></student>", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">&lt;name&gt;Ali&lt;/Name&gt;</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">&lt;student&gt;&lt;name&gt;Ali&lt;/student&gt;&lt;/name&gt;</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">&lt;student&gt;&lt;name&gt;Ali&lt;/name&gt;&lt;/student&gt;</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">&lt;student&gt;&lt;name&gt;Ali&lt;/name&gt;</span>"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">30.</span> في نمط <span class=\"mono\">MVC</span>، ما مسؤولية الـ <span class=\"mono\">Model</span>؟", "blocks": [], "exp": "الـ Model هو الجزء اللي شايل البيانات والقواعد. عرض الصفحات شغل الـ View، واستقبال الطلبات وتوجيهها شغل الـ Controller.", "ansHtml": "ب) إدارة البيانات وقواعد العمل والتعامل مع قاعدة البيانات", "ansText": "ب) إدارة البيانات وقواعد العمل والتعامل مع قاعدة البيانات", "opts": ["<span class=\"lt\">أ)</span> عرض الصفحات للمستخدم", "<span class=\"lt\">ب)</span> إدارة البيانات وقواعد العمل والتعامل مع قاعدة البيانات", "<span class=\"lt\">ج)</span> استقبال طلبات المستخدم وتوجيهها", "<span class=\"lt\">د)</span> تنسيق الصفحات باستخدام <span class=\"mono\">CSS</span>"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">31.</span> أي نوع من واجهات برمجة التطبيقات يُستخدم داخل مؤسسة واحدة فقط (مثل نظام التسجيل الذي يسأل نظام المكتبة عن الغرامات)؟", "blocks": [], "exp": "الـ Private API بتتبني للاستخدام الداخلي جوه المؤسسة بس، زي نظام التسجيل اللي بيسأل نظام المكتبة عن الغرامات، ومش متاحة للجمهور ولا للشركاء.", "ansHtml": "ج) Private API", "ansText": "ج) Private API", "opts": ["<span class=\"lt\">أ)</span> Public API", "<span class=\"lt\">ب)</span> Partner API", "<span class=\"lt\">ج)</span> Private API", "<span class=\"lt\">د)</span> Web Page"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">32.</span> أي أسلوب من أساليب واجهات البرمجة يعتمد على بروتوكول بعقد رسمي (<span class=\"mono\">WSDL</span>) ويستخدم صيغة <span class=\"mono\">XML</span>؟", "blocks": [], "exp": "SOAP بيشتغل بعقد رسمي مكتوب بـ <span class=\"mono\">WSDL</span> وبيتبادل الرسائل بصيغة <span class=\"mono\">XML</span>، إنما REST بيعتمد على موارد وطلبات HTTP.", "ansHtml": "ب) SOAP", "ansText": "ب) SOAP", "opts": ["<span class=\"lt\">أ)</span> REST", "<span class=\"lt\">ب)</span> SOAP", "<span class=\"lt\">ج)</span> GraphQL", "<span class=\"lt\">د)</span> JSON"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">33.</span> في لغة JSON، ما نوع البيانات في بايثون الذي يقابل المصفوفة (array) مثل <span class=\"mono\">[85, 45]</span>؟", "blocks": [], "exp": "الـ array في JSON بتقابلها <span class=\"mono\">list</span> في بايثون، والـ object بيقابله <span class=\"mono\">dict</span>. والـ <span class=\"mono\">tuple</span> والـ <span class=\"mono\">set</span> ملهمش مقابل مباشر في JSON.", "ansHtml": "ج) list", "ansText": "ج) list", "opts": ["<span class=\"lt\">أ)</span> dict", "<span class=\"lt\">ب)</span> tuple", "<span class=\"lt\">ج)</span> list", "<span class=\"lt\">د)</span> set"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">34.</span> لديك كائن JSON التالي محمّل في متغير بايثون باسم <span class=\"mono\">data</span>:\n<br><span class=\"mono wrap\">{\"students\": [{\"id\": 1, \"name\": \"Ahmed\", \"grade\": 85}, {\"id\": 2, \"name\": \"Mona\", \"grade\": 45}]}</span><br>\nأي تعبير برمجي يصل إلى درجة الطالبة Mona؟", "blocks": [], "exp": "<span class=\"mono\">students</span> قائمة، و Mona هي العنصر التاني فمؤشرها <span class=\"mono\">1</span> لأن العد يبدأ من 0، وبعد كده بناخد <span class=\"mono\">grade</span> من القاموس.", "ansHtml": "ب) data[students][1][grade]", "ansText": "ب) data[students][1][grade]", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">data[\"students\"][0][\"grade\"]</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">data[\"students\"][1][\"grade\"]</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">data[\"students\"][\"Mona\"][\"grade\"]</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">data[\"grade\"][1]</span>"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">35.</span> أي مما يلي يميّز صيغة <span class=\"mono\">XML</span> مقارنة بصيغة <span class=\"mono\">JSON</span>؟", "blocks": [], "exp": "<span class=\"mono\">XML</span> شجرة من الوسوم وبتسمح بكتابة التعليقات، لكنها أطول من JSON وبتاخد حجم أكبر.", "ansHtml": "ج) تُبنى على شكل شجرة من الوسوم وتسمح بكتابة التعليقات", "ansText": "ج) تُبنى على شكل شجرة من الوسوم وتسمح بكتابة التعليقات", "opts": ["<span class=\"lt\">أ)</span> حجمها أصغر غالبًا", "<span class=\"lt\">ب)</span> لا تسمح بكتابة التعليقات", "<span class=\"lt\">ج)</span> تُبنى على شكل شجرة من الوسوم وتسمح بكتابة التعليقات", "<span class=\"lt\">د)</span> تستخدم JSON Schema للتحقق"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">36.</span> في قوالب Flask، ما الأمر المستخدم لتحقيق وراثة القوالب (Inheritance) من القالب الأساسي <span class=\"mono\">base.html</span>؟", "blocks": [], "exp": "<span class=\"mono\">extends</span> بتخلي القالب يرث من <span class=\"mono\">base.html</span> ويكتب جوه البلوكات، إنما <span class=\"mono\">include</span> بتنقل قالب جوه قالب من غير وراثة.", "ansHtml": "ب) extends", "ansText": "ب) extends", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">{% include \"base.html\" %}</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">{% extends \"base.html\" %}</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">{% import \"base.html\" %}</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">{% block \"base.html\" %}</span>"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">37.</span> ماذا يحدث عند استخدام <span class=\"mono\">print(a + b)</span> بدلاً من <span class=\"mono\">return a + b</span> داخل دالة مسار في تطبيق Flask؟", "blocks": [], "exp": "<span class=\"mono\">print</span> بتطبع على شاشة السيرفر بس، والمتصفح بيستقبل اللي الدالة بترجعه بـ <span class=\"mono\">return</span>. عشان كده بتلاقي النتيجة في الكونسول والمتصفح فاضي.", "ansHtml": "ب) تُطبع النتيجة في شاشة الخادم ولا تصل إلى المتصفح", "ansText": "ب) تُطبع النتيجة في شاشة الخادم ولا تصل إلى المتصفح", "opts": ["<span class=\"lt\">أ)</span> تظهر النتيجة في المتصفح بشكل طبيعي", "<span class=\"lt\">ب)</span> تُطبع النتيجة في شاشة الخادم (Server Console) ولا تصل إلى المتصفح", "<span class=\"lt\">ج)</span> يتم تحويلها تلقائيًا إلى JSON", "<span class=\"lt\">د)</span> تُحفظ النتيجة في قاعدة البيانات"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">38.</span> عند حماية مسار في Flask باستخدام المزخرف <span class=\"mono\">@login_required</span>، ما هو الترتيب الصحيح؟", "blocks": [], "exp": "الديكوريتور اللي تحت هو اللي بيتنفذ الأول، فلازم <span class=\"mono\">@app.route</span> فوق و <span class=\"mono\">@login_required</span> تحتها.", "ansHtml": "ب) app.route في الأعلى ثم login_required أسفلها", "ansText": "ب) app.route في الأعلى ثم login_required أسفلها", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">@login_required</span> في الأعلى ثم <span class=\"mono\">@app.route</span> أسفلها", "<span class=\"lt\">ب)</span> <span class=\"mono\">@app.route</span> في الأعلى ثم <span class=\"mono\">@login_required</span> أسفلها", "<span class=\"lt\">ج)</span> الترتيب غير مهم", "<span class=\"lt\">د)</span> لا يمكن استخدام مزخرفين معًا"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">39.</span> أي مزخرف في Flask يُستخدم لمعالجة خطأ الصفحة غير الموجودة (404)؟", "blocks": [], "exp": "<span class=\"mono\">@app.errorhandler(404)</span> بيربط دالة بخطأ معين، فلما حد يطلب صفحة مش موجودة الدالة دي هي اللي بتشتغل.", "ansHtml": "ج) app.errorhandler(404)", "ansText": "ج) app.errorhandler(404)", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">@app.route(404)</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">@app.abort(404)</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">@app.errorhandler(404)</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">@app.not_found(404)</span>"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">40.</span> ما وظيفة الدالة <span class=\"mono\">.strip()</span> عند استخدامها مع النصوص (Strings) في بايثون؟", "blocks": [], "exp": "<span class=\"mono\">.strip()</span> بتشيل المسافات الفاضية والأسطر الجديدة من أول وآخر النص بس، ومش بتلمس اللي في النص نفسه. لو عايز تشيل المسافات اللي في النص كله بتستخدم <span class=\"mono\">replace(\" \", \"\")</span>، وتقسيم النص لقائمة ده شغل <span class=\"mono\">split()</span>.", "ansHtml": "ب) إزالة المسافات الزائدة (والأسطر الجديدة) من بداية ونهاية النص فقط", "ansText": "ب) إزالة المسافات الزائدة (والأسطر الجديدة) من بداية ونهاية النص فقط", "opts": ["<span class=\"lt\">أ)</span> تحويل النص إلى أحرف كبيرة", "<span class=\"lt\">ب)</span> إزالة المسافات الزائدة (والأسطر الجديدة) من بداية ونهاية النص فقط", "<span class=\"lt\">ج)</span> حذف جميع المسافات من داخل النص بالكامل", "<span class=\"lt\">د)</span> تقسيم النص إلى قائمة"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">41.</span> ما وظيفة الدالة <span class=\"mono\">.lower()</span> عند استخدامها مع النصوص في بايثون؟", "blocks": [], "exp": "<span class=\"mono\">.lower()</span> بتحوّل كل الحروف الإنجليزية الكبيرة لصغيرة، والحروف العربي مبتتأثرش. مش بتشيل مسافات، وتحويل أول حرف بس ده شغل <span class=\"mono\">capitalize()</span>، وتحويل الكل لكبير ده <span class=\"mono\">.upper()</span>.", "ansHtml": "ب) تحويل جميع الحروف الإنجليزية في النص إلى حروف صغيرة (Small)", "ansText": "ب) تحويل جميع الحروف الإنجليزية في النص إلى حروف صغيرة (Small)", "opts": ["<span class=\"lt\">أ)</span> حذف المسافات من النص", "<span class=\"lt\">ب)</span> تحويل جميع الحروف الإنجليزية في النص إلى حروف صغيرة (Small)", "<span class=\"lt\">ج)</span> تحويل أول حرف فقط إلى حرف صغير", "<span class=\"lt\">د)</span> تحويل جميع الحروف إلى حروف كبيرة (Capital)"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">42.</span> ما هو الكود الصحيح لإنشاء كائن تطبيق Flask جديد في ملف <span class=\"mono\">app.py</span>؟", "blocks": [], "exp": "بنبعت <span class=\"mono\">__name__</span> للـ <span class=\"mono\">Flask</span> عشان يعرف مكان الملف اللي شغال منه ويجيب منه الـ templates والـ static. بايثون مفيش فيها <span class=\"mono\">new</span>، ومفيش دالة اسمها <span class=\"mono\">create_flask</span>.", "ansHtml": "ب) app = Flask(__name__)", "ansText": "ب) app = Flask(__name__)", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">app = Flask(main)</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">app = Flask(__name__)</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">app = new Flask()</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">app = create_flask(__name__)</span>"], "ans": 1}, {"t": "mcq", "stem": "<span class=\"qn\">43.</span> ما الدالة المستخدمة في Flask لإرجاع بيانات بصيغة JSON لاستخدامها في واجهة برمجية (API)؟", "blocks": [], "exp": "<span class=\"mono\">jsonify()</span> بتحوّل القاموس أو الليست لرد JSON وبتظبط الـ Content-Type لوحده. أما <span class=\"mono\">render_template</span> بترجّع صفحة HTML، و<span class=\"mono\">redirect</span> بتحوّل المستخدم لمكان تاني، و<span class=\"mono\">url_for</span> بتجيب لينك لدالة.", "ansHtml": "ج) jsonify()", "ansText": "ج) jsonify()", "opts": ["<span class=\"lt\">أ)</span> <span class=\"mono\">render_template()</span>", "<span class=\"lt\">ب)</span> <span class=\"mono\">redirect()</span>", "<span class=\"lt\">ج)</span> <span class=\"mono\">jsonify()</span>", "<span class=\"lt\">د)</span> <span class=\"mono\">url_for()</span>"], "ans": 2}, {"t": "mcq", "stem": "<span class=\"qn\">44.</span> ما وظيفة <span class=\"mono\">session</span> في إطار العمل Flask؟", "blocks": [], "exp": "<span class=\"mono\">session</span> قاموس بيحفظه Flask لكل مستخدم لوحده بين الطلبات، وده اللي بنحفظ فيه إنه مسجّل دخول. محتاج <span class=\"mono\">secret_key</span> عشان البيانات تتشفّر. مش دالة HTML ولا أداة تشغيل خادم.", "ansHtml": "أ) قاموس خاص يحفظه Flask لكل مستخدم بين الطلبات", "ansText": "أ) قاموس خاص يحفظه Flask لكل مستخدم بين الطلبات", "opts": ["<span class=\"lt\">أ)</span> قاموس خاص يحفظه Flask لكل مستخدم بين الطلبات (مثل حفظ حالة تسجيل الدخول)", "<span class=\"lt\">ب)</span> دالة لإنشاء صفحات HTML", "<span class=\"lt\">ج)</span> أداة لتشغيل الخادم في وضع التطوير", "<span class=\"lt\">د)</span> مكتبة لتحويل النص إلى أرقام"], "ans": 0}, {"t": "tf", "stem": "<span class=\"qn\">1.</span> يجب كتابة الخوارزمية (Algorithm) بلغة برمجة معقدة.", "blocks": [], "exp": "يجب أن تُكتب الخوارزمية بلغة إنجليزية بسيطة.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">2.</span> كلما قل الوقت والذاكرة المطلوبان لتنفيذ الخوارزمية كانت أفضل.", "blocks": [], "exp": "الوقت والذاكرة والدقة من عوامل تقييم جودة الخوارزمية.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">3.</span> في Python يُعد الاسمـان <span class=\"mono\">myVar</span> و <span class=\"mono\">myvar</span> لمتغير واحد.", "blocks": [], "exp": "Python حساسة لحالة الأحرف (Case-Sensitive) فهما متغيران مختلفان.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">4.</span> نتيجة اختبار أي شرط تكون قيمة منطقية (Boolean) هي True أو False.", "blocks": [], "exp": "مثال: 3 &gt; 5 تعطي True.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">5.</span> المصفوفة (Array) تتميز بأن إضافة أو حذف العناصر منها دائماً سريع.", "blocks": [], "exp": "الوصول بالفهرس سريع، لكن الإضافة والحذف قد يكونان بطيئين إذا تطلبا إعادة ترتيب.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">6.</span> القائمة (List) في Python غير قابلة للتعديل بعد إنشائها.", "blocks": [], "exp": "القائمة قابلة للتعديل: يمكن إضافة وحذف وتغيير عناصرها.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">7.</span> الأمر <span class=\"mono\">append()</span> يضيف عنصراً إلى نهاية القائمة (List).", "blocks": [], "exp": "أما remove() فتحذف عنصراً محدداً.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">8.</span> في المكدس (Stack) تتم إضافة العناصر وإزالتها من الأعلى فقط.", "blocks": [], "exp": "المكدس يعمل بمبدأ LIFO (آخر ما يدخل أول ما يخرج).", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">9.</span> يمكن تغيير قيمة عنصر في الصف (Tuple) باستخدام الفهرس مثل <span class=\"mono\">colors[1] = \"yellow\"</span>.", "blocks": [], "exp": "الصف غير قابل للتعديل، ومحاولة التغيير تسبب خطأ.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">10.</span> الأمر <span class=\"mono\">continue</span> ينهي الحلقة بالكامل.", "blocks": [], "exp": "continue تتخطى التكرار الحالي فقط وتكمل الحلقة، والذي ينهيها هو break.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">11.</span> المجموعة (Set) في Python لا تسمح بالتكرار وغير مرتبة.", "blocks": [], "exp": "عند طباعة Set لا تظهر العناصر المكررة، ولا يُضمن ترتيب ظهورها.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">12.</span> يمكن الوصول إلى عناصر المجموعة (Set) باستخدام الفهرس (Index).", "blocks": [], "exp": "المجموعة غير مفهرسة، لذا لا يمكن الوصول لعناصرها بالفهرس.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">13.</span> الدالة (Function) كتلة من الكود قابلة لإعادة الاستخدام وتُستدعى متى احتجنا إليها.", "blocks": [], "exp": "تساعد الدوال على تنظيم الكود وتجنب التكرار.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">14.</span> العبارة <span class=\"mono\">return</span> تجعل الدالة تُعيد قيمة (Return Value).", "blocks": [], "exp": "مثال: دالة add(a, b) التي ترجع a + b.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">15.</span> يتيح التغليف (Encapsulation) التحقق من صحة البيانات (Validation) قبل تخزينها.", "blocks": [], "exp": "العبارة خاطئة: التغليف يُمكّن من التحقق وحماية البيانات، ولا يمنع التحقق منها.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">16.</span> تتضمن وثيقة SRS وصفاً للوظائف والمتطلبات غير الوظيفية (مثل سرعة الاستجابة) والقيود (مثل الميزانية).", "blocks": [], "exp": "هذه عناصر وثيقة SRS في مرحلة التحليل.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">17.</span> في نموذج الشلال (Waterfall) يمكن العودة بسهولة إلى مرحلة سابقة لتعديل المتطلبات.", "blocks": [], "exp": "نموذج الشلال غير مرن ولا يدعم تغيير المتطلبات بسهولة، وتكلفة إصلاح الأخطاء المتأخرة عالية.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">18.</span> تستطيع قراءة الخاصية الخاصة <span class=\"mono\">__age</span> مباشرة من خارج الفئة دون أي دالة.", "blocks": [], "exp": "يظهر الخطأ AttributeError، ويجب استخدام دالة get.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">19.</span> يركز نموذج RAD (Rapid Application Development) على النماذج الأولية (Prototypes) ومشاركة العميل المستمرة.", "blocks": [], "exp": "يقلل الاعتماد على الوثائق الرسمية المطولة.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">20.</span> بروتوكول HTTP لا يحتفظ بحالة بين الطلبات (Stateless) ولذلك نحتاج إلى الجلسات (Sessions).", "blocks": [], "exp": "كل طلب يصل دون ذاكرة عن الطلب السابق.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">21.</span> يجوز تخزين كلمات المرور كنص عادي إذا كان الموقع صغيراً.", "blocks": [], "exp": "يجب ألا تُخزن كلمات المرور كنص عادي أبداً لأن تسريب القاعدة يكشفها كلها.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">22.</span> يُعد النموذج الحلزوني (Spiral Model) مناسباً للمشاريع الصغيرة والبسيطة ذات الميزانية المحدودة.", "blocks": [], "exp": "هو مكلف ومعقد ويناسب المشاريع الكبيرة عالية المخاطر.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">23.</span> التجريد (Abstraction) يعني إظهار جميع تفاصيل التنفيذ الداخلية للمستخدم.", "blocks": [], "exp": "التجريد يخفي التفاصيل المعقدة ويقدم واجهة بسيطة.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">24.</span> تسمى الفئة التي ترث من فئة أخرى في Python الفئة الفرعية (Child class) أو المشتقة (Derived class).", "blocks": [], "exp": "وتُستخدم super().__init__() لاستدعاء مُنشئ الفئة الأصلية.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">25.</span> يكفي إجراء التحقق من صحة البيانات (Validation) في المتصفح فقط دون الخادم.", "blocks": [], "exp": "يجب ألا نثق بالتحقق الذي يتم في المتصفح فقط؛ يعمل التحقق على الخادم دائماً.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">26.</span> تعدد الأشكال (Polymorphism) يسمح باستخدام نفس اسم الدالة في فئات مختلفة بتنفيذ مختلف.", "blocks": [], "exp": "مثل الدالة move() في Car و Boat و Plane.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">27.</span> يُعد نموذج V-Model نسخة محسنة من نموذج الشلال تركز على التحقق (Verification) والتأكد (Validation) في كل مرحلة.", "blocks": [], "exp": "وهو غير مرن ويتطلب توثيقاً كبيراً.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">28.</span> تسجيل الخروج (Logout) في المثال يتم بحذف جدول <span class=\"mono\">users</span> من قاعدة البيانات.", "blocks": [], "exp": "يتم تسجيل الخروج بمسح بيانات الجلسة بالأمر session.clear().", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">29.</span> واجهة الـ API تتطلب أن يعرف المستدعي تفاصيل عملها الداخلي.", "blocks": [], "exp": "المستدعي محتاج يعرف يطلب إيه ويرجع له إيه، مش إزاي الحاجة شغالة من جوه.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">30.</span> الـ Private API تُستخدم داخل مؤسسة واحدة فقط.", "blocks": [], "exp": "الـ Private API للاستخدام الداخلي جوه المؤسسة بس.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">31.</span> JSON لغة برمجة.", "blocks": [], "exp": "JSON صيغة نصية لتبادل البيانات، مش لغة برمجة.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">32.</span> مستند XML يجب أن يحتوي على عنصر جذر واحد فقط.", "blocks": [], "exp": "لازم عنصر جذر واحد بس، وكل الوسوم التانية جواه.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">33.</span> أسماء الوسوم في XML غير حساسة لحالة الأحرف.", "blocks": [], "exp": "أسماء الوسوم في XML حساسة لحالة الأحرف (Case-sensitive).", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">34.</span> REST بروتوكول مثل HTTP.", "blocks": [], "exp": "REST نمط معماري ومجموعة قيود تصميم، مش بروتوكول زي HTTP.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">35.</span> مفهوم Stateless يعني أن الخادم لا يخزن أي بيانات نهائيًا.", "blocks": [], "exp": "الخادم بيحتفظ ببيانات الموارد، لكنه مش بيحتفظ بحالة الجلسة بين الطلبات.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">36.</span> في النظام متعدد الطبقات قد تسبب كل طبقة إضافية تأخيرًا.", "blocks": [], "exp": "كل طبقة إضافية بتزود شغل واتصال، فممكن تزود التأخير.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">37.</span> خلط البيانات والمنطق و HTML في دالة واحدة يسهّل الصيانة.", "blocks": [], "exp": "خلطهم بيصعّب الصيانة، لأن أي تغيير في التصميم بيمس المنطق.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">38.</span> كلمة View لها نفس المعنى في MVC و MVT.", "blocks": [], "exp": "في MVC الـ View واجهة العرض، وفي MVT هي الدالة اللي بتعالج الطلب وتربط البيانات بالقالب.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">39.</span> وضع <span class=\"mono\">debug=True</span> مخصص للتطوير فقط.", "blocks": [], "exp": "<span class=\"mono\">debug=True</span> بيطلع تفاصيل الأخطاء، فبيتستخدم في التطوير بس ومش بيتساب في التشغيل الحقيقي.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">40.</span> الدالة يمكن تعريفها مرة واستدعاؤها أي عدد من المرات.", "blocks": [], "exp": "الدالة بتتعرف مرة وبتتنادى كذا مرة.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">41.</span> المتغير المعرّف داخل الدالة يمكن استخدامه خارجها.", "blocks": [], "exp": "المتغير اللي جوه الدالة محلي، ومش بيتشاف من برا.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">42.</span> المتصفح يستقبل ما تطبعه الدالة بـ <span class=\"mono\">print</span>.", "blocks": [], "exp": "اللي بتطبعه <span class=\"mono\">print</span> بيروح لشاشة الخادم، والمتصفح بياخد اللي بترجعه <span class=\"mono\">return</span> بس.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">43.</span> يمكن تخزين الدالة في قاموس كقيمة.", "blocks": [], "exp": "الدوال في بايثون كائنات، فممكن تتحط كقيمة في قاموس وتتنادى منه.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">44.</span> البيانات القادمة من <span class=\"mono\">request.form</span> يمكن أن تحتاج تحويلًا إلى <span class=\"mono\">int</span>.", "blocks": [], "exp": "القيم اللي جاية من الفورم بتوصل نص، فلو هتحسب بيها لازم تحولها لـ <span class=\"mono\">int</span>.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">45.</span> <span class=\"mono\">calc_grade(75)</span> ترجع <span class=\"mono\">\"B\"</span>.", "blocks": [], "exp": "الشرط <span class=\"mono\">score &gt;= 75</span> بيتحقق، فبترجع B.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "tf", "stem": "<span class=\"qn\">46.</span> <span class=\"mono\">@login_required</span> يُكتب فوق <span class=\"mono\">@app.route</span>.", "blocks": [], "exp": "العكس هو الصح: <span class=\"mono\">@app.route</span> فوق و <span class=\"mono\">@login_required</span> تحتها.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">47.</span> <span class=\"mono\">*args</span> تجمع الوسائط المسمّاة في قاموس.", "blocks": [], "exp": "<span class=\"mono\">*args</span> بتجمع الوسائط الموضعية في tuple، و <span class=\"mono\">**kwargs</span> هي اللي بتجمع المسمّاة في قاموس.", "ansHtml": "", "ansText": "", "ans": false}, {"t": "tf", "stem": "<span class=\"qn\">48.</span> معالج <span class=\"mono\">@app.errorhandler(404)</span> دالة تعمل عند طلب صفحة غير موجودة.", "blocks": [], "exp": "الدالة دي بتشتغل لما حد يطلب صفحة مش موجودة.", "ansHtml": "", "ansText": "", "ans": true}, {"t": "out", "stem": "<span class=\"qn\">1.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">total = <span class=\"tk-n\">0</span>\n<span class=\"tk-k\">for</span> i <span class=\"tk-k\">in</span> <span class=\"tk-b\">range</span>(<span class=\"tk-n\">1</span>, <span class=\"tk-n\">6</span>):\n    total += i\n<span class=\"tk-b\">print</span>(total)</pre></div>"], "exp": "بنبدأ بـ total = 0. اللوب range(1, 6) بتلف على 1 و2 و3 و4 و5 (بتوقف قبل 6). كل لفة بنزود i على total: 0+1=1، بعدها 3، 6، 10، 15. في الآخر print بتطبع 15.", "ansHtml": "15", "ansText": "15", "ans": "15", "ansParts": ["15"]}, {"t": "out", "stem": "<span class=\"qn\">2.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">for</span> i <span class=\"tk-k\">in</span> <span class=\"tk-b\">range</span>(<span class=\"tk-n\">1</span>, <span class=\"tk-n\">10</span>, <span class=\"tk-n\">3</span>):\n    <span class=\"tk-b\">print</span>(i, end=<span class=\"tk-s\">\" \"</span>)</pre></div>"], "exp": "range(1, 10, 3) معناها ابدأ من 1، وقف قبل 10، وزوّد 3 كل لفة: 1، 4، 7، وبعد كده 10 مش أقل من 10 فاللوب بتقف. و end=\" \" بتخلي الطباعة على نفس السطر ورا بعضها بمسافة، فالنتيجة 1 4 7.", "ansHtml": "1 4 7", "ansText": "1 4 7", "ans": "1 4 7", "ansParts": ["1 4 7"]}, {"t": "out", "stem": "<span class=\"qn\">3.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">x = <span class=\"tk-n\">15</span>\n<span class=\"tk-k\">if</span> x &gt; <span class=\"tk-n\">10</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"A\"</span>)\n<span class=\"tk-k\">elif</span> x &gt; <span class=\"tk-n\">5</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"B\"</span>)\n<span class=\"tk-k\">else</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"C\"</span>)</pre></div>"], "exp": "x = 15. أول شرط x > 10 صح (15 أكبر من 10)، فبيطبع A ويخرج من السلسلة كلها. الـ elif والـ else مش بيتنفذوا خالص، لأن بايثون بتقف عند أول شرط يتحقق.", "ansHtml": "A", "ansText": "A", "ans": "A", "ansParts": ["A"]}, {"t": "out", "stem": "<span class=\"qn\">4.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">age = <span class=\"tk-n\">20</span>\nhas_id = <span class=\"tk-k\">False</span>\n<span class=\"tk-k\">if</span> age &gt;= <span class=\"tk-n\">18</span> <span class=\"tk-k\">and</span> has_id:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Enter\"</span>)\n<span class=\"tk-k\">elif</span> age &gt;= <span class=\"tk-n\">18</span> <span class=\"tk-k\">or</span> has_id:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Check\"</span>)\n<span class=\"tk-k\">else</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Deny\"</span>)</pre></div>"], "exp": "age = 20 و has_id = False. أول شرط: age >= 18 and has_id → الأول صح بس التاني غلط، والـ and محتاجة الاتنين صح، فالشرط كله غلط. تاني شرط: age >= 18 or has_id → مع الـ or واحد صح كفاية، فالشرط صح وبيطبع Check.", "ansHtml": "Check", "ansText": "Check", "ans": "Check", "ansParts": ["Check"]}, {"t": "out", "stem": "<span class=\"qn\">5.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">n = <span class=\"tk-n\">1</span>\ncount = <span class=\"tk-n\">0</span>\n<span class=\"tk-k\">while</span> n &lt; <span class=\"tk-n\">100</span>:\n    n *= <span class=\"tk-n\">3</span>\n    count += <span class=\"tk-n\">1</span>\n<span class=\"tk-b\">print</span>(count)</pre></div>"], "exp": "بنضرب في 3 كل لفة: 1 → 3 → 9 → 27 → 81 → 243. اللوب بتكمل طول ما n أصغر من 100. عدد اللفات اللي حصلت 5 (آخرها اللي وصلت فيه لـ 243)، فـ count = 5.", "ansHtml": "5", "ansText": "5", "ans": "5", "ansParts": ["5"]}, {"t": "out", "stem": "<span class=\"qn\">6.</span> كم مرة ستُطبع كلمة \"Hi\"؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">i = <span class=\"tk-n\">10</span>\n<span class=\"tk-k\">while</span> i &gt; <span class=\"tk-n\">0</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Hi\"</span>)\n    i -= <span class=\"tk-n\">4</span></pre></div>"], "exp": "i بيبدأ 10: اطبع Hi وبقى 6، اطبع Hi وبقى 2، اطبع Hi وبقى -2، وبعد كده -2 مش أكبر من صفر فاللوب بتقف. يعني اطبع 3 مرات.", "ansHtml": "3", "ansText": "3", "ans": "3", "ansParts": ["3"]}, {"t": "out", "stem": "<span class=\"qn\">7.</span> ما المشكلة في الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">i = <span class=\"tk-n\">0</span>\n<span class=\"tk-k\">while</span> i &lt; <span class=\"tk-n\">5</span>:\n    <span class=\"tk-b\">print</span>(i)</pre></div>"], "exp": "المشكلة إن i ثابت على 0 ومش بيتغير جوه اللوب، والشرط i < 5 دايمًا صح، فاللوب مش هتقف أبدًا — حلقة لا نهائية (Infinite Loop). الحل: نكتب i += 1 جوه اللوب عشان i يوصل 5 فيقف.", "ansHtml": "حلقة لا نهائية", "ansText": "حلقة لا نهائية", "ans": "حلقة لا نهائية", "ansParts": ["حلقة لا نهائية"]}, {"t": "out", "stem": "<span class=\"qn\">8.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">for</span> i <span class=\"tk-k\">in</span> <span class=\"tk-b\">range</span>(<span class=\"tk-n\">1</span>, <span class=\"tk-n\">10</span>):\n    <span class=\"tk-k\">if</span> i % <span class=\"tk-n\">2</span> == <span class=\"tk-n\">0</span>:\n        <span class=\"tk-k\">continue</span>\n    <span class=\"tk-k\">if</span> i &gt; <span class=\"tk-n\">6</span>:\n        <span class=\"tk-k\">break</span>\n    <span class=\"tk-b\">print</span>(i, end=<span class=\"tk-s\">\" \"</span>)</pre></div>"], "exp": "بنلف من 1 لـ 9. أي رقم زوجي (2، 4، 6، 8) الـ continue بتتخطاه وتروح للفة اللي بعدها. الأرقام الفردية 1، 3، 5 بتتطبع. لما نوصل 7: الشرط i > 6 صح، فالـ break بتوقف اللوب قبل ما يطبع 7. فالنتيجة 1 3 5.", "ansHtml": "1 3 5", "ansText": "1 3 5", "ans": "1 3 5", "ansParts": ["1 3 5"]}, {"t": "out", "stem": "<span class=\"qn\">9.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">square</span>(x):\n    <span class=\"tk-k\">return</span> x * x\n\n<span class=\"tk-b\">print</span>(square(<span class=\"tk-n\">4</span>) + square(<span class=\"tk-n\">2</span>))</pre></div>"], "exp": "square بترجع الرقم مضروب في نفسه. square(4) = 16، و square(2) = 4، والجمع 16 + 4 = 20، والـ print بتطبع 20.", "ansHtml": "20", "ansText": "20", "ans": "20", "ansParts": ["20"]}, {"t": "out", "stem": "<span class=\"qn\">10.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">greet</span>(name):\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Hello\"</span>, name)\n\nresult = greet(<span class=\"tk-s\">\"Sara\"</span>)\n<span class=\"tk-b\">print</span>(result)</pre></div>"], "exp": "greet بتطبع Hello Sara جوه الدالة. بس الدالة مفيهاش return، وأي دالة في بايثون من غير return بترجع None. فـ result = None، والـ print التانية بتطبع None.", "ansHtml": "Hello Sara ثم None", "ansText": "Hello Sara ثم None", "ans": "Hello Sara ثم None", "ansParts": ["Hello Sara", "None"]}, {"t": "out", "stem": "<span class=\"qn\">11.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">min_max</span>(nums):\n    <span class=\"tk-k\">return</span> <span class=\"tk-b\">min</span>(nums), <span class=\"tk-b\">max</span>(nums)\n\na, b = min_max([<span class=\"tk-n\">4</span>, <span class=\"tk-n\">9</span>, <span class=\"tk-n\">1</span>, <span class=\"tk-n\">7</span>])\n<span class=\"tk-b\">print</span>(a, b)</pre></div>"], "exp": "min_max بترجع قيمتين مع بعض في tuple: (أصغر قيمة، أكبر قيمة) = (1, 9). سطر a, b = ... بيفك الـ tuple بالترتيب، فـ a = 1 و b = 9. والطباعة 1 9.", "ansHtml": "1 9", "ansText": "1 9", "ans": "1 9", "ansParts": ["1 9"]}, {"t": "out", "stem": "<span class=\"qn\">12.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">count_even_odd</span>(nums):\n    even = <span class=\"tk-n\">0</span>\n    <span class=\"tk-k\">for</span> n <span class=\"tk-k\">in</span> nums:\n        <span class=\"tk-k\">if</span> n % <span class=\"tk-n\">2</span> == <span class=\"tk-n\">0</span>:\n            even += <span class=\"tk-n\">1</span>\n    <span class=\"tk-k\">return</span> even\n\ne = count_even([<span class=\"tk-n\">2</span>, <span class=\"tk-n\">5</span>, <span class=\"tk-n\">8</span>, <span class=\"tk-n\">11</span>, <span class=\"tk-n\">14</span>])\n<span class=\"tk-b\">print</span>(e)</pre></div>"], "exp": "بنعدّ الأعداد الزوجية في القائمة: 2 زوجي، 5 فردي، 8 زوجي، 11 فردي، 14 زوجي → العدّاد بيبقى 3. ملاحظة مهمة: الكود بينادي count_even بس الدالة اسمها count_even_odd، فلو سِبتها كده بايثون هتطلع NameError لأن الاسم مش موجود. لو صحّحت الاسم، الناتج 3.", "ansHtml": "3", "ansText": "3", "ans": "3", "ansParts": ["3"]}, {"t": "out", "stem": "<span class=\"qn\">13.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">x = <span class=\"tk-n\">5</span>\n<span class=\"tk-k\">def</span> <span class=\"tk-f\">change</span>():\n    x = <span class=\"tk-n\">10</span>\n    <span class=\"tk-b\">print</span>(x, end=<span class=\"tk-s\">\" \"</span>)\n\nchange()\n<span class=\"tk-b\">print</span>(x)</pre></div>"], "exp": "x اللي برّه = 5. جوه change فيه x جديد (متغير محلي) = 10، فبيطبع 10. لما الدالة تخلص المتغير المحلي بيتمسح، والـ print اللي برّه بتشوف الـ x الأصلي = 5. فالنتيجة 10 5.", "ansHtml": "10 5", "ansText": "10 5", "ans": "10 5", "ansParts": ["10 5"]}, {"t": "out", "stem": "<span class=\"qn\">14.</span> ماذا يحدث عند تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">total = <span class=\"tk-n\">10</span>\n<span class=\"tk-k\">def</span> <span class=\"tk-f\">add</span>():\n    total = total + <span class=\"tk-n\">5</span>\n    <span class=\"tk-k\">return</span> total\n\n<span class=\"tk-b\">print</span>(add())</pre></div>"], "exp": "لما بتعدّل متغير جوه دالة، بايثون بتعتبره متغير محلي للدالة دي. فسطر total = total + 5 بيحاول يقرأ total المحلي قبل ما يتعرّف، فبيطلع UnboundLocalError. الحل: تكتب global total جوه الدالة قبل ما تستخدمه.", "ansHtml": "UnboundLocalError", "ansText": "UnboundLocalError", "ans": "UnboundLocalError", "ansParts": ["UnboundLocalError"]}, {"t": "out", "stem": "<span class=\"qn\">15.</span> ما الغرض من السطر التالي داخل دالة المسار؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">if</span> request.method == <span class=\"tk-s\">\"POST\"</span>:</pre></div>"], "exp": "السطر بيفحص نوع الطلب: GET معناها المستخدم فتح الصفحة، و POST معناها إنه بعت الفورم. فالشرط بيخلي كود المعالجة يشتغل بس لما الفورم يتبعت، مش أول ما الصفحة تفتح.", "ansHtml": "تنفيذ الكود فقط عند إرسال النموذج (طلب POST)", "ansText": "تنفيذ الكود فقط عند إرسال النموذج (طلب POST)", "ans": "تنفيذ الكود فقط عند إرسال النموذج (طلب POST)", "ansParts": ["تنفيذ الكود فقط عند إرسال النموذج (طلب POST)"]}, {"t": "out", "stem": "<span class=\"qn\">16.</span> أدخل المستخدم القيمة \" Ahmed\" في حقل <span class=\"mono\">username</span>. ما قيمة المتغير <span class=\"mono\">username</span> بعد تنفيذ السطر التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">username = request.form[<span class=\"tk-s\">\"username\"</span>].<span class=\"tk-b\">strip</span>()</pre></div>"], "exp": "strip() بتشيل المسافات الزايدة من أول النص وآخره. القيمة كانت \" Ahmed\" فيها مسافة في الأول، فبعد strip بقت \"Ahmed\".", "ansHtml": "\"Ahmed\"", "ansText": "\"Ahmed\"", "ans": "\"Ahmed\"", "ansParts": ["\"Ahmed\""]}, {"t": "out", "stem": "<span class=\"qn\">17.</span> أدخل المستخدم \" Sara.Ali@Gmail.COM\" في حقل <span class=\"mono\">email</span>. ما قيمة <span class=\"mono\">email</span> بعد تنفيذ السطر التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">email = request.form[<span class=\"tk-s\">\"email\"</span>].<span class=\"tk-b\">strip</span>().<span class=\"tk-b\">lower</span>()</pre></div>"], "exp": "strip() شالت المسافات (مفيش هنا)، و lower() حوّلت كل الحروف لحروف صغيرة، فـ Sara.Ali@Gmail.COM بقت sara.ali@gmail.com.", "ansHtml": "\"sara.ali@gmail.com\"", "ansText": "\"sara.ali@gmail.com\"", "ans": "\"sara.ali@gmail.com\"", "ansParts": ["\"sara.ali@gmail.com\""]}, {"t": "out", "stem": "<span class=\"qn\">18.</span> في حقل الإدخال التالي، أي سمة يعتمد عليها Flask عند قراءة القيمة باستخدام <span class=\"mono\">request.form[\"email\"]</span>؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>html</em></div><pre class=\"code\">&lt;<span class=\"tk-b\">input</span> <span class=\"tk-b\">type</span>=<span class=\"tk-s\">\"email\"</span> id=<span class=\"tk-s\">\"user_mail\"</span> name=<span class=\"tk-s\">\"email\"</span> placeholder=<span class=\"tk-s\">\"Your email\"</span>&gt;</pre></div>"], "exp": "Flask بيقرأ القيم من request.form بالمفتاح اللي هو السمة name، مش id. الـ id للربط مع الـ label وللـ CSS والـ JS، إنما اللي بيتبعت للسيرفر فعلًا هو name.", "ansHtml": "السمة name", "ansText": "السمة name", "ans": "السمة name", "ansParts": ["السمة name"]}, {"t": "out", "stem": "<span class=\"qn\">19.</span> ما هي الوظيفة الأساسية للدالة <span class=\"mono\">len()</span> في الكود البرمجي التالي بلغة بايثون؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">if</span> <span class=\"tk-b\">len</span>(password) &lt;= <span class=\"tk-n\">7</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Invalid\"</span>)</pre></div>"], "exp": "len() بترجع عدد الحروف في النص. هنا بنشوف لو كلمة المرور 7 حروف أو أقل، ونطبع Invalid. يعني len هي اللي بتقيس طول كلمة المرور.", "ansHtml": "حساب عدد الأحرف في كلمة المرور", "ansText": "حساب عدد الأحرف في كلمة المرور", "ans": "حساب عدد الأحرف في كلمة المرور", "ansParts": ["حساب عدد الأحرف في كلمة المرور"]}, {"t": "out", "stem": "<span class=\"qn\">20.</span> لماذا نستخدم <span class=\"mono\">lower()</span> مع البريد الإلكتروني قبل حفظه؟", "blocks": [], "exp": "عشان الإيميلات بتتكتب بأحرف كبيرة وصغيرة، ولو خزّناها زي ما هي ممكن نفس الإيميل يتسجل مرتين ويبوظ تسجيل الدخول. lower() بتوحّدها كلها حروف صغيرة فالمقارنة والبحث يبقوا مظبوطين.", "ansHtml": "توحيد شكل البريد الإلكتروني", "ansText": "توحيد شكل البريد الإلكتروني", "ans": "توحيد شكل البريد الإلكتروني", "ansParts": ["توحيد شكل البريد الإلكتروني"]}, {"t": "out", "stem": "<span class=\"qn\">21.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">import</span> json\n\ndata = <span class=\"tk-s\">'{\"name\": \"Mona\", \"skills\": [\"Python\", \"SQL\"]}'</span>\nuser = json.loads(data)\n<span class=\"tk-b\">print</span>(user[<span class=\"tk-s\">\"skills\"</span>][<span class=\"tk-n\">1</span>])</pre></div>"], "exp": "json.loads بتحوّل النص لقاموس بايثون. user[\"skills\"] قائمة فيها [\"Python\", \"SQL\"]، والـ [1] بتاخد العنصر التاني لأن الفهرسة بتبدأ من 0، فالناتج SQL.", "ansHtml": "SQL", "ansText": "SQL", "ans": "SQL", "ansParts": ["SQL"]}, {"t": "out", "stem": "<span class=\"qn\">22.</span> ما ناتج تنفيذ الكود التالي؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">import</span> json\n\nstudent = {<span class=\"tk-s\">\"name\"</span>: <span class=\"tk-s\">\"Ali\"</span>, <span class=\"tk-s\">\"passed\"</span>: <span class=\"tk-k\">True</span>}\ntext = json.dumps(student)\n<span class=\"tk-b\">print</span>(text)\n<span class=\"tk-b\">print</span>(<span class=\"tk-b\">type</span>(text))</pre></div>"], "exp": "json.dumps بتحوّل القاموس لنص JSON. لاحظ إن True بقت true (بايثون بتكتب True، و JSON بتكتب true). والناتج نص، فالنوع str.", "ansHtml": "{\"name\": \"Ali\", \"passed\": true} ثم &lt;class 'str'&gt;", "ansText": "{\"name\": \"Ali\", \"passed\": true} ثم <class 'str'>", "ans": "{\"name\": \"Ali\", \"passed\": true} ثم <class 'str'>", "ansParts": ["{\"name\": \"Ali\", \"passed\": true}", "<class 'str'>"]}, {"t": "out", "stem": "<span class=\"qn\">23.</span> في مستند XML التالي، ماذا يُسمّى الجزء <span class=\"mono\">id=\"5\"</span>؟", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>xml</em></div><pre class=\"code\">&lt;student id=<span class=\"tk-s\">\"5\"</span>&gt;\n    &lt;name&gt;Ali&lt;/name&gt;\n    &lt;grade&gt;A&lt;/grade&gt;\n&lt;/student&gt;</pre></div>"], "exp": "الجزء id=\"5\" جوه التاج الافتتاحي اسمه سمة (Attribute)، وبيوصف العنصر. أما name و grade فدول عناصر (Elements) جوه العنصر student.", "ansHtml": "سمة (Attribute)", "ansText": "سمة (Attribute)", "ans": "سمة (Attribute)", "ansParts": ["سمة (Attribute)"]}, {"t": "out", "stem": "<span class=\"qn\">24.</span> ما ناتج تنفيذ الكود:", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">greet</span>(name, greeting=<span class=\"tk-s\">\"Hello\"</span>):\n    message = <span class=\"tk-s\">f\"{greeting}, {name}!\"</span>\n    <span class=\"tk-k\">return</span> message\n\ngreet(<span class=\"tk-s\">\"Ali\"</span>, greeting=<span class=\"tk-s\">\"Welcome\"</span>)</pre></div>"], "exp": "الدالة بتبني الرسالة بالشكل {greeting}, {name}! وترجعها، فبتبقى Welcome, Ali!. خد بالك إن السؤال من غير print، فالقيمة دي هي اللي الدالة بترجعها.", "ansHtml": "Welcome, Ali!", "ansText": "Welcome, Ali!", "ans": "Welcome, Ali!", "ansParts": ["Welcome, Ali!"]}, {"t": "out", "stem": "<span class=\"qn\">25.</span> ما ناتج التنفيذ:", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">calc_grade</span>(score):\n    <span class=\"tk-k\">if</span> score &gt;= <span class=\"tk-n\">90</span>: <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"A\"</span>\n    <span class=\"tk-k\">if</span> score &gt;= <span class=\"tk-n\">75</span>: <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"B\"</span>\n    <span class=\"tk-k\">if</span> score &gt;= <span class=\"tk-n\">60</span>: <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"C\"</span>\n    <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"F\"</span>\n\n<span class=\"tk-k\">for</span> s <span class=\"tk-k\">in</span> [<span class=\"tk-n\">95</span>, <span class=\"tk-n\">74</span>, <span class=\"tk-n\">60</span>]:\n    <span class=\"tk-b\">print</span>(calc_grade(s), end=<span class=\"tk-s\">\" \"</span>)</pre></div>"], "exp": "95: أول شرط (>= 90) صح → A. 74: الأول غلط، والتاني (>= 75) غلط، والتالت (>= 60) صح → C. 60: التالت صح لأن 60 >= 60 → C. والـ end=\" \" خلت النتيجة على سطر واحد: A C C.", "ansHtml": "A C C", "ansText": "A C C", "ans": "A C C", "ansParts": ["A C C"]}, {"t": "out", "stem": "<span class=\"qn\">26.</span> اكتب ناتج تنفيذ الكود التالي:", "blocks": ["<div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">greet</span>(name, greeting=<span class=\"tk-s\">\"Hello\"</span>):\n    message = <span class=\"tk-s\">f\"{greeting}, {name}!\"</span>\n    <span class=\"tk-k\">return</span> message\n\n<span class=\"tk-b\">print</span>(greet(greeting=<span class=\"tk-s\">\"Hi\"</span>, name=<span class=\"tk-s\">\"Sara\"</span>))</pre></div>"], "exp": "الاستدعاء بالأسماء: greeting = \"Hi\" و name = \"Sara\". الـ f-string بتحط كل قيمة في مكانها الصح في الرسالة، فبتطبع Hi, Sara!.", "ansHtml": "Hi, Sara!", "ansText": "Hi, Sara!", "ans": "Hi, Sara!", "ansParts": ["Hi, Sara!"]}, {"t": "prog", "stem": "<span class=\"qn\">1.</span> اكتب دالة بلغة Python باسم <span class=\"mono\">calc_grade</span> تستقبل درجة الطالب <span class=\"mono\">score</span> وتُرجع تقديره حسب الجدول التالي:", "blocks": ["<table class=\"tbl\" style=\"width:70%\"><tbody><tr><th>الدرجة</th><th>التقدير</th></tr><tr><td>من 90 فأكثر</td><td>A</td></tr><tr><td>من 75 إلى أقل من 90</td><td>B</td></tr><tr><td>من 60 إلى أقل من 75</td><td>C</td></tr><tr><td>أقل من 60</td><td>F</td></tr></tbody></table>"], "exp": "بنستقبل الدرجة في score، وبنشوفها بالترتيب من الأعلى للأقل: لو 90 أو أكتر نرجع A ونخرج من الدالة. لو لأ نشوف 75 أو أكتر نرجع B، وبعدها 60 أو أكتر نرجع C، وأي حاجة أقل من 60 ترجع F. مع 82: شرط الـ 90 غلط، وشرط الـ 75 صح فنرجع B. مهم جدًا: الترتيب من الأعلى للأقل، لأن لو بدأنا بـ 60 الأول أي درجة فوق 60 كانت هتاخد C غلط.", "ansHtml": "B", "ansText": "B", "ans": "B", "model": "<p class=\"a-line\"><span class=\"a-tag\">الناتج</span> <span class=\"a-val\" dir=\"auto\">B</span></p><div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">calc_grade</span>(score):\n    <span class=\"tk-k\">if</span> score &gt;= <span class=\"tk-n\">90</span>:\n        <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"A\"</span>\n    <span class=\"tk-k\">elif</span> score &gt;= <span class=\"tk-n\">75</span>:\n        <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"B\"</span>\n    <span class=\"tk-k\">elif</span> score &gt;= <span class=\"tk-n\">60</span>:\n        <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"C\"</span>\n    <span class=\"tk-k\">else</span>:\n        <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"F\"</span>\n\n<span class=\"tk-b\">print</span>(calc_grade(<span class=\"tk-n\">82</span>))   <span class=\"tk-c\"># B</span></pre></div><p class=\"a-lab\">حل بديل مقبول (if منفصلة مع return):</p><div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">calc_grade</span>(score):\n    <span class=\"tk-k\">if</span> score &gt;= <span class=\"tk-n\">90</span>: <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"A\"</span>\n    <span class=\"tk-k\">if</span> score &gt;= <span class=\"tk-n\">75</span>: <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"B\"</span>\n    <span class=\"tk-k\">if</span> score &gt;= <span class=\"tk-n\">60</span>: <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"C\"</span>\n    <span class=\"tk-k\">return</span> <span class=\"tk-s\">\"F\"</span></pre></div>", "rub": [{"l": "تعريف الدالة calc_grade", "r": "def\\s+calc_grade\\s*\\("}, {"l": "الشروط الثلاثة 90 و75 و60", "r": "90[\\s\\S]*75[\\s\\S]*60"}, {"l": "التقديرات A وB وC وF", "r": "A[\\s\\S]*B[\\s\\S]*C[\\s\\S]*F"}, {"l": "إرجاع القيمة بـ return", "r": "\\breturn\\b"}, {"l": "استدعاء الدالة وطباعة الناتج", "r": "print\\s*\\(\\s*calc_grade"}]}, {"t": "prog", "stem": "<span class=\"qn\">2.</span> اكتب دالة باسم <span class=\"mono\">count_even</span> تستقبل قائمة أعداد وتُرجع عدد الأعداد الزوجية فيها، ثم استدعِ الدالة على القائمة <span class=\"mono\">nums</span> التالية واطبع النتيجة:", "blocks": [], "exp": "بنعمل عدّاد count = 0. بنلف على كل رقم في القائمة، ولو الرقم باقي قسمته على 2 بصفر يبقى زوجي فنزود العدّاد واحد. في الآخر نرجع العدّاد. القائمة [6, 15, 8, 11, 10]: 6 زوجي، 15 فردي، 8 زوجي، 11 فردي، 10 زوجي → الناتج 3.", "ansHtml": "3", "ansText": "3", "ans": "3", "model": "<p class=\"a-line\"><span class=\"a-tag\">الناتج</span> <span class=\"a-val\" dir=\"auto\">3</span></p><div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">def</span> <span class=\"tk-f\">count_even</span>(nums):\n    count = <span class=\"tk-n\">0</span>\n    <span class=\"tk-k\">for</span> n <span class=\"tk-k\">in</span> nums:\n        <span class=\"tk-k\">if</span> n % <span class=\"tk-n\">2</span> == <span class=\"tk-n\">0</span>:\n            count += <span class=\"tk-n\">1</span>\n    <span class=\"tk-k\">return</span> count\n\nnums = [<span class=\"tk-n\">6</span>, <span class=\"tk-n\">15</span>, <span class=\"tk-n\">8</span>, <span class=\"tk-n\">11</span>, <span class=\"tk-n\">10</span>]\n<span class=\"tk-b\">print</span>(count_even(nums))</pre></div>", "rub": [{"l": "تعريف الدالة count_even", "r": "def\\s+count_even\\s*\\("}, {"l": "حلقة for على القائمة", "r": "for\\s+\\w+\\s+in\\s+"}, {"l": "اختبار العدد الزوجي % 2 == 0", "r": "%\\s*2\\s*==\\s*0"}, {"l": "عدّاد يزيد بواحد", "r": "\\+=\\s*1"}, {"l": "إرجاع الناتج بـ return", "r": "\\breturn\\b"}, {"l": "تعريف nums واستدعاء الدالة", "r": "nums\\s*=[\\s\\S]*print\\s*\\(\\s*count_even"}]}, {"t": "prog", "stem": "<span class=\"qn\">3.</span> اكتب برنامجًا يطلب من المستخدم كلمة مرور، ويطبع <span class=\"mono\">Invalid</span> إذا كانت أقل من 8 أحرف، وإلا يطبع <span class=\"mono\">Valid</span>.", "blocks": [], "exp": "input بتقرأ اللي المستخدم كتبه وترجعه كنص. len بتحسب عدد الحروف. لو أقل من 8 نطبع Invalid، غير كده نطبع Valid. لو كتب abc123 (6 حروف) → Invalid، ولو كتب abc12345 (8 حروف) → Valid.", "ansHtml": "لو كتبت abc123 → Invalid، ولو كتبت abc12345 → Valid", "ansText": "لو كتبت abc123 → Invalid، ولو كتبت abc12345 → Valid", "ans": "لو كتبت abc123 → Invalid، ولو كتبت abc12345 → Valid", "model": "<p class=\"a-line\"><span class=\"a-tag\">الناتج</span> <span class=\"a-val\" dir=\"auto\">لو كتبت abc123 → Invalid، ولو كتبت abc12345 → Valid</span></p><div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">password = <span class=\"tk-b\">input</span>(<span class=\"tk-s\">\"Enter password: \"</span>)\n\n<span class=\"tk-k\">if</span> <span class=\"tk-b\">len</span>(password) &lt; <span class=\"tk-n\">8</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Invalid\"</span>)\n<span class=\"tk-k\">else</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"Valid\"</span>)</pre></div>", "rub": [{"l": "قراءة كلمة المرور بـ input", "r": "input\\s*\\("}, {"l": "حساب الطول بـ len", "r": "len\\s*\\("}, {"l": "الشرط أقل من 8", "r": "<\\s*8"}, {"l": "طباعة Invalid", "r": "invalid"}, {"l": "طباعة Valid", "r": "valid"}, {"l": "if و else", "r": "\\bif\\b[\\s\\S]*\\belse\\b"}]}, {"t": "prog", "stem": "<span class=\"qn\">4.</span> اكتب برنامجًا يطبع الأعداد الزوجية من 1 إلى 20 باستخدام حلقة <span class=\"mono\">for</span>.", "blocks": [], "exp": "range(2, 21, 2) بتبدأ من 2 وتقف قبل 21 وتزيد 2 كل لفة، فبتطلع الأعداد الزوجية من 2 لـ 20. ولو استخدمت range(1, 21) مع شرط if i % 2 == 0 تطلع نفس النتيجة.", "ansHtml": "2 4 6 8 10 12 14 16 18 20", "ansText": "2 4 6 8 10 12 14 16 18 20", "ans": "2 4 6 8 10 12 14 16 18 20", "model": "<p class=\"a-line\"><span class=\"a-tag\">الناتج</span> <span class=\"a-val\" dir=\"auto\">2 4 6 8 10 12 14 16 18 20</span></p><div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">for</span> i <span class=\"tk-k\">in</span> <span class=\"tk-b\">range</span>(<span class=\"tk-n\">2</span>, <span class=\"tk-n\">21</span>, <span class=\"tk-n\">2</span>):\n    <span class=\"tk-b\">print</span>(i)</pre></div>", "rub": [{"l": "حلقة for", "r": "\\bfor\\b"}, {"l": "استخدام range", "r": "range\\s*\\("}, {"l": "طباعة العدد", "r": "print\\s*\\("}, {"l": "توليد الأعداد الزوجية (خطوة 2 أو % 2 == 0)", "r": "range\\s*\\(\\s*2\\s*,\\s*21\\s*,\\s*2|%\\s*2\\s*==\\s*0"}]}, {"t": "prog", "stem": "<span class=\"qn\">5.</span> اكتب برنامجًا يضع <span class=\"mono\">x = 15</span> ويطبع <span class=\"mono\">A</span> إذا كانت أكبر من 10، و<span class=\"mono\">B</span> إذا كانت أكبر من 5، و<span class=\"mono\">C</span> غير ذلك.", "blocks": [], "exp": "الشرط الأول هو اللي بيتحقق لأن 15 أكبر من 10، فبيطبع A وبيتخطى elif و else. ولو كانت x = 7 كان طبع B، ولو كانت 3 كان طبع C.", "ansHtml": "A", "ansText": "A", "ans": "A", "model": "<p class=\"a-line\"><span class=\"a-tag\">الناتج</span> <span class=\"a-val\" dir=\"auto\">A</span></p><div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\">x = <span class=\"tk-n\">15</span>\n<span class=\"tk-k\">if</span> x &gt; <span class=\"tk-n\">10</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"A\"</span>)\n<span class=\"tk-k\">elif</span> x &gt; <span class=\"tk-n\">5</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"B\"</span>)\n<span class=\"tk-k\">else</span>:\n    <span class=\"tk-b\">print</span>(<span class=\"tk-s\">\"C\"</span>)</pre></div>", "rub": [{"l": "تعيين x = 15", "r": "x\\s*=\\s*15"}, {"l": "شرط x > 10", "r": "x\\s*>\\s*10"}, {"l": "شرط x > 5", "r": "x\\s*>\\s*5"}, {"l": "طباعة A وB وC", "r": "A[\\s\\S]*B[\\s\\S]*C"}, {"l": "elif و else", "r": "\\b(elif|else)\\b"}]}, {"t": "prog", "stem": "<span class=\"qn\">6.</span> اكتب برنامجًا يطبع الأعداد من 1 إلى 10 ويتخطى العدد 5 باستخدام <span class=\"mono\">continue</span>.", "blocks": [], "exp": "continue بتتخطى اللفة الحالية بس وترجع لأول الحلقة، فبتطبع كل الأعداد ما عدا 5. ولو كتبت break بدالها كانت الحلقة وقفت خالص عند 5.", "ansHtml": "1 2 3 4 6 7 8 9 10", "ansText": "1 2 3 4 6 7 8 9 10", "ans": "1 2 3 4 6 7 8 9 10", "model": "<p class=\"a-line\"><span class=\"a-tag\">الناتج</span> <span class=\"a-val\" dir=\"auto\">1 2 3 4 6 7 8 9 10</span></p><div class=\"term\"><div class=\"bar\"><i></i><i></i><i></i><em>python</em></div><pre class=\"code\"><span class=\"tk-k\">for</span> i <span class=\"tk-k\">in</span> <span class=\"tk-b\">range</span>(<span class=\"tk-n\">1</span>, <span class=\"tk-n\">11</span>):\n    <span class=\"tk-k\">if</span> i == <span class=\"tk-n\">5</span>:\n        <span class=\"tk-k\">continue</span>\n    <span class=\"tk-b\">print</span>(i)</pre></div>", "rub": [{"l": "حلقة for", "r": "\\bfor\\b"}, {"l": "range من 1 إلى 11", "r": "range\\s*\\(\\s*1\\s*,\\s*11"}, {"l": "الشرط i == 5", "r": "i\\s*==\\s*5"}, {"l": "استخدام continue", "r": "\\bcontinue\\b"}, {"l": "طباعة i", "r": "print\\s*\\(\\s*i\\s*\\)"}]}];
+var N = DATA.length;
+var PTS = {mcq:1, tf:1, out:2, prog:4};
+var SECN = ['القسم الأول: اختار الاجابة الصحيحة','القسم الثاني: أسئلة صح أم خطأ (True / False)','القسم الثالث: ما ناتج تنفيذ الكود؟','القسم الرابع: اكتب برنامج'];
+var SECOF = {mcq:0, tf:1, out:2, prog:3};
+var A = new Array(N).fill(null);
+var submitted = false;
+var BLOCKS = [];
+var doc = document.getElementById('doc');
+
+function norm(x){
+  return String(x==null?'':x).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+    .replace(/(\d)\.0+(?!\d)/g,'$1')
+    .replace(/[\s\u00A0\u200E\u200F\u202A-\u202E]+/g,'')
+    .replace(/[.,\u060C;\u061B:!?\u061F"'()\[\]{}<>\u00AB\u00BB\-_\/\\|]/g,'');
+}
+function scoreQ(i){
+  var q=DATA[i], a=A[i];
+  if(a===null||a===undefined||a==='') return 0;
+  if(q.t==='mcq'||q.t==='tf') return a===q.ans?1:0;
+  if(q.t==='out'){
+    var parts=q.ansParts.map(norm), u=norm(a);
+    if(parts.length===1) return u===parts[0]?1:0;
+    var hit=parts.filter(function(p){return p&&u.indexOf(p)>=0;}).length;
+    return hit/parts.length;
+  }
+  var h=q.rub.filter(function(it){return new RegExp(it.r,'i').test(a);}).length;
+  return h/q.rub.length;
+}
+function mk(html){ var d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild; }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+
+/* ---------- بناء الأسئلة ---------- */
+function buildAll(){
+  BLOCKS.push(mk('<div class="blk"><div class="exhead">'
+    + '<h1 class="sheet-title">امتحان تفاعلي</h1>'
+    + '<p class="sheet-sub">تطبيقات في برمجة الحاسب</p>'
+    + '<p class="salah">صَلِّ على النبي</p>'
+    + '<p class="note">124 سؤال في 4 أقسام. اختار الإجابة، واكتب الناتج والكود، وبعد ما تسلّم هتشوف نتيجتك وغلطك.</p>'
+    + '</div></div>'));
+
+  var last=-1;
+  for(var i=0;i<N;i++){
+    var q=DATA[i], sec=SECOF[q.t];
+    if(sec!==last){
+      var head=mk('<div class="blk"><p class="sec-head"><span>'+SECN[sec]+'</span></p></div>');
+      if(last>=0) head.classList.add('newpage');
+      BLOCKS.push(head); last=sec;
+    }
+    BLOCKS.push(buildQ(i,q));
+    var ex=mk('<div class="blk qexpl-blk" data-x="'+i+'"></div>');
+    BLOCKS.push(ex);
+  }
+}
+
+function buildQ(i,q){
+  var h='<div class="blk"><div class="q q-'+q.t+'" data-i="'+i+'"><p class="stem">'+q.stem+'</p>'+q.blocks.join('');
+  if(q.t==='mcq'){
+    h+='<div class="opts">';
+    for(var k=0;k<q.opts.length;k++) h+='<button type="button" class="opt" data-k="'+k+'">'+q.opts[k]+'</button>';
+    h+='</div>';
+  } else if(q.t==='tf'){
+    h+='<div class="tfrow"><button type="button" data-v="1">\u0635\u062D \u2713</button><button type="button" data-v="0">\u062E\u0637\u0623 \u2717</button></div>';
+  } else {
+    var ph = q.t==='prog' ? '\u0627\u0643\u062A\u0628 \u0627\u0644\u0643\u0648\u062F \u0647\u0646\u0627...' : '\u0627\u0643\u062A\u0628 \u0627\u0644\u0646\u0627\u062A\u062C \u0647\u0646\u0627...';
+    h+='<p class="alab">'+(q.t==='prog'?'\u0627\u0643\u062A\u0628 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062C \u0643\u0627\u0645\u0644:':'\u0627\u0643\u062A\u0628 \u0627\u0644\u0646\u0627\u062A\u062C:')+'</p>';
+    h+='<textarea class="answerbox'+(q.t==='prog'?' code':'')+'" dir="auto" placeholder="'+ph+'">'+esc(A[i]||'')+'</textarea>';
+  }
+  h+='</div></div>';
+  var b=mk(h);
+  wire(b,i,q);
+  return b;
+}
+
+function wire(b,i,q){
+  var qEl=b.querySelector('.q');
+  if(q.t==='mcq'){
+    var btns=b.querySelectorAll('button.opt');
+    for(var k=0;k<btns.length;k++){
+      btns[k].addEventListener('click', function(){
+        if(submitted) return;
+        A[i]=parseInt(this.getAttribute('data-k'),10);
+        refresh(i); progress();
+      });
+    }
+  } else if(q.t==='tf'){
+    var tb=b.querySelectorAll('.tfrow button');
+    for(var j=0;j<tb.length;j++){
+      tb[j].addEventListener('click', function(){
+        if(submitted) return;
+        A[i]=this.getAttribute('data-v')==='1';
+        refresh(i); progress();
+      });
+    }
+  } else {
+    var ta=b.querySelector('.answerbox');
+    ta.addEventListener('input', function(){ A[i]=ta.value; progress(); });
+  }
+}
+
+function refresh(i){
+  var q=DATA[i], b=document.querySelector('.q[data-i="'+i+'"]');
+  if(!b) return;
+  if(q.t==='mcq'){
+    var btns=b.querySelectorAll('button.opt');
+    for(var k=0;k<btns.length;k++) btns[k].classList.toggle('sel', A[i]===k);
+  } else if(q.t==='tf'){
+    var tb=b.querySelectorAll('.tfrow button');
+    for(var j=0;j<tb.length;j++){
+      tb[j].classList.toggle('sel', (tb[j].getAttribute('data-v')==='1')===A[i]);
+    }
+  }
+}
+
+function progress(){
+  var n=0;
+  for(var i=0;i<N;i++) if(A[i]!==null && A[i]!==undefined && A[i]!=='') n++;
+  document.getElementById('prog').textContent = '\u0645\u062D\u0644\u0648\u0644 ' + n + ' \u0645\u0646 ' + N;
+  var sb=document.getElementById('submitBtn');
+  if(!submitted){
+    sb.classList.toggle('ready', n===N);
+  }
+}
+
+/* ---------- ترقيم الصفحات ---------- */
+function paginate(){
+  doc.innerHTML='';
+  var pn=0, content=null;
+  function newPage(){
+    pn++;
+    var p=document.createElement('section'); p.className='page';
+    p.innerHTML='<div class="frame"></div><div class="wm"></div>';
+    content=document.createElement('main'); content.className='content';
+    var foot=document.createElement('div'); foot.className='foot';
+    foot.innerHTML='<div class="page-num">'+pn+'</div>';
+    p.appendChild(content); p.appendChild(foot);
+    doc.appendChild(p);
+  }
+  newPage();
+  for(var i=0;i<BLOCKS.length;i++){
+    var b=BLOCKS[i];
+    if(b.classList.contains('newpage') && content.children.length>0) newPage();
+    content.appendChild(b);
+    if(content.scrollHeight > content.clientHeight+1 && content.children.length>1){
+      content.removeChild(b);
+      newPage();
+      content.appendChild(b);
+    }
+  }
+  var nums=document.querySelectorAll('.page-num');
+  for(var k=0;k<nums.length;k++) nums[k].textContent=(k+1)+' / '+pn;
+  return pn;
+}
+
+/* ---------- التسليم ---------- */
+function askSubmit(){
+  if(submitted) return;
+  var un=0;
+  for(var i=0;i<N;i++) if(A[i]===null||A[i]===undefined||A[i]==='') un++;
+  if(un===0){ doSubmit(); return; }
+  document.getElementById('dlgtext').innerHTML = '\u0644\u0633\u0647 \u0641\u064A\u0647 <b>'+un+'</b> \u0633\u0624\u0627\u0644 \u0645\u0646 \u063A\u064A\u0631 \u0625\u062C\u0627\u0628\u0629. \u062A\u0633\u0644\u0651\u0645 \u0628\u0631\u0636\u0647\u061F';
+  document.getElementById('overlay').classList.add('open');
+}
+
+function markQ(i){
+  var q=DATA[i], b=document.querySelector('.q[data-i="'+i+'"]');
+  var x=document.querySelector('.qexpl-blk[data-x="'+i+'"]');
+  if(!b||!x) return;
+  var got=scoreQ(i)*PTS[q.t], full=PTS[q.t];
+  var h='';
+  if(q.t==='mcq'){
+    var btns=b.querySelectorAll('button.opt');
+    for(var k=0;k<btns.length;k++){
+      btns[k].disabled=true; btns[k].classList.remove('sel');
+      if(k===q.ans){ btns[k].classList.add('ok'); btns[k].insertAdjacentHTML('beforeend','<span class="mk">\u2713</span>'); }
+      else if(A[i]===k){ btns[k].classList.add('bad'); btns[k].insertAdjacentHTML('beforeend','<span class="mk">\u2717</span>'); }
+    }
+    h+='<p class="a-line"><span class="a-tag">\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629</span> <span class="a-val" dir="auto">'+q.opts[q.ans]+'</span></p>';
+    if(q.exp) h+='<p class="a-exp">'+q.exp+'</p>';
+  } else if(q.t==='tf'){
+    var tb=b.querySelectorAll('.tfrow button');
+    for(var j=0;j<tb.length;j++){
+      var v=tb[j].getAttribute('data-v')==='1';
+      tb[j].disabled=true; tb[j].classList.remove('sel');
+      if(v===q.ans){ tb[j].classList.add('ok'); tb[j].insertAdjacentHTML('beforeend','<span class="mk">\u2713</span>'); }
+      else if(A[i]===v){ tb[j].classList.add('bad'); tb[j].insertAdjacentHTML('beforeend','<span class="mk">\u2717</span>'); }
+    }
+    h+='<p class="a-line"><span class="a-tag">\u0627\u0644\u0625\u062C\u0627\u0628\u0629</span> <span class="a-val">'+(q.ans?'\u0635\u062D \u2713':'\u062E\u0637\u0623 \u2717')+'</span></p>';
+    if(q.exp) h+='<p class="a-exp">'+q.exp+'</p>';
+  } else {
+    var ta=b.querySelector('.answerbox');
+    if(ta) ta.disabled=true;
+    if(q.t==='out'){
+      h+='<p class="a-line"><span class="a-tag">\u0627\u0644\u0646\u0627\u062A\u062C \u0627\u0644\u0635\u062D</span> <span class="a-val" dir="auto">'+q.ansHtml+'</span></p>';
+      if(q.exp) h+='<p class="a-exp">'+q.exp+'</p>';
+    } else {
+      var miss=q.rub.filter(function(it){ return !new RegExp(it.r,'i').test(String(A[i]||'')); });
+      if(miss.length){
+        h+='<div class="miss"><b>\u0646\u0627\u0642\u0635\u0643:</b> '+miss.map(function(m){return m.l;}).join(' \u060C ')+'</div>';
+      }
+      h+='<p class="a-lab">\u0627\u0644\u062D\u0644 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A:</p>'+q.model;
+      if(q.exp) h+='<p class="a-exp">'+q.exp+'</p>';
+    }
+  }
+  if(got >= full - 1e-9) return;
+  h='<p class="qgot">\u062F\u0631\u062C\u062A\u0643 \u0641\u064A \u0627\u0644\u0633\u0624\u0627\u0644: '+Math.round(got*100)/100+' \u0645\u0646 '+full+'</p>'+h;
+  x.innerHTML=h;
+  x.classList.add('on');
+}
+
+function doSubmit(){
+  document.getElementById('overlay').classList.remove('open');
+  if(submitted) return;
+  submitted=true;
+  var tot=0, max=0, per={};
+  for(var i=0;i<N;i++){
+    var q=DATA[i], p=PTS[q.t], sc=scoreQ(i)*p, sec=SECOF[q.t];
+    if(!per[sec]) per[sec]={n:0,got:0,mx:0};
+    per[sec].n++; per[sec].got+=sc; per[sec].mx+=p;
+    tot+=sc; max+=p;
+    markQ(i);
+  }
+  var pct=Math.round(tot/max*100);
+  var card='<div class="blk"><div class="rescard">'
+    + '<p class="rlab">\u0646\u062A\u064A\u062C\u062A\u0643</p>'
+    + '<div class="rbig">'+pct+'%</div>'
+    + '<p class="rline">'+Math.round(tot*10)/10+' \u0645\u0646 '+max+' \u062F\u0631\u062C\u0629</p>'
+    + '<table class="tbl rtab"><tr><th>\u0627\u0644\u0642\u0633\u0645</th><th>\u0627\u0644\u0623\u0633\u0626\u0644\u0629</th><th>\u062F\u0631\u062C\u062A\u0643</th></tr>';
+  for(var s=0;s<4;s++){
+    if(!per[s]) continue;
+    card+='<tr><td>'+SECN[s].replace(/^[^:]+:\s*/,'')+'</td><td>'+per[s].n+'</td><td>'+Math.round(per[s].got*10)/10+' \u0645\u0646 '+per[s].mx+'</td></tr>';
+  }
+  card+='</table><p class="rnote">\u062A\u062D\u062A \u0643\u0644 \u0633\u0624\u0627\u0644 \u0647\u062A\u0644\u0627\u0642\u064A \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D \u0648\u0627\u0644\u0634\u0631\u062D.</p></div></div>';
+  BLOCKS.unshift(mk(card));
+  paginate();
+  progress();
+  var sb=document.getElementById('submitBtn');
+  sb.textContent='\u062A\u0645 \u0627\u0644\u062A\u0633\u0644\u064A\u0645 \u2713';
+  sb.disabled=true; sb.classList.remove('ready');
+  sendScoreToPlatform(Math.round(tot), max);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sendScoreToPlatform(score,total){
+  try{
+    if(window.parent && window.parent!==window && typeof window.parent.saveInteractiveExamScore==='function'){
+      window.parent.saveInteractiveExamScore(score,total);
+      return true;
+    }
+  }catch(e){}
+  return false;
+}
+
+document.getElementById('submitBtn').addEventListener('click', askSubmit);
+document.getElementById('dlgCancel').addEventListener('click', function(){ document.getElementById('overlay').classList.remove('open'); });
+document.getElementById('dlgOk').addEventListener('click', doSubmit);
+
+buildAll();
+function start(){ paginate(); progress(); }
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ setTimeout(start,50); }); }
+else { window.addEventListener('load', function(){ setTimeout(start,150); }); }
+
+</script>
+</body></html>
