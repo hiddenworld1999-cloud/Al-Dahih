@@ -29,7 +29,7 @@
     <div class="loader-box" id="loaderBox">
         <span class="material-icons">auto_mode</span>
         <h3>جاري تجهيز المحاضرة...</h3>
-        <p>يتم الآن ختم الملف باسمك ورفعه بجودة عالية. يرجى الانتظار.</p>
+        <p id="loaderStatus">يتم الآن ختم الملف باسمك ورفعه بجودة عالية. يرجى الانتظار.</p>
     </div>
     
     <div class="success-box" id="successBox"></div>
@@ -99,9 +99,9 @@
             }
             
             const watermarkText = `${name} - ${code}`;
+            const loaderStatus = document.getElementById('loaderStatus');
 
             const iframe = document.createElement('iframe');
-            // عرض ثابت 1024 بكسل لضمان تصميم الكمبيوتر المستقر، وطول كبير جداً
             iframe.style.cssText = 'position:fixed; left:-9999px; top:0; width:1024px; height:15000px; border:none; background:#fff;';
             
             iframe.src = cleanUrl + (cleanUrl.includes('?') ? '&' : '?') + 'admin=daheeh&t=' + Date.now();
@@ -109,36 +109,43 @@
 
             iframe.onload = async () => {
                 try {
-                    await sleep(4000); 
-
                     const doc = iframe.contentDocument || iframe.contentWindow.document;
+
+                    // انتظار تحميل الخطوط بالكامل
+                    if (doc.fonts && doc.fonts.ready) {
+                        await Promise.race([doc.fonts.ready, sleep(5000)]);
+                    }
+
+                    // انتظار انتهاء تقسيم الصفحات التلقائي في ملفات الأسئلة (flow -> pagemark)
+                    if (doc.getElementById('flow')) {
+                        for (let w = 0; w < 30; w++) {
+                            if (doc.getElementById('pagemark') || !doc.getElementById('flow')) break;
+                            await sleep(200);
+                        }
+                    }
+
+                    await sleep(800);
+
                     const shield = doc.getElementById('antiScreenshotShield');
                     if (shield) shield.style.display = 'none';
 
-                    // تنظيف التصميم وإصلاح المسافات (بدون التدخل في الهيكل عشان ميبوظش)
+                    // تنظيف التصميم بدون تخريب توسيط العناوين أو مقاس الورقة
                     const style = doc.createElement('style');
                     style.innerHTML = `
-                        /* حل مشكلة تباعد الحروف */
                         * { letter-spacing: normal !important; word-spacing: normal !important; }
-                        
-                        /* تحويل الضبط الكلي ليمين لمنع المسافات الغريبة في العربي */
-                        p, div, span, h1, h2, h3, h4, li, td { text-align: right !important; }
-                        
-                        /* منع الألوان الداكنة وفرض مقاس ثابت */
-                        body, html { 
-                            background-color: #ffffff !important; 
-                            color: #000000 !important; 
-                            width: 1024px !important; 
-                            margin: 0 auto !important; 
-                        }
-                        
-                        /* إخفاء السكرول بار */
+                        #antiScreenshotShield, #watermarkGrid, .ovl, .abtn, .info-btn { display: none !important; }
+                        #doc { position: static !important; transform: none !important; width: auto !important; }
+                        .a4-page, .page { transform: none !important; box-shadow: none !important; }
                         ::-webkit-scrollbar { display: none; }
-                        
-                        /* منع قص الصور */
-                        img { max-width: 100% !important; height: auto !important; }
                     `;
                     doc.head.appendChild(style);
+
+                    // تحويل النصوص المضبوطة كلياً (justify) فقط لليمين بدون المساس بالتوسيط
+                    doc.querySelectorAll('p, div, li').forEach(el => {
+                        if (iframe.contentWindow.getComputedStyle(el).textAlign === 'justify') {
+                            el.style.textAlign = 'right';
+                        }
+                    });
 
                     const { jsPDF } = window.jspdf;
                     const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
@@ -156,17 +163,58 @@
                         }
                     };
 
-                    const pages = doc.querySelectorAll('.a4-page');
+                    // دعم كلا النوعين: .a4-page و .page
+                    const pages = doc.querySelectorAll('.a4-page, .page');
                     if (pages.length > 0) {
+                        iframe.style.height = Math.max(15000, doc.documentElement.scrollHeight + 500) + 'px';
+                        iframe.contentWindow.scrollTo(0, 0);
+                        await sleep(200);
+
                         for (let i = 0; i < pages.length; i++) {
-                            // التصوير بـ scale 2 لضمان الجودة وعدم سقوط الرامات
-                            const canvas = await html2canvas(pages[i], { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff', windowWidth: 1024 });
+                            if (loaderStatus) {
+                                loaderStatus.innerText = `جاري تجهيز صفحة ${i + 1} من ${pages.length} وختمها باسمك...`;
+                            }
+
+                            const pageEl = pages[i];
+                            const pWidth = pageEl.offsetWidth || 794;
+                            const pHeight = pageEl.offsetHeight || 1123;
+                            const pageBg = iframe.contentWindow.getComputedStyle(pageEl).backgroundColor;
+                            const bgColor = (pageBg && pageBg !== 'rgba(0, 0, 0, 0)' && pageBg !== 'transparent') ? pageBg : '#ffffff';
+
+                            const canvas = await html2canvas(pageEl, {
+                                scale: 2,
+                                useCORS: true,
+                                logging: false,
+                                backgroundColor: bgColor,
+                                width: pWidth,
+                                height: pHeight,
+                                windowWidth: Math.max(1024, pWidth)
+                            });
+
                             const imgData = canvas.toDataURL('image/jpeg', 0.95);
                             if (i > 0) pdf.addPage();
-                            pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, (canvas.height * pdfWidth) / canvas.width);
+
+                            let renderW = pdfWidth;
+                            let renderH = (canvas.height * pdfWidth) / canvas.width;
+                            let offsetX = 0;
+
+                            if (renderH > pdfHeight) {
+                                renderH = pdfHeight;
+                                renderW = (canvas.width * pdfHeight) / canvas.height;
+                                offsetX = (pdfWidth - renderW) / 2;
+                            }
+
+                            pdf.addImage(imgData, 'JPEG', offsetX, 0, renderW, renderH);
                             drawWatermark();
                         }
                     } else {
+                        const fallbackStyle = doc.createElement('style');
+                        fallbackStyle.innerHTML = `
+                            body, html { background-color: #ffffff !important; color: #000000 !important; width: 1024px !important; margin: 0 auto !important; }
+                            img { max-width: 100% !important; height: auto !important; }
+                        `;
+                        doc.head.appendChild(fallbackStyle);
+
                         const targetEl = doc.getElementById('pagesContainer') || doc.body;
                         const canvas = await html2canvas(targetEl, { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff', windowWidth: 1024, windowHeight: targetEl.scrollHeight });
                         const imgData = canvas.toDataURL('image/jpeg', 0.95);
@@ -192,7 +240,7 @@
                     const safeName = name.replace(/[\\/:*?"<>| ]/g, '_').trim();
                     const fileName = `محاضرة_${safeTitle}_${safeName}_${code}.pdf`;
                     
-                    // 🔥 التحميل المباشر للـ PDF أوتوماتيكياً
+                    // التحميل المباشر للـ PDF أوتوماتيكياً
                     pdf.save(fileName);
 
                     document.getElementById('loaderBox').style.display = 'none';
