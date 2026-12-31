@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=794">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=JetBrains+Mono:wght@400;600&family=Rakkas&family=Reem+Kufi+Fun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>بايثون من الصفر — شرح بالعامية</title>
+<style>
+
+
+
+
+
+
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#e8e8e8;
+  direction:rtl;
+  font-family:Arial,"Noto Sans Arabic","Liberation Sans","Helvetica Neue",Helvetica,sans-serif;
+  color:#000;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+
+/* ------------------------------ الورقة ------------------------------ */
+.page{
+  position:relative;
+  width:794px; height:1123px;
+  margin:6mm auto;
+  background:#fff;
+  overflow:hidden;
+  box-shadow:0 2mm 8mm rgba(0,0,0,.18);
+}
+.frame,.wm{position:absolute; inset:0; pointer-events:none}
+.frame{z-index:0; background-image:url(data:image/webp;base64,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); background-size:100% 100%; background-repeat:no-repeat}
+.wm{z-index:1; opacity:.15; background-image:url(data:image/webp;base64,UklGRsQgAABXRUJQVlA4ILggAACQfwCdASpAAUABPm02lkgkIyIhJfRpgIANiU3cLsAhAu/8z1o2MvJ/3f9yvazrH91/sv61/sXuL7SexfL05f/3P97/Lv5f/2r/l/233M/nf/we4F+qn+u/vfrYfqb7l/7T/n/UF/Pv7F+0nu3/4z/n/5n3Nf3r/I/9X+zf7f5AP6b/hf+p64fsIft37AX9I/wH/S9nj/gftz8Hf9W/1/7Vf8b5Fv6T/iP/R+f/yAf/b1AP/b6gHqT9Tv7r2vf57pIfVP7B+1nsJfvPj46r8yP5J9zv0XmJ/sfBn5Kf5HqEfkP86/x+9e249Aj16+q/7j+7fj96XGp94Q9gD9aP+RxsPln64/AH/Pv79/6v837tn9b/9v9l6Ffz3/P/+v3EP5z/af+r68ntb9JD9uCMXDoH5VVVVVVVVVVVVVVVVVVVVVVVVVIg/ngKfxiyd2wLUkYKam0S5/M1I7DCB+qRtOo2v5AtZCDBhI/snRJaAK+L+bjo4nUYVke/+rtB0D8qqqqo4W2MqPuPS6EcSfLOotK3KasqukCyakpPV6Z3M1ZZSo0zfCIL9bORRvFcliFR2GJZIiqKurB0D8qimJKeb0m3o3EoBbrWR+mEc9vrwtLGzohjShQHd5y1mQoh/rMEkDOufiFTvDjXkrUXdp5CHBrCN0k5UVgivUle3JiY8GEdyESb+T4JJo2rRqI8HaXXIWHyIgtGufTLTMY1roKTAgvJL4XwY6XTXdhWj44pKSdJ0Ub9uzop8T1RCp8p6bdzl8qjGRYcBhVmtmvn3BuYkR7bPai5rYjKqFfKZw/YSBKd6xOyrg+lBTVf8lEWYwsjf5QirWMl64e8y+yeBVmwIHNzMtlo3ITsTkWrQucwjU6BHDBu/N4U5ZF5ayxys/LJYUvIqjMuep6V4+3pblfLm2MoziITJunXF59h+NK0e4QUCEVfj6LbVkzAsDTHqk1Y2PadAgQfF02hX6W2LM36xdiUJFGHyyluEssRRfBQqWf1Bwz8qwS8L9ZKAXelc0avFkKNxdCv3oiev4WvIxVR8oZPiXPYTPwEFlRA8EAygcB//DREVIowqpyAkyE8Hpyqy/hAvN3OG9IDLAhJMPPAW/6dEtCmNbWLHbnhwouD8pr+iwQZ4yGQs3QrmpKRGB/7l+gqlrHQ+LvehqH/6fp33cKip6wpxdqyIkArAFtmvU71Qv2Ry+tbi1jBzjsiMT/+RD8/RXmmN1aomYcdMr+FLABP1YtuKvJUnkrJCy3c+NWHP4Ntk66ZmZwz4O7++oG2AtcCehc4sF2DTMzMzMzMzTrmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZaAA/v/LEAAAKaCxPKuJE0yHrLi26wz7liI2nb+wHy5dXzt3vi62z70Ia5PDket8Rzz8RBkdStkiXu+9LrBOHLutRLCnr2r2m1FQE5cp3cUSuMypBYr2GincVv5b9I2mPdht+I/ohMkUJSzmUoq0UJ/1l/L2CsRI4UQ5AZMlsuCwF2DPEOG1lEnt/GRw6LEXUydtjz/3K6UbF69qjZujEJFj+lY9lN/NptFDPNcoinZa+b9TDMcTuGcyZO4m3HqAmPjwMrECqByZ/v9OWKIX4Y2IL/s91ReP/XOudLyWJWAomCz1ao1Berb3uwci/7vD2zgO2qfYsvsmtPmugLfBvPwQpz5FeWdTF+V3kiFUqTJlAt0x6X7ATHYGcwXWpNvp4njtsfybcaUIDwkxIrXyAtx5ndxbulLKwcOO/28KQ9zG/I19195O7VfwhmXZ96VaF9ZrM0VQWd75owHDn1X5y+lQOnnKyZ/56c2m03D5Lp+CtlgooURGWXfp3TLqn5Il2byrVw3B2Lg2apPY6FdHWo0GVpLgJ1Yhc2nmIEtSOSOKY+1VTpt5w8zWSOy+cD13Gufc/MSJ2IyA3DdgYbe3qBDWh9yYK5TXxRvAqX1fT3sM6j9H8VZ2EdhbJjtTPIwKiPmSoOW1/fdHSOjPIlY5M1SDQq34oXu2b2aRbEJygE4nockicp0az3U1rrhaHce8hx76qzkNLXBz6edZduyHG795XMYzAaSfkxqKVEXEES6UH0i/jnAy8JI2pr/ybe5csbJCuKqU4zRo6/ZawXyyGPZTPb0MT4i+X0v7H+DS47pZ6YTYRYOHGS028J1zLstPGw26QUqHf+CpPexi73zepcOaOktHI5ySboF9nGBJbVp/99h0v74QEtYyvI/MmPCOqilNvX3f5ZBPelTTxp0dolv8T5n/tv2J/5jrevpZL+xA+Dxk30MMwxUkbj4bV0+M3THG5INrA8E93ZDP/P2ecfvxCFC+V5h8hILMD2Q8EKJqxdI5pGmbyD3/xLsZKc/GdviyoNM6z4GpCwC++eQIq3cSifVJhsk7OZz1OlBZIsmmDMxObm0S00GBd5YaVn85laDnuYddkk5nqN/1r2+Kt7r4SCXLuRpUUPVXc0f2+OGpj5BO7qwA0MZr10CxWvfarxOXY8zMr84jHQlW9XpWTSTCg1E16BboNYNTPBIiq9FXvoTxIE6y2XVyNrLINyExeT4LxSm12x98UTxPlc9V6il7aIQ/0Arupb6S6MKwXmO+D2t/olHXC8pSYO0no0xVqAuzF/z5P0BhV4azqdJ5f2jsu4Upw1X8pwnzWkxA973cNzM82YNzQrMDzQbJXWWbpZwEqMkNXNjpSmQHYOMEbqj0pLGJ9ig1M47kNmCO/Pkj29yqohAMpiax0g8qfGq+RtkijbPO2tURhYpNbD5lUWxIP/Fq+8Hq3f2V8OwHvtxzeQxOdfvh1HVJcP79qz6P24tYj56vymlO2Dp9T/jNeBdAELSDE2B5uamMqlM8wyc8CRqJELN2/C/aZv3rPcO3OJulPWsG/NouLG0GYB5jCdppB5qZOgpjlFVds0JNmScM0N4RfEjDYz0yGAsQjJpNKqjedWML6I4gwxaOL6hHvsic31bN/umdd3BEK+ZFe3E5n60eIyvHa6CE89T6d/O1Pj/FVCV6OdKpH8eymL3D5Sx21FmpoQASVfPJV0op+T+VGd2rHxXHVcOMpYn35sDvWz9p6wsm/MqBl0zkScpiFovKUFtIUzb80HJXo1R1zLNSlu0PW7+xM32SEWWlfcDEYC+EJGTTxBQYGwiSLps7u4cPo3d5jSsbfGf/3QCbJL+CK1sZzUVJNeaCO0gFvbTMtB8rfA+OeQcw2oQltudfFE3MUQ+3XOxfXoFlKnXaf0DHx10b75tN1N0mPmrB+uByOLYqkzMW2jAmYeGyhUU0dJyX28ePRynCbGAJVFp5yS8Q/c+OORcV9Tzj5Kr2VKyLThjske69N3zMg0eY56PCeE41xZOVVdTQDHKtXaDZg9FKHJQa2SI2TqlrwXZ8WtagqJkghdKsEwN6hzve1OX5jSZboCigY/ZCVDNehjkCsJZzoERCwYMsjkn+14fs9rjm7hP2KLtjs40oM28YXBpV2iNCU3uWevUAcDOyz1woHACfWRM8CqGoJU/2t3exUgKttPylYrmjRYF4LHpO6eCfaUmHZaLj3vSi04bhLP8kc0zbx7xqYHGcnreCoYWwnYMv/KNuS7tGS34vgzDGvaIo9BHYBJz3xviKTCPl3S+R24H+iOSqxyIyIrqrlEHR77da2tFQBi3CTNixvs3b4LI8Rpx3rqcuYSJRTGoyzAGteMcfkj5aoXgpJk8g6h6b9W4LtVyOuHsmYY/B1Oi7gsujSiw3N2zCEI76eOBSui3/KgqlN9BhyrcZTJZ03Vb3ewejgVwdxquEWX59w35GwN7ijK5EaVNMRdnfuL29XcI1gruQXeddwGRbo7LiKL99gf7VJcxBiFVze1LCDeIUSFj9D27VnkFaE0Qa300KJz3nGXW1SW0+eJJrIsyHWVgYl8pe55QUZjQ58ZVeO1KItCOM2yhlnaKKs50oEk1rnuKzaFWpk1Z3Zf8b21FIUxxl87x5yKs7x8yqf+32ZiEXUfLRaNool9aI1rXXBB0sG0S9iFRsF7t31WI7EHxSYPAcNxojbMZ9aEoTZ2bv2lN64yuCZEg8cp2vkXxjviq99ZJ64eE3I0bQ2hhYMwqe2jw1pR+9WN0bF0smnDEx5ejmeaex3QLmkPmM28H2zRXeeK3uWN0ov+5YRpLo5AuxqNr8fRj+1HirUrNssZI14S2zYyukXZUY4tv7D1l8qBcprTC2C5lesyBYKExPr8ix3PVuOLqpHgQZgdrBNzk8yZT/aF7wpvJsRb+WYpAviC5liZzunHdyp9wtN/AEpFec5EMCmgcX8pVVbwBmrqG4/qxA1ZZfxdXa5p2SoRr8uljYd3chP9bOYddkLwmyPHbu4k83vleHhQnsCsdw0uYHNj9AsYx3gqG+920aDT/BqDl1NOtp4agw0xI84k5PKHnYDzVaXeq1VUrudMzzXCYfLDnv0311K/6PG1jnHIFQ9DS2bJONDMHjUi54s3p8+8ofD+ASP1U+C7W0p/VwDcHaX8xzg8wofDkTvhzg9eiWZzzx5If32gxpDzzzie/95yJQQQ6qSwY+67nHAzVqnqCZNSQcjV2Mt+sQI8a3WnRcnpJXVQHkspGyhCRBzp+EpqSe2joO0S3aEKj9rlq2UcUx3XAsnqRvSsfrTBE6PVO3K+h//HyP3392PzpzHFFGz5ULX86EOwLPHzZT07IndOi1b29awBicbPixouAVW8K8om18cTbq+Hf19zDyFjPiyyxIMAj5z7RbuqK3iGTcDZLnkJANRjToouBZG6UsMSSysEjaYZRfSpFM1qZKmRJV+2H/S/3CRnHcbf17pYQy907SHsshIxNUFGVwdMxwvFLB+Ej/9BREf+r5hyLqlRe3iH5GLoRnCqgXHOWj4i0H2yfFlGA4tD/+2Dkp+DnvJ9T8IMX6TWzCFyNRYP08UZXDSq6GjLj68QX1m+ttW+0ME1dRPeVQEohbF62AIx1R1qRCNIb2XHKjFwe7e/S4MtA3VO2DT2miOBg1tW3JPzERUi8TXyzITkaex4WJXTl7ELPZSFOn0RBzNYcii8mFpDO8NAfbz7vQtH02DaCr4NKGlnNHxWc9HLvhHTsI785829ofL1dNURV79dbaiaQa1LzH2cvG2qRdtEytZbl0HRL+oRBvtyTDBUDvVfzsr4EkRv72FQ+APIISEVI0BEvvvaEPgD2Jkqj5884r79SKUWv7ziCFKFG0g4ztRTEoxtq3HNrE0ptNfxyuMuVAVopQB9bjeA1+MaX8FDWWkpoZUjFYctsW1PQvUcUhE2TI4FUm1kmIVnFAu4k0+kl6M4wYq+tnHYlf+g3Zh4BkTZ+2g8Kh/O6R3IpE9pKa61SdMfItGDbV15y+kxgvOKkVyN8HfVRfXC0vOVx9/hydQii8ruL5yBlw798ixwBhOcA4JxyKQMQkLYyQeDcVPCWW2X5ZbTw5OqVoA9MKsSs7wJK2DV24x5/6sB7WH0mBDYcFryqMtvv69fcCIzXAepiWvrLYfXrA94szedoH7B4+KWAdrjq1wD14g971o358c0wD/D2XiydTXR8KfpwFeyfoelOpFjqWHPhb4dcMAofftJWLTsFWjebNt5iKUTtwW94StHJNCOxcSYDDk5BwsjVrQGP7W04kpIpg13q56eGqTUzu8DYu7izh12s2fDrneyxoJwgQgzdbisEmPR4iCEUjlzYb9r0fmc2G1Di0qfNpfQ/mor+CuXpCHtlYBJRM7dUv+jAWMluKqbKNu8wU17PDC7b2r3qmfq1iD7Wx0WZVkNIG2u+V8BeiIh0LzxSjsofMq9O1ohHo599hkk6bq5D2wo573CIEjEg2IR/VKwJyxc+irkgW9RWNZJCkfDgprqTXMLNjOXEe2GNOAILE7gm388IomDTNMLaUFcqZE2rloiCrYPoe9fmNriz51z3pfmZ/DtSswfMh1vmGvlwUhJdFkKIW1My3ZQbezDpYUpUi8KVmazDUb6fEEW8hQQAAGjz8lnOeIXQIifACYLu6stncJwscS1ujXn8dnO4E2qvfXBxKMieQ1hk9/Axuvh7XbmKvDXIXrshG6Qsrv4M+YIve8stNPyj6e3mcyc3NWYHDnKJDeytlHnoFu6bDZwJ0faMNEDy6m9e8Bb1eNL8WmaM5ymLG93AUG7pC8d3gbYQzyqIM6JGitDmoza7CifSefmozSg4DfX1avuPOzn26UDqSUK19FX03W6qUIpMM9/tbCHVqOB44OP2UWIs8gvCUbNkK+jJ3CXC/gqVrlG0vaqDVIJxazJeLPjKTIB9VEPY9Y0iCLK73XMgQV85Ff1L1q2HIF8fP4W0szmZIzzQKm6sDAovE6fzmoJ6f0bKzzOmiWSe/pS4YZ0vLhT9YQsghwBHeZyrcl5POwuaO/LP8uDlKtE0T9eAdQY5wSqi0tsyej3tLOjpvAlt6W+SSdmBWUG6ur5ltJE+4NxDe8G7T4Z6GsIq2aMBBHOUmMU9V0kaEqJVfplul34RO87uqCTz9drBRetTsKh5urw6we/G9/mO9lKy6J2xdoXd6hwno9LW6dg/wLbcG/QLx4qcVXrak051ScwEp8GaehxwObuQt+jXpxFu9o8VmFx0i2rABTuk7bHmZPiplZmLeUNXd4Tj00BuWsZwS6Q59kC4tVFMg2dpbJ0d/Y8d/D8SZ8ExMGUSGt67CBijM3UshIEoTLs3KbiXEossfeV9KHjoLEm5fSfnvWCQzMTcvqVq7S3wARhL/wJ7ww8XgCH1CquCxpp+IecJmBQrA4w7+bSXcPwQ+3uIf9UKTG/lknKbXvQsmxavE7+aC8Hee0RUIKtn2O8C12OEkV2P3jNwZ4xBMmEWw8VgZGeIR/2ZuTBYUTSNk3tAty1H2Y1K6eq/M+DN2Th6sX6CGC1vaktu2PHFC/ypA/JDRc9L7ZNFbgmf8QAruiVjXRDdtlc4vXFU2qweLnNkm3M5bV9PIlvaGNEdKUyV9cBhuIjxIVWu4hZO71mW2Zs1sxI84ZbBL2ikRbmMIQ7rOw+ciENxVHDRxM3BmiJbtyq78W5GfuBrNXBubk+/fNc6+ibHvZbqEp5aCjZtG0RcXww3aMND+D9BwqBZqLS3GPdWTSKszugzT45kBFTa7sYqQw/oHOtPqBV7JIc33y8HQC/TbrjX+2mPHRLXU5VdyNthG91fSmvKkWWy2Z60H9D6PMTAUzsVV0uhJJBX7EbR99xUcA+Is4+RTLUqZQAk4w+sXQGa8/Ur9JTlRmJCEKOyPB2rlPklxFOU8Y9flWaSO65H6gKZG4WbALCRSkMkF/jXwUSPTcpF2G6x/cyM0DNkFVCrnLelNnp3d+CQyRMwHR+XyfE/18iHl2gZ0QzrHwYzhoq3C3P8ORWOCbDxEHHNtOuxZhfXHc7ORMCXMGkG7UepNy0pVTVMCSdUDcmgy/NYbYoxIFchooXas7FKFxhbT8Scn/j6nqFcd0SU/Ka2pEBhC6B1JPMUXw02D7/KPtGgX9tPbgYmXCuC1CxgSrJWZQ9nDGUrf8mwORKK/6CswjnDRiE5uBMjIlfMZ17DQCmuexH/yAoBGubGyh1LvHJ+lRtdMv5f53j3C60WC4AChzWAqTLf/6NNKsYlL9TMfj08bnQdJbUkVk4uZmcjldpTot5XQ2fivzBP/otT0JzJ+BMs7qxmjxi+TlpvQEghdKxbIIsSF5XASVGsfaL4oeAd/Upj1+c/+3gAVNJX5+q0BGV6Lg719x6nYBuHFhVIgJXR1yQZW+X5zwthKDaG2+Y/YsHD6JEb/I/mkyZdWZAS5Fn7mhYsd80a4aFV/drkKuPqbGOIMpIaodjSoID3RhedsJIKDmBNbQ1p9JowWzE6AGios6+tXvbu7D4nIw/V9T7SF/6fC9ov+MzVdnjV0BhQEucPvFSgJ7dVSGzwurZhNQGu5vj9I8v39UCTR/gVzB6T0N3Dk9+MCWSrC8lqbJujGEcpesD21n7k6gK5UOpU4q2oqiGN+cikF9mvjXQh/uwqEIqMkF/xdHAVEYnhxoZf1D2w3usSpigi1K1UjglQ9FqfaHBj2XOldRpQyU29lwkE07psEO5BxEiEi8KeEd1+oPdKWGORypYHkHBW/HArodo5r+IjVUafB/zRE0heGAnv1P2Qj/psR/dcANg8MJ0ldq9qwSYWv0RHYnuJ01/wx3KMHxD0ipsnslFQzYeh36fha8jPQJGxeZwPYD8k3QxeEIfz1sNu8YYY1rX8XPOuPHdg9pJLikL7nhpL9QLdQy3+zaEPNClBecF51RYPYzSKDzSnepnx8xFv7aEU36n/P4tjhNXFjBbLiVQAKxtWlard//6IZO2VL3S7IECArpwpXo36qWYWAyIRv0LBcWLRhF/u63XK9Pz8BtkhqwP6kiKyr06K2yRmphPhnjdrsrBD3HED9SjTG2+hikThGa1A24JcjP587rcQxR60kyAeCYsrpkBgptD8Dp2VDZf5FENcVttvXSa07PV+HMYUwwNMKQ9nKI7Uf5hDaJAn2yXE5LMwFZdlUxIXhHbAO6hQf5NrZPnahV7BVME7KlTI2qL7/zHzjigZNfMIWr/aRODInWv31Rt1zJwRDEfMYoGkShfjE09AmetHfc5GcCVEPZ1yF4IoWhQjuHowmOcJZOu5bSmZ84t17AbkUT+RajOK5i9BjX+ZNXlxL0BGg7GujOHLCbnONb72n/yToxIVo0e0YOWveZBe23WiG+KLsMhYkRP7TxF0m7a6pts+Tx7jLjNPTn4P4Bsh64P80nDLUA8gJf71LOSdBl8B2KaFYFn6mVEKtVzfQW4bCDEhO+9Yh0f9GoG3bEOd54LXr7y0Zw9nc6ggj6Eyi5uYud/NNFbkPwulw4orrHoZzC+DQAdGD8n051LU0NBF2rvRwUdUZGdqZ9aweaqQgUnUJ36S2k48vksrmTPFFnq5WVRlvFVA42TcEB/1fqtiURUCoaAAARMeubyWdtPx5ZaELHngg4Rgq8OSJ6SxNu7+HbMTwgOg9EoBwolcfUXwYwNCczroVxyrA7OvsMRN482Qtu/yZ+0Xm+XHBqPfxb12fj8PW/pfLQNfNmc8Bo/Ha1Xqah90xxV65SQHCjl43rpc1aNl1UtCYH+0cfLD3BzRuCebTufssg2suu9KB4tCD5U57zv7wsbas3sUGaeKXx6++y82IrS152oori7iQzAQ2ky3PNN2L8oPwIhmqt9obGqX4+IwLSMG73lYJkfAhvUu3qPPZv7V5zJbyGGbHQ0gIBDVhXgABIZF2AiQAjiT4zrhc12HqbjyOJM0qRFOoGlyUKT4LGOWEqXSTXESsDHkF+iaqnK4K1pqbqBhlUoQxAZiBdZftELHPG4Sf8lhhafAYfVhaGorzx9G3sgj3DxrIhu5Ud/FSZPgrVmTSwfxdTSjzs6ZGk7V6/mMTgb8BElQaE78hHidF2WQIPlSr8tr/CpY6v89XiF90pwdQbz1iGMR/boj6ZiV6hoSawfPW0Ewrrh/i+JPi0cGnJxW2fuq5xtDon1XxdihWUZkM7nfqAjtmfqvgbmPPdnNLbmFCmjtAQfkLTDser/Kp8ZWUYhaGfoA175tscKYIXJ+CI/+WMxsypAnXqOKS0tPz6mH7yPYO5HBpuPitzCxn1/SwktaBK91c1W8YNLfAI/bZ2PPQORnwJJ6ME0EljVJaiBoy+d2DpNFaLM1JOXPqicpUSS3F62T4OrQbcLiefDebB6o4h8HkhElSGTK8/LJZMTx0fKkiZJ2hrFM1kmYN/uzddb1qsT8RCyuAUGvmVz6kuWRTQdM83I+QA7fmLAi3M5ORL8YZ09neQByN62qv+CfMrfyZckrpXkrH4Tnj53AW8eAUjxtkwiE35cn9XwhBT8o3Kd6qS70Yh0cixYiBfHOWtJZczYEKNCBHUYm4dybTO6VLztaexTTZ4WuR0yOg3DZrMsRb1GsLS7v6A4dKD2YyFnMhuqPRuWt/VX6mHSS4vWVycB4ROmZ/8WA5clctXhKxD/w9/2FXwrpL3TYvY+IIJvKiKRAE9YC8gfVa0wihEJbP4wWOQYNyDW6IwNtzexH20CIQ66HUqyZPBy/fxnP1fcaa06R7GFcVza8gESf0ukDxrZN7lmm1fdHQuFg6XPhjv84Lhht7eqlSWcEiGzoS3WuXaRMuHXi4eOoFckrQB6sUoUOn15dWKbTLCy1x44Bsq92uC+9y3d9B1JHcwiPoIxNJ2KInZ8GwbgnDN9GwOIg/JNnMJFU8WjKqx/jwCdsAa3ZUVOSoEaK1O+d4F28Lvyy6GqWcErFqdhu+wVg8vkVyShQXdCVgX6rQb+VyEr+QWwlMWdu/06uXLdeazNdn1Ty7k46iaDRdJl1tVyXDlgqNa44FBqYqhz2/eJ2OmY9L7/uwE7RTlpgVdsxLh1iM0ivxJmLox7LoEkiipZL1Sy7CFGZVYgPHylhDwEhZmmIffDajNRXpSz3wnq8vkVzKW9tCj7AK2fbO9qZ9vurag3qIiqzm8MWuvDfKfkfT0bJ0n/xPQtGIqbMKdYddujeaL6K69e/E/Cxlj3aCslk6CZoyaRqG0etuifxLo7IQPGspbNibeauSoM+sT/st6NQ/zBCzfEBQAwlowK74w2AAAAAD073FMyInvmz2/tNGRKfqjqgx0yoQ0wTXLl8RT7qbrXFsip5C7vMICof1M/5LNZwnf4NRyVQaOXENZ/Ea1ZObRe5tz4M+88LDt3Xcq+MT9eNNC22YwKOEPHWPkT8nGb+3XJw7uw/i5CiSHjWgmHTXSCw0w796Nmoli8a8k1e8wkRM+WMKyYskJX3gIaeTlfD0qfvQZ/AFH7JL4TIsZSDwlzO47SGmViKYBpRwtnjIBAYK1fPm/irJt385eMRCyv1Slr551Wv45iYAARdk9G3eokRkjh9H8lSFn3gbsCz3iVx7ICxaDktlOirjkmg8nVAtseq7rvVvpDsXC85RQDP16oa9pu3QIkobOjAC0uJqAU8Zs+s17zgrPUKewqtlduNniPJf84d2fYq4/qFv8UhdUHmWySAvynwYj/8+UvGsrz4UXMMN0+lo9tZ6Ptp8iaObpWVhghgwrybB44L7EZ2Y2CM/X65AoSiLzMWHJ7Wyl5d9obR4Yu+EbQAUrAz0lrrBjUmetIB5MzkzcjPKmbzawYpEfvrKgAAAAAAAAAAAAAA=); background-size:118mm auto; background-repeat:no-repeat; background-position:center}
+
+.content,.flow{
+  font-size:14pt;
+  line-height:1.38;
+}
+.content{
+  position:absolute; z-index:2;
+  top:24mm; right:13mm; left:13mm; bottom:20mm;
+  overflow:hidden;
+}
+.flow{width:184mm; margin:0 auto}
+
+/* ------------------------------ الغلاف ------------------------------ */
+.cover{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  min-height:243mm;
+}
+.titlebox{
+  width:100%; max-width:172mm;
+  padding:9mm 10mm 10mm;
+  border:.7mm solid #97100C;
+  border-radius:7mm;
+  background:linear-gradient(180deg,#FFFDF4 0%,#FFF6D4 100%);
+  text-align:center;
+  box-shadow:0 0 0 2.4mm #fff, 0 0 0 2.9mm #F5B301;
+}
+.t-kicker{
+  font-family:"Reem Kufi Fun",Arial,sans-serif;
+  font-size:12.5pt; font-weight:700; letter-spacing:.2px;
+  color:#1F7A8C; margin:0 0 3mm;
+}
+.sheet-title{
+  font-family:"Rakkas",serif;
+  font-size:46pt; line-height:1.16;
+  color:#97100C; margin:0;
+  text-shadow:0 .6mm 0 rgba(151,16,12,.14);
+}
+.t-rule{display:flex; align-items:center; justify-content:center; gap:3mm; margin:4mm 0 3.5mm}
+.t-rule i{display:block; width:34mm; height:.6mm; background:linear-gradient(90deg,transparent,#97100C)}
+.t-rule i:last-child{background:linear-gradient(270deg,transparent,#97100C)}
+.t-rule b{width:2.6mm; height:2.6mm; background:#F5B301; transform:rotate(45deg); display:block}
+.sheet-sub{
+  font-family:"Amiri",serif;
+  font-size:23pt; font-weight:700; color:#3A2A2A; margin:0; line-height:1.6;
+}
+.salah{
+  font-family:"Amiri",serif; font-weight:700;
+  font-size:21pt; color:#97100C; text-align:center;
+  margin:11mm 0 0; letter-spacing:.3px;
+}
+.hero{width:176mm; margin:9mm auto 0}
+.hero svg{width:100%; height:auto; display:block}
+
+/* ------------------------------ العناوين ------------------------------ */
+.sec-head{
+  background:#FFFF00; color:#FF0000;
+  font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700;
+  font-size:15.5pt; display:block; text-align:center;
+  padding:1.8mm 3mm 1.4mm; margin:0 0 5mm; border-radius:1.6mm;
+}
+.sec-head span{display:inline-block; border-bottom:.5mm solid #FF0000; padding-bottom:1mm}
+.sub-head{
+  font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700;
+  font-size:13.5pt; color:#97100C; text-align:center;
+  background:#FFF3B0; display:block; border-radius:1.6mm;
+  padding:1.2mm 3mm; margin:7mm 0 4mm;
+}
+.note{font-size:11.6pt; margin:-2mm 0 4mm; text-align:center; color:#333}
+
+/* ------------------------------ الأسئلة ------------------------------ */
+.q{margin:0 0 7.5mm}
+.q:last-child{margin-bottom:0}
+.stem{
+  position:relative;
+  font-weight:700; font-size:16.5pt; line-height:1.42;
+  margin:0 0 1.6mm; padding-left:9.5mm;
+}
+.qn{font-weight:700; color:#97100C; margin-left:1.6mm}
+.opts{margin:.6mm 0 0; padding:0}
+.opt{
+  font-weight:400; font-size:14.5pt; line-height:1.34;
+  margin:0 0 .9mm; padding-right:6mm;
+  text-indent:-6mm;
+}
+.opt .lt{color:#97100C; margin-left:1mm}
+.q-tf .stem{padding-left:20mm}
+.tf-slot{
+  position:absolute; left:8.4mm; top:.6mm; width:9mm; height:5.6mm;
+  border:.35mm solid #9A9A9A; border-radius:1.2mm; background:#fff;
+  display:block;
+}
+.seq{direction:ltr; unicode-bidi:isolate; display:inline-block}
+.mono{font-family:"JetBrains Mono",monospace; direction:ltr; unicode-bidi:isolate; white-space:nowrap; font-weight:400}
+.mono.wrap{white-space:normal; word-break:break-word; display:inline-block}
+
+/* زر الإجابة */
+.abtn{
+  position:absolute; left:0; top:.2mm;
+  width:6.6mm; height:6.6mm; padding:0;
+  border:.35mm solid #97100C; border-radius:50%;
+  background:#fff; color:#97100C; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center;
+  transition:background .12s, color .12s;
+}
+.abtn svg{width:3.8mm; height:3.8mm; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.abtn:hover{background:#97100C; color:#fff}
+.abtn:focus-visible{outline:.5mm solid #1F7A8C; outline-offset:.6mm}
+
+/* ------------------------------ كود الطرفية ------------------------------ */
+.term{
+  background:#12151C; border-radius:2.4mm; margin:1.6mm 0 1.2mm; overflow:hidden;
+  box-shadow:inset 0 0 0 .3mm #2A3040;
+}
+.term .bar{display:flex; align-items:center; gap:1.5mm; padding:1.1mm 3mm; background:#1B1F2A; direction:ltr}
+.term .bar i{width:2.3mm; height:2.3mm; border-radius:50%; display:block}
+.term .bar i:nth-child(1){background:#FF5F56}
+.term .bar i:nth-child(2){background:#FFBD2E}
+.term .bar i:nth-child(3){background:#27C93F}
+.term .bar em{
+  font-family:"JetBrains Mono",monospace; font-style:normal;
+  font-size:7.6pt; color:#8B949E; margin-left:auto; letter-spacing:.4px;
+}
+pre.code{
+  margin:0; padding:2.1mm 3mm 2.3mm;
+  direction:ltr; text-align:left; unicode-bidi:isolate;
+  font-family:"JetBrains Mono",monospace;
+  font-size:10.5pt; line-height:1.55; color:#E6EDF3;
+  white-space:pre; overflow:hidden;
+}
+.tk-k{color:#FF7B72}
+.tk-s{color:#A5D6FF}
+.tk-n{color:#79C0FF}
+.tk-b{color:#D2A8FF}
+.tk-f{color:#FFD479}
+.tk-c{color:#8B949E; font-style:italic}
+
+/* ------------------------------ الجداول ------------------------------ */
+.tbl{border-collapse:collapse; margin:1.6mm auto 2mm; width:76%; font-size:10.4pt}
+.tbl th,.tbl td{border:.3mm solid #9A9A9A; padding:.9mm 2.4mm; text-align:center}
+.tbl th{background:#FFF3B0; font-weight:700}
+
+/* ------------------------------ الفوتر ------------------------------ */
+.foot{position:absolute; z-index:4; left:0; right:0; bottom:6.6mm; height:9mm}
+.foot::before{content:""; position:absolute; right:0; left:26mm; top:2.6mm; border-top:.4mm solid #6E6E6E}
+.page-num{
+  position:absolute; left:50%; top:0; transform:translateX(-50%);
+  width:17mm; height:5.4mm; background:#fff;
+  border:.4mm solid #4D4D4D; border-radius:1.2mm;
+  display:flex; align-items:center; justify-content:center;
+  font-family:Arial,"Noto Sans Arabic",sans-serif;
+  font-size:10.5pt; font-weight:700; line-height:1;
+}
+.page-num::before,.page-num::after{
+  content:""; position:absolute; top:-.8mm; bottom:-.8mm; width:2mm;
+  border:.4mm solid #BFBFBF;
+}
+.page-num::before{left:-3.2mm; border-right:0; border-radius:1.4mm 0 0 1.4mm}
+.page-num::after{right:-3.2mm; border-left:0; border-radius:0 1.4mm 1.4mm 0}
+
+.page-cover .wm{display:none}
+.page-cover .cover{padding-top:4mm}
+
+/* ------------------------------ بيانات الإجابات (مخفية) ------------------------------ */
+.adata{display:none}
+.outbox{border:.4mm solid #B9C7D6; background:#F7FAFC; border-radius:1.8mm; padding:1.6mm 2.6mm; margin-top:2.4mm}
+.ansgreen .aval{unicode-bidi:isolate; display:inline-block}
+.ansgreen{display:block; color:#0F7A3D; font-weight:700; font-size:12.4pt; margin:2.6mm 0 0; border:.45mm solid #D6D6D6; background:#F5F5F3; border-radius:1.8mm; padding:1.6mm 3mm; width:100%; max-width:100%}
+.sol-lab{font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700; color:#97100C; font-size:11.5pt; margin:3mm 0 1.2mm}
+.ansbox{font-size:10.9pt; line-height:1.55; color:#1F4E79; margin:1.2mm 0 2.4mm}
+.ansbox.out{border:.4mm solid #B9C7D6; background:#F7FAFC; border-radius:1.8mm; padding:1.4mm 2.4mm}
+.anslab{font-weight:700; color:#0B3D66}
+.ansval{font-weight:700}
+.ansexp{color:#33475B}
+.a-lab{font-weight:700; color:#97100C; margin:1.2mm 0 .6mm}
+.opt.corr{background:#5CD65C; border-radius:1mm; width:max-content; max-width:100%; text-indent:0; padding:0 2mm}
+
+/* ------------------------------ النافذة المنبثقة ------------------------------ */
+.ovl{
+  position:fixed; inset:0; z-index:999;
+  background:rgba(28,16,14,.46);
+  display:none; align-items:center; justify-content:center;
+  padding:12mm 8mm;
+}
+.ovl.on{display:flex}
+.modal{
+  background:#fff; width:100%; max-width:152mm; max-height:82vh;
+  border-radius:4mm; overflow:auto;
+  box-shadow:0 8mm 24mm rgba(0,0,0,.34);
+  border-top:2.6mm solid #97100C;
+  direction:rtl;
+}
+.mhead{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:3.2mm 5mm; border-bottom:.3mm solid #EDEDED;
+  font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700;
+  font-size:13.5pt; color:#97100C; position:sticky; top:0; background:#fff;
+}
+.mclose{
+  border:0; background:#F4F4F4; color:#555; width:8mm; height:8mm;
+  border-radius:50%; font-size:15pt; line-height:1; cursor:pointer; padding:0;
+}
+.mclose:hover{background:#97100C; color:#fff}
+.manswer .a-exp{
+  color:#0B3D66; background:#EAF3FD; border:.45mm solid #A9CDF0;
+  border-radius:2.2mm; padding:2.8mm 3.2mm; font-size:12.2pt; font-weight:600;
+  line-height:1.6;
+}
+.manswer .a-line{margin:0 0 3mm !important}
+.mquestion{
+  border:.4mm solid #E3D9C6; background:#FFFCF2; border-radius:2.4mm;
+  padding:3mm 3.4mm 1mm; margin:0 0 3.4mm;
+}
+.mquestion .stem{padding-left:0; font-size:12.4pt; line-height:1.5; margin:0 0 1.6mm}
+.mquestion .opt{font-size:11.8pt}
+.mquestion .term{margin:2mm 0 1mm}
+.mquestion pre.code{font-size:9.6pt; white-space:pre-wrap; word-break:break-word; direction:ltr; text-align:left; unicode-bidi:isolate}
+.mbody{padding:4.5mm 5mm 5.5mm; font-size:12.4pt; line-height:1.62}
+.mbody p{margin:0 0 2.6mm}
+.a-line{margin:0 0 2.6mm !important}
+.a-tag{
+  display:inline-block; background:#E8F7EE; color:#0F7A3D;
+  border:.3mm solid #9ED9B4; border-radius:1.4mm;
+  padding:.4mm 2mm; font-weight:700; font-size:11pt; margin-left:2mm;
+}
+.a-val{font-weight:700}
+.a-exp{color:#2B2B2B; font-size:11.4pt; line-height:1.5; margin:0}
+.a-lab{font-family:"Reem Kufi Fun",Arial,sans-serif; font-weight:700; color:#97100C; font-size:11.5pt; margin:3mm 0 1.4mm !important}
+.mk-t{font-weight:700; padding:.3mm 2mm; border-radius:1.4mm; display:inline-block}
+.mk-t.ok{background:#E8F7EE; color:#0F7A3D; border:.3mm solid #9ED9B4}
+.mk-t.no{background:#FDECEC; color:#C0271C; border:.3mm solid #F2B5B0}
+.mbody .term{margin:2mm 0}
+.mbody pre.code{font-size:10.5pt; overflow-x:auto; direction:ltr; text-align:left; unicode-bidi:isolate}
+
+/* ------------------------------ الطبع ------------------------------ */
+@media print{ body{zoom:1 !important;} 
+  body{background:#fff}
+  .page{margin:0; box-shadow:none; break-after:page}
+  .page:last-child{break-after:auto}
+  
+  .ovl{display:none !important}
+  @page{size:A4; margin:0}
+}
+
+.endblk{margin-top:6mm}
+.endline{display:flex; align-items:center; gap:4mm; margin:0 0 3mm}
+.endline::before,.endline::after{content:""; flex:1; height:.45mm; background:linear-gradient(90deg,transparent,#C9A227);}
+.endline::after{background:linear-gradient(90deg,#C9A227,transparent);}
+.endline span{font-weight:700; color:#97100C; font-size:12.5pt; white-space:nowrap}
+.endnote{text-align:center; color:#6B6B6B; font-size:10.5pt; margin:0}
+.endnote-salah{font-family:"Amiri",serif; font-weight:700; font-size:15pt; color:#97100C; margin-top:1mm}
+
+
+
+.opt.corr, .opt.corr .lt, .opt.corr .seq, .opt.corr .mono{color:#111}
+
+.ans-tag{
+  display:inline-block; margin-right:2.5mm; padding:.2mm 2.2mm;
+  background:#E8F7EE; color:#0F7A3D; border:.3mm solid #9ED9B4;
+  border-radius:1.4mm; font-weight:700; font-size:10.8pt;
+  vertical-align:middle;
+}
+
+@media print{ #doc{position:static !important; transform:none !important; width:auto !important} body{height:auto !important; position:static !important} }
+
+/* ===================== ملف الشرح ===================== */
+.blk{margin:0 0 4.2mm}
+.tx{font-size:13.2pt;line-height:1.62;margin:0 0 2.6mm}
+.qtext{font-weight:700;font-size:12.9pt;line-height:1.5;margin:0 0 1.6mm}
+.mini{font-size:11.4pt;line-height:1.5;color:#444;margin:0 0 2.4mm}
+.ul,.ol{margin:0 0 2.8mm;padding-right:7mm;font-size:13pt;line-height:1.55}
+.ul li,.ol li{margin:0 0 1.4mm}
+.tip{background:#FFF9E1;border:.5mm solid #F5B301;border-radius:2.2mm;padding:2.4mm 3mm;margin:0 0 3mm;font-size:12.5pt;line-height:1.62}
+.tip b{color:#97100C}
+.warn{background:#FDECEC;border:.5mm solid #F2B5B0;border-radius:2.2mm;padding:2.4mm 3mm;margin:0 0 3mm;font-size:12.5pt;line-height:1.62}
+.warn b{color:#C0271C}
+.rule{background:#E8F7EE;border:.5mm solid #9ED9B4;border-radius:2.2mm;padding:2.4mm 3mm;margin:0 0 3mm;font-size:12.5pt;line-height:1.62}
+.rule b{color:#0F7A3D}
+.outbox .olab{font-weight:700;color:#0B3D66;margin-left:1.2mm}
+.omon{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:isolate;white-space:pre-wrap;color:#1F4E79;font-weight:600;font-size:11.4pt}
+pre.oout{margin:.8mm 0 0;direction:ltr;text-align:left;unicode-bidi:isolate;font-family:"JetBrains Mono",monospace;font-size:10.4pt;line-height:1.5;color:#1F4E79;white-space:pre-wrap}
+.tbl-96{width:96%}.tbl-88{width:88%}.tbl-76{width:76%}.tbl-70{width:70%}
+.tbl-60{width:60%}.tbl-50{width:50%}
+.tbl.txl td{text-align:right;line-height:1.5}
+.endnote-salah{text-align:center}
+.qlab{font-family:"Reem Kufi Fun",Arial,sans-serif;font-weight:700;color:#97100C;font-size:12pt;margin:2.4mm 0 1mm}
+</style>
+</head>
+<body>
+
+<div id="doc"><section class="page page-cover"><div class="frame"></div><div class="wm"></div><main class="content"><div class="blk cover-blk"><div class="cover"><div class="titlebox"><p class="t-kicker">شرح بالعامية</p><h1 class="sheet-title">بايثون من الصفر</h1><div class="t-rule"><i></i><b></b><i></i></div><p class="sheet-sub">مادة تطبيقات في برمجة الحاسب</p></div><p class="salah">صَلِّ على النبي</p><div class="hero"><svg viewBox="0 0 900 470" role="img" aria-label="شاشة كود برمجي">
+ <defs>
+  <clipPath id="win"><rect x="180" y="66" width="540" height="312" rx="18"></rect></clipPath>
+  <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+   <stop offset="0" stop-color="#FFF8DE"></stop><stop offset="1" stop-color="#FFFDF6"></stop>
+  </linearGradient>
+ </defs>
+ <rect x="24" y="16" width="852" height="438" rx="34" fill="url(#glow)" stroke="#F0D98A" stroke-width="2.4"></rect>
+ <rect x="180" y="66" width="540" height="312" rx="18" fill="#12151C" stroke="#2A3040" stroke-width="3"></rect>
+ <g clip-path="url(#win)"><rect x="180" y="66" width="540" height="36" fill="#1B1F2A"></rect></g>
+ <circle cx="206" cy="84" r="6.5" fill="#FF5F56"></circle>
+ <circle cx="227" cy="84" r="6.5" fill="#FFBD2E"></circle>
+ <circle cx="248" cy="84" r="6.5" fill="#27C93F"></circle>
+ <text x="700" y="90" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="15" fill="#8B949E" direction="ltr">loops.py</text>
+ <g font-family="JetBrains Mono, monospace" font-size="17.5" direction="ltr" xml:space="preserve" style="white-space:pre">
+  <text x="214" y="142" text-anchor="end" fill="#4B5563">1</text>
+  <text x="234" y="142"><tspan fill="#E6EDF3">total = </tspan><tspan fill="#79C0FF">0</tspan></text>
+  <text x="214" y="170" text-anchor="end" fill="#4B5563">2</text>
+  <text x="234" y="170"><tspan fill="#FF7B72">for </tspan><tspan fill="#E6EDF3">i </tspan><tspan fill="#FF7B72">in </tspan><tspan fill="#D2A8FF">range</tspan><tspan fill="#E6EDF3">(</tspan><tspan fill="#79C0FF">1</tspan><tspan fill="#E6EDF3">, </tspan><tspan fill="#79C0FF">6</tspan><tspan fill="#E6EDF3">):</tspan></text>
+  <text x="214" y="198" text-anchor="end" fill="#4B5563">3</text>
+  <text x="234" y="198"><tspan fill="#E6EDF3">    total = total + i</tspan></text>
+  <text x="214" y="226" text-anchor="end" fill="#4B5563">4</text>
+  <text x="234" y="226"><tspan fill="#E6EDF3">    </tspan><tspan fill="#FF7B72">if </tspan><tspan fill="#E6EDF3">total &gt; </tspan><tspan fill="#79C0FF">10</tspan><tspan fill="#E6EDF3">:</tspan></text>
+  <text x="214" y="254" text-anchor="end" fill="#4B5563">5</text>
+  <text x="234" y="254"><tspan fill="#E6EDF3">        </tspan><tspan fill="#FF7B72">break</tspan></text>
+  <text x="214" y="282" text-anchor="end" fill="#4B5563">6</text>
+  <text x="234" y="282"><tspan fill="#D2A8FF">print</tspan><tspan fill="#E6EDF3">(total)</tspan></text>
+  <text x="214" y="310" text-anchor="end" fill="#4B5563">7</text>
+  <text x="214" y="338" text-anchor="end" fill="#4B5563">8</text>
+  <text x="234" y="338"><tspan fill="#E6EDF3">    </tspan><tspan fill="#8B949E"># 15</tspan></text>
+ </g>
+ <text x="108" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="118" fill="#1F7A8C" opacity="0.88" direction="ltr">{</text>
+ <text x="792" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="118" fill="#F5B301" opacity="0.95" direction="ltr">}</text>
+ <text x="450" y="432" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="26" fill="#5B2C83" opacity="0.85" direction="ltr">&lt;/&gt;</text>
+ <rect x="318" y="34" width="15" height="15" fill="#F5B301" transform="rotate(45 325.5 41.5)"></rect>
+ <rect x="596" y="30" width="12" height="12" fill="#1F7A8C" transform="rotate(45 602 36)"></rect>
+ <rect x="150" y="120" width="12" height="12" fill="#97100C" opacity="0.75" transform="rotate(45 156 126)"></rect>
+ <rect x="742" y="352" width="13" height="13" fill="#5B2C83" opacity="0.8" transform="rotate(45 748.5 358.5)"></rect>
+</svg></div></div></div></main><div class="foot"><div class="page-num">1</div></div></section>
+<div id="flow">
+<div class="blk keepnext newpage"><p class="sec-head"><span>قبل ما نبدأ</span></p></div>
+<div class="blk"><p class="tx">الملف ده مش مذكرة ملخّصة ولا ورقة تحفظها قبل الامتحان. ده واحد قاعد جنبك بيشرحلك من الأول، بيقولك السطر ده بنكتبه ليه، وإيه اللي بيحصل لو كتبناه غلط.</p></div>
+<div class="blk"><p class="tx">كل حاجة في ورقة الأسئلة ليها أصل هنا. و <b>for</b> و <b>while</b> و <b>break</b> و <b>continue</b> و <b>range</b> واخدين أكبر مساحة، لأنهم هما اللي بيلفّوا حوالين أسئلة الإخراج كلها.</p></div>
+<div class="blk"><div class="tip"><b>قبل أي حاجة:</b> لو مش فاهم حاجة، متكملش. ارجع سطر لورا. الملف مبني بالترتيب، وكل قسم بيعتمد على اللي قبله.</div></div>
+<div class="blk"><ul class="ul"><li>الكود كله بلون الطرفية زي ورقة الأسئلة بالظبط، وتحته بوكس رمادي فيه الناتج. البوكس ده هو اللي بيطلع على الشاشة بالحرف، متخمّنش.</li><li>البوكس الأصفر فيه حاجة بتخصم منك لو نسيتها في الامتحان.</li><li>البوكس الأحمر فيه غلطة بيعملها معظم الناس، وبتتكرر في الأسئلة.</li><li>البوكس الأخضر فيه قاعدة تحفظها زي ما هي.</li><li>في آخر كل قسم تمارين، وحلولها تحت كل تمرين على طول. جرّب الأول، وبعدين بص على الحل.</li></ul></div>
+<div class="blk"><p class="sec-head" style="background:#FFF3B0;color:#97100C"><span>الملف فيه إيه</span></p></div>
+<div class="blk"><table class="tbl tbl-96 txl"><thead><tr><th>القسم</th><th>بيغطي إيه</th></tr></thead><tbody><tr><td>الأساسيات</td><td>المتغيرات، الأنواع، التحويل، العمليات، <span class="mono">//</span> و <span class="mono">%</span> و <span class="mono">**</span></td></tr><tr><td>الطباعة والإدخال</td><td><span class="mono">print</span> و <span class="mono">end</span> و f-string و <span class="mono">input</span></td></tr><tr><td>الشروط</td><td><span class="mono">if</span> و <span class="mono">elif</span> و <span class="mono">else</span> و <span class="mono">and</span> و <span class="mono">or</span></td></tr><tr><td>الحلقة for و range</td><td>اللوب، و range بكل أشكالها، والتجميع، واللوب جوه لوب</td></tr><tr><td>الحلقة while</td><td>الشرط اللي بيوقفها، والفرق بينها وبين for، والحلقة اللانهائية</td></tr><tr><td>break و continue</td><td>إمتى تخرج من اللوب، وإمتى تتخطى لفة واحدة بس</td></tr><tr><td>القوائم والنصوص</td><td>الفهرسة، و <span class="mono">len</span>، و <span class="mono">strip</span> و <span class="mono">lower</span></td></tr><tr><td>الدوال و return</td><td>المتغيرات المحلية، و <span class="mono">return</span> ضد <span class="mono">print</span>، والقيم الافتراضية</td></tr><tr><td>حاجات أسئلة الإخراج</td><td><span class="mono">json</span> و <span class="mono">request.form</span> و XML</td></tr><tr><td>تمارين محلولة</td><td>اثنا عشر تمرين على كل اللي فات</td></tr><tr><td>حل أسئلة المقالي</td><td>تصنيف أسئلة الإخراج، وطريقة التفكير في كل نوع، وحل نماذج</td></tr></tbody></table></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الأول: الأساسيات</span></p></div>
+<div class="blk keepnext"><p class="sub-head">المتغير: علبة عليها اسم</p></div>
+<div class="blk keepnext"><p class="tx">المتغير زي علبة بتحط فيها حاجة وتكتب عليها اسم. بعد كده بتنادي العلبة بالاسم، بدل ما تفتكر الرقم أو النص كل شوية.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">name = <span class="tk-s">"Ahmed"</span>
+age = <span class="tk-n">20</span>
+age = age + <span class="tk-n">1</span>
+<span class="tk-b">print</span>(age)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">21</span></div></div>
+<div class="blk"><p class="tx">علامة <span class="mono">=</span> مش معناها «يساوي» زي الرياضة. معناها: خد اللي على اليمين وحطه في الاسم اللي على الشمال. عشان كده <span class="mono">age = age + 1</span> منطقية: هات قيمة <span class="mono">age</span> القديمة، زوّد عليها واحد، وحدّث نفس العلبة.</p></div>
+<div class="blk"><div class="warn"><b>غلطة شكلها غريبة:</b> لو كتبت <span class="mono">20 = age</span> هتطلعلك <span class="mono">SyntaxError</span>، لأن اللي على الشمال لازم يكون اسم مش رقم.</div></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> أسماء المتغيرات: حروف إنجليزي وأرقام و <span class="mono">_</span> بس، ومتبدأش برقم. <span class="mono">user_name</span> صح، و <span class="mono">2user</span> غلط، و <span class="mono">user name</span> غلط. وبايثون بتفرّق بين الحرف الكبير والصغير: <span class="mono">myVar</span> و <span class="mono">myvar</span> حاجتين مختلفين خالص.</div></div>
+<div class="blk keepnext"><p class="sub-head">الأنواع: إيه اللي ممكن تحطه في العلبة</p></div>
+<div class="blk"><table class="tbl tbl-88 txl"><thead><tr><th>النوع</th><th>شكله</th><th>مثال</th><th>بنستخدمه في إيه</th></tr></thead><tbody><tr><td><span class="mono">int</span></td><td>رقم صحيح</td><td><span class="mono">20</span></td><td>العدّ، الدرجات، السن</td></tr><tr><td><span class="mono">float</span></td><td>رقم بفاصلة</td><td><span class="mono">3.5</span></td><td>المعدلات، النسبة</td></tr><tr><td><span class="mono">str</span></td><td>نص بين تنصيص</td><td><span class="mono">"Ahmed"</span></td><td>الأسماء، الإيميلات</td></tr><tr><td><span class="mono">bool</span></td><td>صح أو غلط</td><td><span class="mono">True</span></td><td>نتيجة أي شرط</td></tr><tr><td><span class="mono">list</span></td><td>قائمة بين [ ]</td><td><span class="mono">[1, 2, 3]</span></td><td>مجموعة أرقام</td></tr></tbody></table></div>
+<div class="blk keepnext"><p class="tx">النوع مش رفاهية. <span class="mono">"20"</span> و <span class="mono">20</span> بيبانوا زي بعض على الشاشة، بس الأول نص والتاني رقم، والتعامل معاهم مختلف تمامًا.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-b">print</span>(<span class="tk-b">type</span>(<span class="tk-n">20</span>))
+<span class="tk-b">print</span>(<span class="tk-b">type</span>(<span class="tk-s">"20"</span>))
+<span class="tk-b">print</span>(<span class="tk-b">type</span>(<span class="tk-n">3.5</span>))
+<span class="tk-b">print</span>(<span class="tk-b">type</span>(<span class="tk-k">True</span>))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">&lt;class 'int'&gt;
+&lt;class 'str'&gt;
+&lt;class 'float'&gt;
+&lt;class 'bool'&gt;</pre></div></div>
+<div class="blk keepnext"><p class="sub-head">التحويل بين الأنواع</p></div>
+<div class="blk keepnext"><div class="rule"><b>القاعدة:</b> <span class="mono">input</span> بترجع نص دايمًا، حتى لو المستخدم كتب أرقام. وأي حاجة جاية من <span class="mono">input</span> أو من <span class="mono">request.form</span> بتبقى نص، ولو هتحسب بيها لازم تحوّلها بنفسك.</div></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">age = <span class="tk-b">input</span>(<span class="tk-s">"Enter age: "</span>)
+<span class="tk-b">print</span>(age + <span class="tk-n">1</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">TypeError: can only concatenate str (not "int") to str</span></div></div>
+<div class="blk keepnext"><p class="tx">المستخدم كتب <span class="mono">20</span>، بس بايثون شافتها <span class="mono">"20"</span> نص. والنص + رقم مش منطقيين عندها. الحل إنك تحوّل بنفسك قبل ما تحسب.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">age = <span class="tk-b">int</span>(<span class="tk-b">input</span>(<span class="tk-s">"Enter age: "</span>))
+<span class="tk-b">print</span>(age + <span class="tk-n">1</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">21</span></div></div>
+<div class="blk"><table class="tbl tbl-76 txl"><thead><tr><th>التحويل</th><th>بيدّي</th><th>مثال</th></tr></thead><tbody><tr><td><span class="mono">int("20")</span></td><td>20</td><td>نص فيه رقم صحيح</td></tr><tr><td><span class="mono">str(20)</span></td><td>"20"</td><td>رقم بقى نص</td></tr><tr><td><span class="mono">float("3.5")</span></td><td>3.5</td><td>نص فيه كسر</td></tr><tr><td><span class="mono">int("3.5")</span></td><td>خطأ <span class="mono">ValueError</span></td><td>مش بياخد كسر</td></tr></tbody></table></div>
+<div class="blk keepnext"><p class="sub-head">العمليات الحسابية</p></div>
+<div class="blk"><table class="tbl tbl-76 txl"><thead><tr><th>العلامة</th><th>معناها</th><th>مثال</th><th>الناتج</th></tr></thead><tbody><tr><td><span class="mono">+</span></td><td>جمع</td><td><span class="mono">7 + 2</span></td><td>9</td></tr><tr><td><span class="mono">-</span></td><td>طرح</td><td><span class="mono">7 - 2</span></td><td>5</td></tr><tr><td><span class="mono">*</span></td><td>ضرب</td><td><span class="mono">7 * 2</span></td><td>14</td></tr><tr><td><span class="mono">/</span></td><td>قسمة (بترجع كسر)</td><td><span class="mono">7 / 2</span></td><td>3.5</td></tr><tr><td><span class="mono">//</span></td><td>قسمة صحيحة (بترمي الكسر)</td><td><span class="mono">7 // 2</span></td><td>3</td></tr><tr><td><span class="mono">%</span></td><td>الباقي</td><td><span class="mono">7 % 2</span></td><td>1</td></tr><tr><td><span class="mono">**</span></td><td>الأس</td><td><span class="mono">2 ** 3</span></td><td>8</td></tr></tbody></table></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">//</span> و <span class="mono">%</span> هما اللي بيلغبطوا الناس. <span class="mono">/</span> بترجع كسر دايمًا، <span class="mono">//</span> بترمي الكسر وتاخد الرقم الصحيح، و <span class="mono">%</span> بترجع الباقي بعد القسمة.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-b">print</span>(<span class="tk-n">7</span> / <span class="tk-n">2</span>)
+<span class="tk-b">print</span>(<span class="tk-n">7</span> // <span class="tk-n">2</span>)
+<span class="tk-b">print</span>(<span class="tk-n">7</span> % <span class="tk-n">2</span>)
+<span class="tk-b">print</span>(<span class="tk-n">2</span> ** <span class="tk-n">3</span>)
+<span class="tk-b">print</span>(<span class="tk-n">10</span> + <span class="tk-n">2</span> * <span class="tk-n">3</span>)
+<span class="tk-b">print</span>((<span class="tk-n">10</span> + <span class="tk-n">2</span>) * <span class="tk-n">3</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">3.5
+3
+1
+8
+16
+36</pre></div></div>
+<div class="blk"><p class="tx">الأولوية زي الرياضة: <span class="mono">**</span> الأول، بعده <span class="mono">*</span> و <span class="mono">/</span> و <span class="mono">//</span> و <span class="mono">%</span>، وفي الآخر <span class="mono">+</span> و <span class="mono">-</span>. والأقواس بتغلب الكل.</p></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> <span class="mono">%</span> هو مفتاح أسئلة الزوجي والفردي: <span class="mono">n % 2 == 0</span> معناها الرقم زوجي، و <span class="mono">n % 2 != 0</span> معناها فردي. هتشوفها في نص الأسئلة.</div></div>
+<div class="blk"><div class="warn"><b>أشهر غلطة:</b> نص + رقم = <span class="mono">TypeError</span>. لو عايز تلزق رقم في نص، استخدم f-string أو <span class="mono">str()</span>.</div></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الثاني: الطباعة والإدخال</span></p></div>
+<div class="blk keepnext"><p class="sub-head">print</p></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">print</span> بتطبع على الشاشة. لو ديتها كذا حاجة، بتفصل بينهم بمسافة واحدة.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-b">print</span>(<span class="tk-s">"Hello"</span>, <span class="tk-s">"Sara"</span>, <span class="tk-n">20</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">Hello Sara 20</span></div></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">end</span> بتغيّر اللي بيتحط في آخر الطباعة. أصلاً سطر جديد، فكل <span class="mono">print</span> بتطلع لوحدها في سطر. لو خليتها مسافة، الطباعة كلها تطلع على سطر واحد ورا بعضها.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">4</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">1 2 3</span></div></div>
+<div class="blk"><div class="warn"><b>أشهر غلطة:</b> لو السؤال فيه <span class="mono">end=" "</span> فالإجابة على سطر واحد بمسافات. ولو <span class="mono">end=""</span> فالإجابة ملزوقة: <span class="mono">123</span>. اقرأ السطر ده كويس قبل ما تكتب إجابتك.</div></div>
+<div class="blk keepnext"><p class="sub-head">f-string: تحط متغير جوه نص</p></div>
+<div class="blk keepnext"><p class="tx">أسهل طريقة تحط قيمة متغير جوه جملة: حرف <span class="mono">f</span> قبل التنصيص، والمتغير بين <span class="mono">{ }</span>.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">name = <span class="tk-s">"Ali"</span>
+grade = <span class="tk-n">95</span>
+<span class="tk-b">print</span>(<span class="tk-s">f"{name} took {grade}"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">Ali took 95</span></div></div>
+<div class="blk keepnext"><p class="tx">من غير حرف <span class="mono">f</span> هتتطبع الأقواس والكلام زي ما هو، مش القيم.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">name = <span class="tk-s">"Ali"</span>
+<span class="tk-b">print</span>(<span class="tk-s">"{name}"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">{name}</span></div></div>
+<div class="blk keepnext"><p class="sub-head">input</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">name = <span class="tk-b">input</span>(<span class="tk-s">"Enter your name: "</span>)
+<span class="tk-b">print</span>(<span class="tk-s">"Hello "</span> + name)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">Enter your name: Sara
+Hello Sara</pre></div></div>
+<div class="blk"><p class="tx"><span class="mono">input</span> بتوقف البرنامج وتستنى المستخدم يكتب ويضغط Enter، وبترجع اللي كتبه كنص. أي حاجة المستخدم كتبها بتبقى <span class="mono">str</span>، حتى لو كتب أرقام.</p></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> في أسئلة كتابة البرنامج، <span class="mono">input</span> مش هتشتغل على الورق. السؤال بيقولك «لو المستخدم كتب <span class="mono">abc123</span> الناتج <span class="mono">Invalid</span>»، يعني إنت اللي تحدد القيمة وتكمل بالورقة والقلم.</div></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الثالث: الشروط</span></p></div>
+<div class="blk keepnext"><p class="sub-head">if لوحدها</p></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">if</span> معناها: لو الشرط صح نفّذ اللي جوه، لو غلط اتخطاه وكمّل.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">x = <span class="tk-n">15</span>
+<span class="tk-k">if</span> x &gt; <span class="tk-n">10</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Big"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">Big</span></div></div>
+<div class="blk"><p class="tx">بايثون بتعرف إن السطر جوه الـ <span class="mono">if</span> من المسافة اللي في أوله، مش من أقواس زي لغات تانية. كل سطر ليه نفس المسافة يبقى جوه، وأول سطر مسافته أقل يبقى برّه.</p></div>
+<div class="blk"><div class="warn"><b>أشهر غلطة:</b> نسيان النقطتين <span class="mono">:</span> بعد الشرط بيدّي <span class="mono">SyntaxError</span>، ونسيان المسافة بيدّي <span class="mono">IndentationError</span>.</div></div>
+<div class="blk"><table class="tbl tbl-60 txl"><thead><tr><th>المقارنة</th><th>معناها</th></tr></thead><tbody><tr><td><span class="mono">==</span></td><td>يساوي</td></tr><tr><td><span class="mono">!=</span></td><td>مش يساوي</td></tr><tr><td><span class="mono">&gt;</span> و <span class="mono">&lt;</span></td><td>أكبر من / أصغر من</td></tr><tr><td><span class="mono">&gt;=</span> و <span class="mono">&lt;=</span></td><td>أكبر أو يساوي / أصغر أو يساوي</td></tr></tbody></table></div>
+<div class="blk"><div class="warn"><b>الفرق اللي بيكلّف درجات:</b> <span class="mono">=</span> للتخزين و <span class="mono">==</span> للمقارنة. <span class="mono">if x = 5</span> خطأ، الصح <span class="mono">if x == 5</span>.</div></div>
+<div class="blk keepnext"><p class="sub-head">if / elif / else</p></div>
+<div class="blk"><p class="tx"><span class="mono">elif</span> معناها: لو اللي قبله غلط، جرّب ده. و <span class="mono">else</span>: ولا حاجة من كل ده.</p></div>
+<div class="blk keepnext"><p class="tx">بايثون بتدخل أول شرط صح بس، وتتخطى اللي بعده كله. مش بتكمّل تشوف الباقي.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">x = <span class="tk-n">15</span>
+<span class="tk-k">if</span> x &gt; <span class="tk-n">10</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"A"</span>)
+<span class="tk-k">elif</span> x &gt; <span class="tk-n">5</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"B"</span>)
+<span class="tk-k">else</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"C"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">A</span></div></div>
+<div class="blk"><p class="tx"><span class="mono">x = 15</span> أكبر من 10، فالشرط الأول صح، طبعت <span class="mono">A</span> وخرجت من السلسلة كلها. الـ <span class="mono">elif</span> والـ <span class="mono">else</span> مش اتشافوا خالص.</p></div>
+<div class="blk"><div class="warn"><b>ترتيب الشروط:</b> الترتيب بيفرق. في سؤال التقديرات، لو بدأت بـ <span class="mono">score &gt;= 60</span> قبل <span class="mono">90</span>، أي درجة فوق 60 هتاخد <span class="mono">C</span>، حتى 95. لازم تمشي من الأعلى للأقل.</div></div>
+<div class="blk keepnext"><p class="sub-head">and / or / not</p></div>
+<div class="blk keepnext"><table class="tbl tbl-88 txl"><thead><tr><th>العامل</th><th>معناه</th><th>مثال</th></tr></thead><tbody><tr><td><span class="mono">and</span></td><td>الاتنين لازم صح</td><td><span class="mono">True and False</span> = False</td></tr><tr><td><span class="mono">or</span></td><td>واحد صح كفاية</td><td><span class="mono">True or False</span> = True</td></tr><tr><td><span class="mono">not</span></td><td>بيقلب النتيجة</td><td><span class="mono">not True</span> = False</td></tr></tbody></table></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">age = <span class="tk-n">20</span>
+has_id = <span class="tk-k">False</span>
+<span class="tk-k">if</span> age &gt;= <span class="tk-n">18</span> <span class="tk-k">and</span> has_id:
+    <span class="tk-b">print</span>(<span class="tk-s">"Enter"</span>)
+<span class="tk-k">elif</span> age &gt;= <span class="tk-n">18</span> <span class="tk-k">or</span> has_id:
+    <span class="tk-b">print</span>(<span class="tk-s">"Check"</span>)
+<span class="tk-k">else</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Deny"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">Check</span></div></div>
+<div class="blk"><p class="tx">الأول: <span class="mono">20 &gt;= 18</span> صح، بس <span class="mono">has_id</span> بـ <span class="mono">False</span>، والـ <span class="mono">and</span> محتاجة الاتنين صح، فالشرط كله غلط. التاني: <span class="mono">or</span> محتاجة واحد بس صح، فطبع <span class="mono">Check</span>.</p></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> <span class="mono">and</span> أقوى من <span class="mono">or</span> في التنفيذ، و <span class="mono">not</span> قبل الاتنين. لو مش متأكد من الترتيب، حط أقواس.</div></div>
+<div class="blk keepnext"><p class="sub-head">أخطاء شائعة في الشروط</p></div>
+<div class="blk"><ul class="ul"><li>نسيان النقطتين <span class="mono">:</span> في آخر سطر الشرط.</li><li><span class="mono">=</span> بدل <span class="mono">==</span> جوه الشرط.</li><li>مقارنة نص برقم من غير تحويل: <span class="mono">input("age") &gt; 18</span> هتطلع <span class="mono">TypeError</span>.</li><li>كتابة <span class="mono">elif</span> بعد <span class="mono">else</span>، وده مش مسموح، لأن <span class="mono">else</span> معناها خلصت الشروط.</li><li>مقارنة نص بحروف كبيرة بنص بحروف صغيرة: <span class="mono">"Ahmed" == "ahmed"</span> بترجع <span class="mono">False</span>. استخدم <span class="mono">lower()</span> على الاتنين قبل المقارنة.</li></ul></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الرابع: الحلقة for و range</span></p></div>
+<div class="blk keepnext"><p class="sub-head">اللوب يعني إيه</p></div>
+<div class="blk"><p class="tx">تخيل عندك 100 طالب وعايز تطبع اسم كل واحد. مش هتكتب <span class="mono">print</span> مية مرة. اللوب بتخليك تكتب السطر مرة واحدة، وتقول لبايثون: كرّره عليهم.</p></div>
+<div class="blk keepnext"><p class="tx">الشكل: <span class="mono">for i in range(...):</span> وتحتها الأسطر اللي عايزها تتكرر، بمسافة في أولها.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">5</span>):
+    <span class="tk-b">print</span>(i)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">0
+1
+2
+3
+4</pre></div></div>
+<div class="blk"><p class="tx"><span class="mono">i</span> اسم عادي، بس متعارف عليه إنه العدّاد. كل لفة بياخد قيمة جديدة، من أول قيمة لآخر قيمة.</p></div>
+<div class="blk"><div class="rule"><b>القاعدة:</b> <span class="mono">range(5)</span> بتبدأ من 0 وتقف قبل 5. يعني 0 و1 و2 و3 و4. خمس أرقام، ومفيش 5.</div></div>
+<div class="blk"><div class="warn"><b>أشهر غلطة:</b> تفتكر <span class="mono">range(1, 5)</span> بتطلع من 1 لحد 5. لأ، بتطلع 1 و2 و3 و4. عشان توصل لـ 5 اكتب <span class="mono">range(1, 6)</span>.</div></div>
+<div class="blk keepnext"><p class="sub-head">range بكل أشكالها</p></div>
+<div class="blk keepnext"><table class="tbl tbl-96 txl"><thead><tr><th>الشكل</th><th>معناها</th><th>مثال</th><th>القيم اللي بتلف عليها</th></tr></thead><tbody><tr><td><span class="mono">range(n)</span></td><td>من 0 لحد n-1</td><td><span class="mono">range(4)</span></td><td><span class="mono">0 1 2 3</span></td></tr><tr><td><span class="mono">range(a, b)</span></td><td>من a لحد b-1</td><td><span class="mono">range(2, 6)</span></td><td><span class="mono">2 3 4 5</span></td></tr><tr><td><span class="mono">range(a, b, s)</span></td><td>من a لحد b-1 بخطوة s</td><td><span class="mono">range(1, 10, 3)</span></td><td><span class="mono">1 4 7</span></td></tr><tr><td><span class="mono">range(b, a, -1)</span></td><td>تنازلي</td><td><span class="mono">range(5, 0, -1)</span></td><td><span class="mono">5 4 3 2 1</span></td></tr></tbody></table></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">4</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)
+<span class="tk-b">print</span>()
+<span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">2</span>, <span class="tk-n">6</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)
+<span class="tk-b">print</span>()
+<span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">10</span>, <span class="tk-n">3</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)
+<span class="tk-b">print</span>()
+<span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">5</span>, <span class="tk-n">0</span>, -<span class="tk-n">1</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">0 1 2 3
+2 3 4 5
+1 4 7
+5 4 3 2 1</pre></div></div>
+<div class="blk"><p class="tx">خد بالك من حاجتين في <span class="mono">range</span>: الرقم الأخير مش داخل أبدًا، والخطوة ممكن تكون أكبر من واحد فتقفز أرقام.</p></div>
+<div class="blk keepnext"><p class="tx">ولو <span class="mono">range</span> فاضية زي <span class="mono">range(5, 1)</span>، اللوب مش هتلف ولا مرة، والكود اللي جواها مش هيتنفذ خالص. بايثون مش هتزعل، هتعدّي وتكمّل.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">5</span>, <span class="tk-n">1</span>):
+    <span class="tk-b">print</span>(i)
+<span class="tk-b">print</span>(<span class="tk-s">"end"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">end</span></div></div>
+<div class="blk keepnext"><p class="sub-head">تجميع جوه اللوب (أهم نمط في الامتحان)</p></div>
+<div class="blk keepnext"><p class="tx">أغلب أسئلة الإخراج نفس الفكرة: عدّاد بيبدأ من صفر، ولوب بتزوّد عليه. الحل إنك تمشي على اللوب لفة لفة، مش تحسبها في دماغك.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">total = <span class="tk-n">0</span>
+<span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">6</span>):
+    total += i
+<span class="tk-b">print</span>(total)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">15</span></div></div>
+<div class="blk"><p class="tx"><span class="mono">total += i</span> اختصار لـ <span class="mono">total = total + i</span>. والجدول ده هو اللي بيمنعك تتلغبط:</p></div>
+<div class="blk"><table class="tbl tbl-60 txl"><thead><tr><th>اللفة</th><th>i</th><th>total بعد السطر</th></tr></thead><tbody><tr><td>قبل اللوب</td><td>-</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>3</td></tr><tr><td>3</td><td>3</td><td>6</td></tr><tr><td>4</td><td>4</td><td>10</td></tr><tr><td>5</td><td>5</td><td>15</td></tr></tbody></table></div>
+<div class="blk"><p class="tx">آخر لفة كانت 5، وبعدها اللوب وقفت لأن 6 مش أصغر من 6. فالـ <span class="mono">print</span> طبع 15.</p></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> اعمل الجدول ده في الامتحان على الورقة. عمود للقيمة، وعمود للعداد. مش هتغلط بعد كده في أي سؤال لوب.</div></div>
+<div class="blk keepnext"><p class="sub-head">for على قائمة أو على نص</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> n <span class="tk-k">in</span> [<span class="tk-n">4</span>, <span class="tk-n">9</span>, <span class="tk-n">1</span>]:
+    <span class="tk-b">print</span>(n)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">4
+9
+1</pre></div></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> ch <span class="tk-k">in</span> <span class="tk-s">"Ali"</span>:
+    <span class="tk-b">print</span>(ch)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">A
+l
+i</pre></div></div>
+<div class="blk"><p class="tx"><span class="mono">for</span> مش بس على <span class="mono">range</span>. أي حاجة فيها كذا عنصر بتلف عليها: قائمة، نص، ديكشنري. وفي الحالة دي المتغير بياخد العنصر نفسه، مش رقمه.</p></div>
+<div class="blk keepnext"><p class="sub-head">حلقة جوه حلقة</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">3</span>):
+    <span class="tk-k">for</span> j <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">3</span>):
+        <span class="tk-b">print</span>(i, j)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">1 1
+1 2
+2 1
+2 2</pre></div></div>
+<div class="blk"><p class="tx">اللوب اللي جوه بتلف كاملة مع كل لفة من اللي برّا. عشان كده 2 × 2 = 4 طباعات. لو برّا 3 وجوه 2، تبقى 6.</p></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الخامس: الحلقة while</span></p></div>
+<div class="blk keepnext"><p class="sub-head">while: كرر طول ما الشرط صح</p></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">while</span> معناها: فضل كرر طول ما الشرط صح. مش محتاجة تعرف مسبقًا هتلف كام مرة، الشرط هو اللي بيوقفها.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">n = <span class="tk-n">1</span>
+<span class="tk-k">while</span> n &lt; <span class="tk-n">100</span>:
+    n *= <span class="tk-n">3</span>
+<span class="tk-b">print</span>(n)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">243</span></div></div>
+<div class="blk"><p class="tx">امشي بالجدول: <span class="mono">n</span> = 1، بعدها 3، 9، 27، 81، 243. عند 243 الشرط <span class="mono">243 &lt; 100</span> غلط، فاللوب وقفت، والـ <span class="mono">print</span> طبع 243.</p></div>
+<div class="blk"><table class="tbl tbl-76 txl"><thead><tr><th>اللفة</th><th>n قبل</th><th>الشرط n &lt; 100</th><th>n بعد الضرب</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>صح</td><td>3</td></tr><tr><td>2</td><td>3</td><td>صح</td><td>9</td></tr><tr><td>3</td><td>9</td><td>صح</td><td>27</td></tr><tr><td>4</td><td>27</td><td>صح</td><td>81</td></tr><tr><td>5</td><td>81</td><td>صح</td><td>243</td></tr><tr><td>بعدها</td><td>243</td><td>غلط</td><td>وقفت</td></tr></tbody></table></div>
+<div class="blk keepnext"><p class="sub-head">for ولا while؟</p></div>
+<div class="blk"><table class="tbl tbl-88 txl"><thead><tr><th>الحالة</th><th>استخدم</th></tr></thead><tbody><tr><td>عارف عدد اللفات مقدمًا، أو بتلف على مجموعة عناصر</td><td><span class="mono">for</span></td></tr><tr><td>الشرط هو اللي بيوقفك، زي «فضل اضرب في 3 لحد ما تعدّي 100»</td><td><span class="mono">while</span></td></tr><tr><td>مش عارف هتلف كام مرة خالص</td><td><span class="mono">while</span></td></tr></tbody></table></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> لو السؤال بيقول «حتى يصبح» أو «طول ما» أو «لحد ما» يبقى <span class="mono">while</span>. ولو بيقول «من 1 لـ 10» يبقى <span class="mono">for</span>.</div></div>
+<div class="blk keepnext"><p class="sub-head">الحلقة اللانهائية</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">i = <span class="tk-n">0</span>
+<span class="tk-k">while</span> i &lt; <span class="tk-n">5</span>:
+    <span class="tk-b">print</span>(i)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">0
+0
+0
+... ومش بيقف</pre></div></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">i</span> = 0 ومش بيتغير جوه اللوب، والشرط <span class="mono">i &lt; 5</span> دايمًا صح، فالبرنامج هيقعد يطبع صفر للأبد. الحل سطر واحد جوه اللوب:</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">i = <span class="tk-n">0</span>
+<span class="tk-k">while</span> i &lt; <span class="tk-n">5</span>:
+    <span class="tk-b">print</span>(i)
+    i += <span class="tk-n">1</span></pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">0
+1
+2
+3
+4</pre></div></div>
+<div class="blk"><div class="warn"><b>أشهر غلطة:</b> أي <span class="mono">while</span> لازم يكون فيها حاجة بتغيّر المتغير اللي في الشرط. لو مفيش، يبقى حلقة لا نهائية. والسؤال «ما المشكلة في الكود التالي؟» إجابته: حلقة لا نهائية (<span class="mono">Infinite Loop</span>)، والحل زيادة العداد جوه اللوب.</div></div>
+<div class="blk keepnext"><p class="sub-head">عدّ اللفات في while</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">i = <span class="tk-n">10</span>
+<span class="tk-k">while</span> i &gt; <span class="tk-n">0</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Hi"</span>)
+    i -= <span class="tk-n">4</span></pre></div><div class="outbox"><span class="olab">عدد مرات الطباعة:</span> <span class="omon">3</span></div></div>
+<div class="blk"><p class="tx">بص على القيم: <span class="mono">i</span> = 10 اطبع وبقى 6، اطبع وبقى 2، اطبع وبقى -2، وبعدها الشرط <span class="mono">-2 &gt; 0</span> غلط فوقفت. يعني 3 طباعات.</p></div>
+<div class="blk"><table class="tbl tbl-70 txl"><thead><tr><th>اللفة</th><th>i قبل</th><th>اطبع؟</th><th>i بعد</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>Hi</td><td>6</td></tr><tr><td>2</td><td>6</td><td>Hi</td><td>2</td></tr><tr><td>3</td><td>2</td><td>Hi</td><td>-2</td></tr><tr><td>4</td><td>-2</td><td>الشرط غلط، فوقفت</td><td>-</td></tr></tbody></table></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم السادس: break و continue</span></p></div>
+<div class="blk keepnext"><p class="sub-head">الفرق في جملة واحدة</p></div>
+<div class="blk"><table class="tbl tbl-76 txl"><thead><tr><th>الكلمة</th><th>بتعمل إيه</th></tr></thead><tbody><tr><td><span class="mono">break</span></td><td>تخرج من اللوب كلها خالص، ومفيش لفة بعدها</td></tr><tr><td><span class="mono">continue</span></td><td>تتخطى اللي فاضل من اللفة الحالية، وتروح على اللفة اللي بعدها</td></tr></tbody></table></div>
+<div class="blk"><p class="tx">يعني <span class="mono">continue</span> بتقول «اللفة دي مش نافعة، عدّيها»، و <span class="mono">break</span> بتقول «أنا خلصت، اخرج برّه».</p></div>
+<div class="blk keepnext"><p class="sub-head">continue</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">6</span>):
+    <span class="tk-k">if</span> i == <span class="tk-n">3</span>:
+        <span class="tk-k">continue</span>
+    <span class="tk-b">print</span>(i)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">1
+2
+4
+5</pre></div></div>
+<div class="blk"><p class="tx">لما <span class="mono">i</span> = 3، الـ <span class="mono">continue</span> بتقول: اقفزي على اللي بعدها. فالـ <span class="mono">print</span> اللي تحتها مش بيتنفذ في اللفة دي بس، واللوب بتكمّل عادي من 4.</p></div>
+<div class="blk keepnext"><p class="sub-head">break</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">6</span>):
+    <span class="tk-k">if</span> i == <span class="tk-n">3</span>:
+        <span class="tk-k">break</span>
+    <span class="tk-b">print</span>(i)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">1
+2</pre></div></div>
+<div class="blk"><p class="tx"><span class="mono">break</span> بتخرج من اللوب كلها. مش هتلف تاني، ومش هتطبع 3 ولا 4 ولا 5.</p></div>
+<div class="blk keepnext"><p class="sub-head">الاتنين مع بعض</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">10</span>):
+    <span class="tk-k">if</span> i % <span class="tk-n">2</span> == <span class="tk-n">0</span>:
+        <span class="tk-k">continue</span>
+    <span class="tk-k">if</span> i &gt; <span class="tk-n">6</span>:
+        <span class="tk-k">break</span>
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">1 3 5</span></div></div>
+<div class="blk"><p class="tx">بنلف من 1 لـ 9. الزوجي الـ <span class="mono">continue</span> بتتخطاه، والفردي بيتطبع. ولما نوصل 7، الشرط <span class="mono">i &gt; 6</span> صح، فالـ <span class="mono">break</span> بتوقف اللوب قبل ما يطبع 7.</p></div>
+<div class="blk"><table class="tbl tbl-76 txl"><thead><tr><th>i</th><th>زوجي؟</th><th>أكبر من 6؟</th><th>حصل إيه</th></tr></thead><tbody><tr><td>1</td><td>لأ</td><td>لأ</td><td>طبع 1</td></tr><tr><td>2</td><td>أيوه</td><td>-</td><td><span class="mono">continue</span></td></tr><tr><td>3</td><td>لأ</td><td>لأ</td><td>طبع 3</td></tr><tr><td>4</td><td>أيوه</td><td>-</td><td><span class="mono">continue</span></td></tr><tr><td>5</td><td>لأ</td><td>لأ</td><td>طبع 5</td></tr><tr><td>6</td><td>أيوه</td><td>-</td><td><span class="mono">continue</span></td></tr><tr><td>7</td><td>لأ</td><td>أيوه</td><td><span class="mono">break</span></td></tr></tbody></table></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> في أي سؤال فيه <span class="mono">break</span> و <span class="mono">continue</span>، اعمل جدول بأربع أعمدة زي اللي فوق. متحاولش تحلها في دماغك، هتغلط.</div></div>
+<div class="blk"><div class="warn"><b>خد بالك:</b> <span class="mono">continue</span> جوه <span class="mono">while</span> خطر: لو السطر اللي بيزوّد العداد بعد الـ <span class="mono">continue</span>، العداد مش هيزيد، واللوب تبقى لا نهائية.</div></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم السابع: القوائم</span></p></div>
+<div class="blk keepnext"><p class="sub-head">القائمة والفهرسة</p></div>
+<div class="blk keepnext"><p class="tx">القائمة بتخزن كذا قيمة في متغير واحد، بين قوسين مربعين، وبينهم فاصلة.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="tk-n">8</span>, <span class="tk-n">11</span>, <span class="tk-n">10</span>]
+<span class="tk-b">print</span>(nums[<span class="tk-n">0</span>])
+<span class="tk-b">print</span>(nums[<span class="tk-n">2</span>])
+<span class="tk-b">print</span>(<span class="tk-b">len</span>(nums))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">6
+8
+5</pre></div></div>
+<div class="blk"><div class="rule"><b>القاعدة:</b> الفهرسة بتبدأ من 0. أول عنصر <span class="mono">nums[0]</span>، وآخر عنصر في قائمة طولها 5 هو <span class="mono">nums[4]</span>. يعني آخر فهرس دايمًا <span class="mono">len - 1</span>.</div></div>
+<div class="blk keepnext"><p class="tx">والفهرس السالب بيمشي من الآخر: <span class="mono">nums[-1]</span> آخر عنصر، و <span class="mono">nums[-2]</span> اللي قبله.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="tk-n">8</span>, <span class="tk-n">11</span>, <span class="tk-n">10</span>]
+<span class="tk-b">print</span>(nums[-<span class="tk-n">1</span>])
+<span class="tk-b">print</span>(nums[-<span class="tk-n">2</span>])</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">10
+11</pre></div></div>
+<div class="blk keepnext"><p class="sub-head">تعديل القائمة</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="tk-n">8</span>]
+nums.<span class="tk-b">append</span>(<span class="tk-n">20</span>)
+nums[<span class="tk-n">1</span>] = <span class="tk-n">7</span>
+<span class="tk-b">print</span>(nums)
+<span class="tk-b">print</span>(<span class="tk-b">len</span>(nums))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">[6, 7, 8, 20]
+4</pre></div></div>
+<div class="blk"><p class="tx"><span class="mono">append</span> بتضيف في الآخر، و <span class="mono">nums[1] = 7</span> بتغيّر عنصر موجود. القائمة بتتعدل (<span class="mono">mutable</span>)، عكس الـ <span class="mono">tuple</span> اللي مش بيتعدل بعد إنشائه.</p></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">min</span> و <span class="mono">max</span> و <span class="mono">sum</span> بتشتغل على القائمة على طول.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="tk-n">8</span>]
+<span class="tk-b">print</span>(<span class="tk-b">min</span>(nums))
+<span class="tk-b">print</span>(<span class="tk-b">max</span>(nums))
+<span class="tk-b">print</span>(<span class="tk-b">sum</span>(nums))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">6
+15
+29</pre></div></div>
+<div class="blk keepnext"><p class="sub-head">العدّ جوه القائمة (نمط count_even)</p></div>
+<div class="blk keepnext"><p class="tx">ده أهم نمط في أسئلة كتابة البرنامج: عدّاد بيبدأ صفر، ولفة على القائمة، وشرط يزوّد العدّاد.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="tk-n">8</span>, <span class="tk-n">11</span>, <span class="tk-n">10</span>]
+count = <span class="tk-n">0</span>
+<span class="tk-k">for</span> n <span class="tk-k">in</span> nums:
+    <span class="tk-k">if</span> n % <span class="tk-n">2</span> == <span class="tk-n">0</span>:
+        count += <span class="tk-n">1</span>
+<span class="tk-b">print</span>(count)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">3</span></div></div>
+<div class="blk"><p class="tx">بنلف على القائمة عنصر عنصر. لو العنصر زوجي (باقي قسمته على 2 بصفر) نزوّد العدّاد. 6 و8 و10 زوجي، فالعدّاد وصل 3.</p></div>
+<div class="blk"><p class="tx">ولو عايز تجمع القيم نفسها بدل ما تعدّها، نفس الشكل بس مكان <span class="mono">count += 1</span> تكتب <span class="mono">total += n</span>.</p></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الثامن: النصوص ودوالها</span></p></div>
+<div class="blk keepnext"><p class="sub-head">النص سلسلة حروف</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">s = <span class="tk-s">"Ahmed"</span>
+<span class="tk-b">print</span>(s[<span class="tk-n">0</span>])
+<span class="tk-b">print</span>(s[-<span class="tk-n">1</span>])
+<span class="tk-b">print</span>(<span class="tk-b">len</span>(s))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">A
+d
+5</pre></div></div>
+<div class="blk"><p class="tx">كل حرف في النص له فهرس زي القائمة، و <span class="mono">len</span> بتحسب عدد الحروف. ولو النص فيه مسافات، المسافة بتتحسب حرف.</p></div>
+<div class="blk keepnext"><p class="sub-head">دوال النصوص اللي بتيجي في الأسئلة</p></div>
+<div class="blk"><table class="tbl tbl-96 txl"><thead><tr><th>الدالة</th><th>بتعمل إيه</th><th>مثال</th></tr></thead><tbody><tr><td><span class="mono">strip()</span></td><td>تشيل المسافات من أول النص وآخره</td><td><span class="mono">" Ahmed ".strip()</span></td></tr><tr><td><span class="mono">lower()</span></td><td>تحوّل الحروف الإنجليزي لحروف صغيرة</td><td><span class="mono">"Ali@X.com".lower()</span></td></tr><tr><td><span class="mono">upper()</span></td><td>تحوّل الحروف لحروف كبيرة</td><td><span class="mono">"ali".upper()</span></td></tr><tr><td><span class="mono">replace(a, b)</span></td><td>تبدّل جزء من النص</td><td><span class="mono">"a-b".replace("-", " ")</span></td></tr><tr><td><span class="mono">split()</span></td><td>تقسّم النص لقائمة على فاصل</td><td><span class="mono">"a,b".split(",")</span></td></tr></tbody></table></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">strip</span> مش بتشيل المسافات اللي في وسط النص، بس من الطرفين. اللي في النص بتفضل زي ما هي.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">email = <span class="tk-s">"  Sara.Ali@Gmail.COM  "</span>
+<span class="tk-b">print</span>(email.<span class="tk-b">strip</span>())
+<span class="tk-b">print</span>(email.<span class="tk-b">strip</span>().<span class="tk-b">lower</span>())</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">Sara.Ali@Gmail.COM
+sara.ali@gmail.com</pre></div></div>
+<div class="blk"><p class="tx">الشغل المتسلسل ده اسمه <span class="mono">chaining</span>: كل دالة بترجع نص جديد، والدالة اللي بعدها بتشتغل على الناتج.</p></div>
+<div class="blk keepnext"><div class="warn"><b>غلطة بتتكرر:</b> <span class="mono">strip()</span> و <span class="mono">lower()</span> بيرجّعوا نص جديد، مش بيغيّروا الأصل. لو مش خزّنت الناتج في متغير، الشغل كله راح.</div></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">email = <span class="tk-s">"  Sara  "</span>
+email.<span class="tk-b">strip</span>()
+<span class="tk-b">print</span>(email)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">  Sara  </span></div></div>
+<div class="blk"><p class="tx">عشان كده الصح: <span class="mono">email = email.strip()</span>.</p></div>
+<div class="blk keepnext"><p class="sub-head">النص في الشروط</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">email = <span class="tk-s">"sara@gmail.com"</span>
+<span class="tk-k">if</span> <span class="tk-s">"@"</span> <span class="tk-k">in</span> email:
+    <span class="tk-b">print</span>(<span class="tk-s">"looks like email"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">looks like email</span></div></div>
+<div class="blk"><p class="tx"><span class="mono">in</span> بتدوّر على جزء جوه النص، وبترجع <span class="mono">True</span> أو <span class="mono">False</span>.</p></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم التاسع: الدوال و return</span></p></div>
+<div class="blk keepnext"><p class="sub-head">الدالة: كود ليه اسم</p></div>
+<div class="blk keepnext"><p class="tx">الدالة كتلة كود بتكتبها مرة، وتستدعيها كل ما تحتاجها. بتاخد قيم في أقواسها، وبترجع نتيجة.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">square</span>(x):
+    <span class="tk-k">return</span> x * x
+
+<span class="tk-b">print</span>(<span class="tk-f">square</span>(<span class="tk-n">4</span>))</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">16</span></div></div>
+<div class="blk"><p class="tx"><span class="mono">def</span> بتعرّف الدالة، و <span class="mono">x</span> هو الباراميتر اللي بيدخل، و <span class="mono">return</span> بيطلّع النتيجة للمكان اللي نادى الدالة.</p></div>
+<div class="blk keepnext"><p class="sub-head">return ضد print (السؤال اللي بيتكرر)</p></div>
+<div class="blk keepnext"><div class="rule"><b>القاعدة:</b> <span class="mono">return</span> بترجّع القيمة للمكان اللي استدعيت منه الدالة. <span class="mono">print</span> بتطبع على الشاشة وخلاص، ومش بترجّع أي حاجة.</div></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">greet</span>(name):
+    <span class="tk-b">print</span>(<span class="tk-s">"Hello"</span>, name)
+
+result = <span class="tk-f">greet</span>(<span class="tk-s">"Sara"</span>)
+<span class="tk-b">print</span>(result)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">Hello Sara
+None</pre></div></div>
+<div class="blk"><p class="tx">الدالة طبعت <span class="mono">Hello Sara</span> جوه نفسها. بس مفيش فيها <span class="mono">return</span>، وأي دالة في بايثون من غير <span class="mono">return</span> بترجّع <span class="mono">None</span>. فـ <span class="mono">result</span> = <span class="mono">None</span>، والـ <span class="mono">print</span> التانية طلعت <span class="mono">None</span>.</p></div>
+<div class="blk keepnext"><p class="tx">وشوف الفرق لما الدالة ترجّع بدل ما تطبع:</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">add</span>(a, b):
+    <span class="tk-k">return</span> a + b
+
+<span class="tk-b">print</span>(<span class="tk-f">add</span>(<span class="tk-n">3</span>, <span class="tk-n">4</span>) + <span class="tk-n">10</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">17</span></div></div>
+<div class="blk"><p class="tx">هنا <span class="mono">add(3, 4)</span> بقت قيمة 7، فتقدر تجمع عليها 10. لو كانت <span class="mono">print</span>، الجمع كان طلّع <span class="mono">TypeError</span>، لأن <span class="mono">None</span> مش رقم.</p></div>
+<div class="blk"><div class="warn"><b>في الامتحان كتير:</b> في Flask: لو كتبت <span class="mono">print</span> بدل <span class="mono">return</span> جوه دالة المسار، النتيجة تروح لشاشة السيرفر ومش توصل للمتصفح خالص.</div></div>
+<div class="blk keepnext"><p class="sub-head">دالة ترجّع أكتر من قيمة</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">min_max</span>(nums):
+    <span class="tk-k">return</span> <span class="tk-b">min</span>(nums), <span class="tk-b">max</span>(nums)
+
+a, b = <span class="tk-f">min_max</span>([<span class="tk-n">4</span>, <span class="tk-n">9</span>, <span class="tk-n">1</span>, <span class="tk-n">7</span>])
+<span class="tk-b">print</span>(a, b)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">1 9</span></div></div>
+<div class="blk keepnext"><p class="tx">لما ترجّع قيمتين ورا بعض بفاصلة، بايثون بتجمعهم في <span class="mono">tuple</span>. وسطر <span class="mono">a, b = ...</span> بيفك الـ <span class="mono">tuple</span> بالترتيب: أول قيمة تاخد <span class="mono">a</span>، والتانية تاخد <span class="mono">b</span>.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">f</span>():
+    <span class="tk-k">return</span> <span class="tk-n">1</span>, <span class="tk-n">2</span>
+
+<span class="tk-b">print</span>(<span class="tk-f">f</span>())
+<span class="tk-b">print</span>(<span class="tk-b">type</span>(<span class="tk-f">f</span>()))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">(1, 2)
+&lt;class 'tuple'&gt;</pre></div></div>
+<div class="blk keepnext"><p class="sub-head">المتغير المحلي والمتغير العام</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">x = <span class="tk-n">5</span>
+<span class="tk-k">def</span> <span class="tk-f">change</span>():
+    x = <span class="tk-n">10</span>
+    <span class="tk-b">print</span>(x, end=<span class="tk-s">" "</span>)
+
+<span class="tk-f">change</span>()
+<span class="tk-b">print</span>(x)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">10 5</span></div></div>
+<div class="blk keepnext"><p class="tx">الـ <span class="mono">x</span> اللي برّه = 5. جوه <span class="mono">change</span> فيه <span class="mono">x</span> جديد، ده متغير محلي للدالة بس، فبيطبع 10. لما الدالة تخلص، المحلي بيتمسح، والـ <span class="mono">print</span> اللي برّه بتشوف الـ <span class="mono">x</span> الأصلي = 5.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">total = <span class="tk-n">10</span>
+<span class="tk-k">def</span> <span class="tk-f">add</span>():
+    total = total + <span class="tk-n">5</span>
+    <span class="tk-k">return</span> total
+
+<span class="tk-b">print</span>(<span class="tk-f">add</span>())</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">UnboundLocalError</span></div></div>
+<div class="blk keepnext"><p class="tx">أول ما تعدّل متغير جوه دالة، بايثون بتعتبره متغير محلي للدالة دي. فسطر <span class="mono">total = total + 5</span> بيحاول يقرأ الـ <span class="mono">total</span> المحلي قبل ما يتعرّف، فبتضرب <span class="mono">UnboundLocalError</span>.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">total = <span class="tk-n">10</span>
+<span class="tk-k">def</span> <span class="tk-f">add</span>():
+    <span class="tk-k">global</span> total
+    total = total + <span class="tk-n">5</span>
+    <span class="tk-k">return</span> total
+
+<span class="tk-b">print</span>(<span class="tk-f">add</span>())</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">15</span></div></div>
+<div class="blk"><div class="rule"><b>القاعدة:</b> القراءة من متغير برّه الدالة شغالة. التعديل عليه جوه الدالة بيعمل متغير محلي جديد، إلا لو كتبت <span class="mono">global</span> في أول الدالة.</div></div>
+<div class="blk keepnext"><p class="sub-head">قيمة افتراضية واستدعاء بالأسماء</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">greet</span>(name, greeting=<span class="tk-s">"Hello"</span>):
+    <span class="tk-k">return</span> <span class="tk-s">f"{greeting}, {name}!"</span>
+
+<span class="tk-b">print</span>(<span class="tk-f">greet</span>(<span class="tk-s">"Ali"</span>))
+<span class="tk-b">print</span>(<span class="tk-f">greet</span>(<span class="tk-s">"Ali"</span>, <span class="tk-s">"Welcome"</span>))
+<span class="tk-b">print</span>(<span class="tk-f">greet</span>(greeting=<span class="tk-s">"Hi"</span>, name=<span class="tk-s">"Sara"</span>))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">Hello, Ali!
+Welcome, Ali!
+Hi, Sara!</pre></div></div>
+<div class="blk"><p class="tx">القيمة الافتراضية بتتستخدم لو مش بعتّها. ولو بعتّت بالأسماء، الترتيب مش مهم خالص، لأن بايثون بتربط كل قيمة باسمها.</p></div>
+<div class="blk"><p class="tx">وفي سؤال زي ده، لو مفيش <span class="mono">print</span> حوالين الاستدعاء، فالإجابة هي القيمة اللي الدالة بترجّعها، مش نص على الشاشة.</p></div>
+<div class="blk keepnext"><p class="sub-head">الدالة كقيمة في قاموس</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">add</span>(a, b):
+    <span class="tk-k">return</span> a + b
+
+<span class="tk-k">def</span> <span class="tk-f">sub</span>(a, b):
+    <span class="tk-k">return</span> a - b
+
+ops = {<span class="tk-s">"add"</span>: <span class="tk-f">add</span>, <span class="tk-s">"sub"</span>: <span class="tk-f">sub</span>}
+<span class="tk-b">print</span>(ops[<span class="tk-s">"add"</span>](<span class="tk-n">5</span>, <span class="tk-n">3</span>))</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">8</span></div></div>
+<div class="blk"><p class="tx">الدوال في بايثون قيم زي الأرقام بالظبط. ينفع تحطها في قاموس، وتناديها من القاموس. عشان كده عبارة «ينفع تخزن دالة في قاموس كقيمة» عبارة صح.</p></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم العاشر: حاجات صغيرة بتيجي في أسئلة الإخراج</span></p></div>
+<div class="blk keepnext"><p class="sub-head">len</p></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">len</span> بترجّع عدد الحروف في النص، أو عدد العناصر في القائمة.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">password = <span class="tk-s">"abc123"</span>
+<span class="tk-k">if</span> <span class="tk-b">len</span>(password) &lt;= <span class="tk-n">7</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Invalid"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">Invalid</span></div></div>
+<div class="blk"><p class="tx">كلمة المرور 6 حروف، والشرط <span class="mono">6 &lt;= 7</span> صح، فطبع <span class="mono">Invalid</span>. وظيفة <span class="mono">len</span> هنا: حساب عدد الأحرف.</p></div>
+<div class="blk keepnext"><p class="sub-head">القاموس و json</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">student = {<span class="tk-s">"name"</span>: <span class="tk-s">"Ali"</span>, <span class="tk-s">"grade"</span>: <span class="tk-n">95</span>}
+<span class="tk-b">print</span>(student[<span class="tk-s">"name"</span>])
+<span class="tk-b">print</span>(student[<span class="tk-s">"grade"</span>])</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">Ali
+95</pre></div></div>
+<div class="blk keepnext"><p class="tx">القاموس أزواج مفتاح وقيمة، والوصول بالمفتاح مش بالفهرس. <span class="mono">json.loads</span> بتحوّل نص JSON لقاموس بايثون، و <span class="mono">json.dumps</span> بتعمل العكس.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">import</span> json
+
+data = <span class="tk-s">'{"name": "Mona", "skills": ["Python", "SQL"]}'</span>
+user = json.<span class="tk-b">loads</span>(data)
+<span class="tk-b">print</span>(user[<span class="tk-s">"skills"</span>][<span class="tk-n">1</span>])</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">SQL</span></div></div>
+<div class="blk keepnext"><p class="tx"><span class="mono">user["skills"]</span> قائمة فيها <span class="mono">["Python", "SQL"]</span>، والـ <span class="mono">[1]</span> بتاخد العنصر التاني لأن الفهرسة من 0.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">import</span> json
+
+student = {<span class="tk-s">"name"</span>: <span class="tk-s">"Ali"</span>, <span class="tk-s">"passed"</span>: <span class="tk-k">True</span>}
+text = json.<span class="tk-b">dumps</span>(student)
+<span class="tk-b">print</span>(text)
+<span class="tk-b">print</span>(<span class="tk-b">type</span>(text))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">{"name": "Ali", "passed": true}
+&lt;class 'str'&gt;</pre></div></div>
+<div class="blk"><p class="tx">لاحظ إن <span class="mono">True</span> بقت <span class="mono">true</span> بحروف صغيرة، لأن JSON ليها قواعدها. والناتج نص، فالنوع <span class="mono">str</span>.</p></div>
+<div class="blk"><div class="warn"><b>أشهر غلطة:</b> JSON مش لغة برمجة، دي صيغة نص لتخزين ونقل البيانات. والفرق: بايثون <span class="mono">True</span> و JSON <span class="mono">true</span>، وبايثون <span class="mono">None</span> و JSON <span class="mono">null</span>.</div></div>
+<div class="blk keepnext"><p class="sub-head">request.form</p></div>
+<div class="blk keepnext"><p class="tx">في Flask، الفورم بتبعت القيم للسيرفر، والوصول ليها بـ <span class="mono">request.form["name"]</span>. المفتاح هو السمة <span class="mono">name</span> في <span class="mono">input</span>، مش <span class="mono">id</span>.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>html</em></div><pre class="code">&lt;<span class="tk-b">input</span> <span class="tk-b">type</span>=<span class="tk-s">"email"</span> id=<span class="tk-s">"user_mail"</span> name=<span class="tk-s">"email"</span>&gt;</pre></div></div>
+<div class="blk keepnext"><p class="tx">الـ <span class="mono">id</span> للربط مع الـ <span class="mono">label</span> وللـ CSS وللـ JavaScript. إنما اللي بيتبعت للسيرفر فعلًا هو <span class="mono">name</span>.</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">username = request.form[<span class="tk-s">"username"</span>].<span class="tk-b">strip</span>()
+email = request.form[<span class="tk-s">"email"</span>].<span class="tk-b">strip</span>().<span class="tk-b">lower</span>()</pre></div></div>
+<div class="blk"><p class="tx">لو المستخدم كتب <span class="mono">" Ahmed"</span> بمسافة في الأول، بعد <span class="mono">strip()</span> بقت <span class="mono">"Ahmed"</span>. ولو كتب <span class="mono">"Sara.Ali@Gmail.COM"</span>، بعد <span class="mono">lower()</span> بقت <span class="mono">"sara.ali@gmail.com"</span>.</p></div>
+<div class="blk keepnext"><p class="sub-head"><span class="mono">if request.method == "POST"</span></p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">if</span> request.method == <span class="tk-s">"POST"</span>:
+    <span class="tk-c"># هنا بنعالج الفورم</span>
+    <span class="tk-k">pass</span></pre></div></div>
+<div class="blk"><p class="tx"><span class="mono">GET</span> معناها المستخدم فتح الصفحة، و <span class="mono">POST</span> معناها إنه بعت الفورم. فالشرط ده بيخلي كود المعالجة يشتغل بس لما الفورم يتبعت، مش أول ما الصفحة تفتح.</p></div>
+<div class="blk keepnext"><p class="sub-head">XML</p></div>
+<div class="blk"><div class="term"><div class="bar"><i></i><i></i><i></i><em>xml</em></div><pre class="code">&lt;student id=<span class="tk-s">"5"</span>&gt;
+    &lt;name&gt;Ali&lt;/name&gt;
+    &lt;grade&gt;A&lt;/grade&gt;
+&lt;/student&gt;</pre></div></div>
+<div class="blk"><p class="tx">الجزء <span class="mono">id="5"</span> جوه التاج الافتتاحي اسمه <b>سمة</b> (<span class="mono">Attribute</span>). أما <span class="mono">name</span> و <span class="mono">grade</span> فدول <b>عناصر</b> (<span class="mono">Elements</span>) جوه العنصر <span class="mono">student</span>.</p></div>
+<div class="blk"><ul class="ul"><li>مستند XML لازم يكون فيه عنصر جذر واحد بس.</li><li>أسماء الوسوم في XML حسّاسة لحالة الأحرف: <span class="mono">&lt;Name&gt;</span> مش زي <span class="mono">&lt;name&gt;</span>.</li><li>XML بتقبل تعليقات <span class="mono">&lt;!-- --&gt;</span>، و JSON مش بتقبل.</li></ul></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الحادي عشر: تمارين محلولة</span></p></div>
+<div class="blk"><p class="tx">اثنا عشر تمرين على اللي فات. جرّب تحل التمرين قبل ما تبص على الحل، ولو غلطت ارجع للقسم اللي فوق مش للحل.</p></div>
+<div class="blk"><p class="qlab">تمرين 1</p><p class="qtext">اطبع الأرقام من 1 لـ 10، كل رقم في سطر لوحده.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">11</span>):
+    <span class="tk-b">print</span>(i)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">1
+2
+3
+...
+10</pre></div><p class="tx">لو كتبت <span class="mono">range(1, 10)</span> هيقف عند 9. عشان توصل لـ 10 اكتب 11.</p></div>
+<div class="blk"><p class="qlab">تمرين 2</p><p class="qtext">اطبع الأعداد الزوجية من 1 لـ 20 على سطر واحد بينهم مسافة.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">2</span>, <span class="tk-n">21</span>, <span class="tk-n">2</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">2 4 6 8 10 12 14 16 18 20</span></div><p class="tx">بداية من 2 وخطوة 2 معناها كل الأعداد الزوجية. والـ <span class="mono">21</span> مش 20، عشان 20 تبقى داخلة.</p></div>
+<div class="blk"><p class="qlab">تمرين 3</p><p class="qtext">اطبع مجموع الأرقام من 1 لـ 100.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">total = <span class="tk-n">0</span>
+<span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">101</span>):
+    total += i
+<span class="tk-b">print</span>(total)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">5050</span></div><p class="tx">العداد <span class="mono">total</span> بيبدأ من صفر، وكل لفة بياخد قيمتها. لو حطيت <span class="mono">print</span> جوه اللوب بدل ما تكون برّا، كانت طبعت 100 رقم مش المجموع.</p></div>
+<div class="blk"><p class="qlab">تمرين 4</p><p class="qtext">اطبع الأرقام من 5 لـ 1 تنازلي.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">5</span>, <span class="tk-n">0</span>, -<span class="tk-n">1</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">5 4 3 2 1</span></div><p class="tx">الخطوة السالبة هي اللي بتخلي <span class="mono">range</span> تنزل. لو كتبت <span class="mono">range(5, 0)</span> من غير <span class="mono">-1</span>، اللوب مش هتلف ولا مرة.</p></div>
+<div class="blk"><p class="qlab">تمرين 5</p><p class="qtext">اكتب دالة ترجّع أكبر رقم في قائمة، من غير ما تستخدم <span class="mono">max</span>.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">biggest</span>(nums):
+    big = nums[<span class="tk-n">0</span>]
+    <span class="tk-k">for</span> n <span class="tk-k">in</span> nums:
+        <span class="tk-k">if</span> n &gt; big:
+            big = n
+    <span class="tk-k">return</span> big
+
+<span class="tk-b">print</span>(<span class="tk-f">biggest</span>([<span class="tk-n">4</span>, <span class="tk-n">9</span>, <span class="tk-n">1</span>, <span class="tk-n">7</span>]))</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">9</span></div><p class="tx">بنبدأ بأول عنصر كأكبر قيمة، وبعدين نقارن كل عنصر بيه. لو لقينا أكبر، بنحدّث <span class="mono">big</span>.</p></div>
+<div class="blk"><p class="qlab">تمرين 6</p><p class="qtext">اكتب دالة ترجّع متوسط قائمة أعداد.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">avg</span>(nums):
+    <span class="tk-k">return</span> <span class="tk-b">sum</span>(nums) / <span class="tk-b">len</span>(nums)
+
+<span class="tk-b">print</span>(<span class="tk-f">avg</span>([<span class="tk-n">10</span>, <span class="tk-n">20</span>, <span class="tk-n">30</span>]))</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">20.0</span></div><p class="tx"><span class="mono">sum</span> بتجمع، و <span class="mono">len</span> بتعدّ. والقسمة بـ <span class="mono">/</span> بترجع كسر، عشان كده الناتج <span class="mono">20.0</span> مش <span class="mono">20</span>.</p></div>
+<div class="blk"><p class="qlab">تمرين 7</p><p class="qtext">برنامج يطلب رقم من المستخدم ويطبع <span class="mono">Even</span> لو زوجي و <span class="mono">Odd</span> لو فردي.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">n = <span class="tk-b">int</span>(<span class="tk-b">input</span>(<span class="tk-s">"Enter a number: "</span>))
+<span class="tk-k">if</span> n % <span class="tk-n">2</span> == <span class="tk-n">0</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Even"</span>)
+<span class="tk-k">else</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Odd"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">Enter a number: 7
+Odd</pre></div><p class="tx"><span class="mono">int</span> قبل <span class="mono">input</span> ضرورية، وإلا المقارنة هتطلع <span class="mono">TypeError</span> لأن <span class="mono">%</span> مش بتشتغل على النصوص.</p></div>
+<div class="blk"><p class="qlab">تمرين 8</p><p class="qtext">اطبع جدول ضرب 3 من 1 لـ 5.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">6</span>):
+    <span class="tk-b">print</span>(<span class="tk-n">3</span> * i)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">3
+6
+9
+12
+15</pre></div></div>
+<div class="blk"><p class="qlab">تمرين 9</p><p class="qtext">اطبع أول رقم يقبل القسمة على 7 بعد 50.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">n = <span class="tk-n">51</span>
+<span class="tk-k">while</span> <span class="tk-k">True</span>:
+    <span class="tk-k">if</span> n % <span class="tk-n">7</span> == <span class="tk-n">0</span>:
+        <span class="tk-b">print</span>(n)
+        <span class="tk-k">break</span>
+    n += <span class="tk-n">1</span></pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">56</span></div><p class="tx"><span class="mono">while True</span> معناها لوب مفيهاش شرط توقف في أولها، والـ <span class="mono">break</span> هي اللي بتوقفها. أول رقم بعد 50 يقبل القسمة على 7 هو 56.</p></div>
+<div class="blk"><p class="qlab">تمرين 10</p><p class="qtext">اطبع الأرقام من 1 لـ 20 وتخطى اللي بيقبل القسمة على 3.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">21</span>):
+    <span class="tk-k">if</span> i % <span class="tk-n">3</span> == <span class="tk-n">0</span>:
+        <span class="tk-k">continue</span>
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">1 2 4 5 7 8 10 11 13 14 16 17 19 20</span></div><p class="tx">الـ <span class="mono">continue</span> بتتخطى 3 و6 و9 و12 و15 و18، واللوب بتكمّل عادي. لو استخدمت <span class="mono">break</span> كانت وقفت عند 3 خالص.</p></div>
+<div class="blk"><p class="qlab">تمرين 11</p><p class="qtext">اكتب دالة تعدّ حرف معيّن في نص.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">count_letter</span>(s, letter):
+    c = <span class="tk-n">0</span>
+    <span class="tk-k">for</span> ch <span class="tk-k">in</span> s:
+        <span class="tk-k">if</span> ch == letter:
+            c += <span class="tk-n">1</span>
+    <span class="tk-k">return</span> c
+
+<span class="tk-b">print</span>(<span class="tk-f">count_letter</span>(<span class="tk-s">"banana"</span>, <span class="tk-s">"a"</span>))</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">3</span></div></div>
+<div class="blk"><p class="qlab">تمرين 12</p><p class="qtext">اكتب دالة ترجّع <span class="mono">True</span> لو كلمة المرور 8 حروف أو أكتر، و <span class="mono">False</span> غير كده.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">valid</span>(pw):
+    <span class="tk-k">return</span> <span class="tk-b">len</span>(pw) &gt;= <span class="tk-n">8</span>
+
+<span class="tk-b">print</span>(<span class="tk-f">valid</span>(<span class="tk-s">"abc12345"</span>))
+<span class="tk-b">print</span>(<span class="tk-f">valid</span>(<span class="tk-s">"abc123"</span>))</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">True
+False</pre></div><p class="tx">سطر واحد بس، لأن المقارنة نفسها بترجّع <span class="mono">True</span> أو <span class="mono">False</span>، فمش محتاج <span class="mono">if</span>.</p></div>
+<div class="blk keepnext newpage"><p class="sec-head"><span>القسم الثاني عشر: حل أسئلة المقالي</span></p></div>
+<div class="blk"><p class="tx">أسئلة المقالي في ورقتك 32 سؤال: 26 سؤال «ما ناتج تنفيذ الكود؟» و6 أسئلة «اكتب برنامج». مش 32 فكرة مختلفة، دول تمانية أنواع. لو عرفت نوع السؤال، الحل بيمشي لوحده.</p></div>
+<div class="blk keepnext"><p class="sub-head">طريقة التفكير في أي سؤال إخراج</p></div>
+<div class="blk"><ol class="ol"><li>اقرأ الكود سطر سطر، واكتب على الورقة قيم المتغيرات الأولية.</li><li>حدد اللوب: بتلف على إيه، ومن كام لكام، وفيه خطوة ولا لأ.</li><li>اعمل جدول: اللفة، قيمة المتغير، اللي اتنفذ.</li><li>خد بالك من <span class="mono">end=</span> و <span class="mono">break</span> و <span class="mono">continue</span>، دول اللي بيغيّروا شكل الإجابة.</li><li>اسأل نفسك آخر سؤالين: فيه <span class="mono">print</span> ولا لأ، وفيه <span class="mono">return</span> ولا لأ.</li></ol></div>
+<div class="blk"><div class="tip"><b>خد بالك:</b> أكتر حاجة بتضيّع درجات: تحسب صح وتنسى إن الدالة مش بتطبع. أو تحسب صح وتكتب الإجابة على سطر واحد مع إن فيه <span class="mono">print</span> عادية اللي بتنزّل سطر جديد.</div></div>
+<div class="blk keepnext"><p class="sub-head">النوع الأول: عدّاد بيتجمّع</p></div>
+<div class="blk"><p class="tx">الشكل: متغير بيبدأ بقيمة، ولوب بتزوّد عليه، وفي الآخر <span class="mono">print</span>.</p></div>
+<div class="blk"><p class="qlab">سؤال 1</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">total = <span class="tk-n">0</span>
+<span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">6</span>):
+    total += i
+<span class="tk-b">print</span>(total)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">15</span></p><p class="tx">اللوب بتلف على 1 و2 و3 و4 و5، والعداد بيجمع: 1 ثم 3 ثم 6 ثم 10 ثم 15.</p></div>
+<div class="blk keepnext"><p class="sub-head">النوع التاني: range بخطوة و end</p></div>
+<div class="blk"><p class="qlab">سؤال 2</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">10</span>, <span class="tk-n">3</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">1 4 7</span></p><p class="tx">من 1، وخطوة 3، ووقف قبل 10: 1، 4، 7، وبعدها 10 مش أصغر من 10 فوقفت. والـ <span class="mono">end=" "</span> خلّت الطباعة على سطر واحد بمسافات.</p></div>
+<div class="blk keepnext"><p class="sub-head">النوع التالت: شروط متسلسلة</p></div>
+<div class="blk"><p class="qlab">سؤال 3</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">x = <span class="tk-n">15</span>
+<span class="tk-k">if</span> x &gt; <span class="tk-n">10</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"A"</span>)
+<span class="tk-k">elif</span> x &gt; <span class="tk-n">5</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"B"</span>)
+<span class="tk-k">else</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"C"</span>)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">A</span></p><p class="tx">أول شرط صح فباقي السلسلة اتخطى.</p></div>
+<div class="blk"><p class="qlab">سؤال 4</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">age = <span class="tk-n">20</span>
+has_id = <span class="tk-k">False</span>
+<span class="tk-k">if</span> age &gt;= <span class="tk-n">18</span> <span class="tk-k">and</span> has_id:
+    <span class="tk-b">print</span>(<span class="tk-s">"Enter"</span>)
+<span class="tk-k">elif</span> age &gt;= <span class="tk-n">18</span> <span class="tk-k">or</span> has_id:
+    <span class="tk-b">print</span>(<span class="tk-s">"Check"</span>)
+<span class="tk-k">else</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Deny"</span>)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">Check</span></p><p class="tx">الـ <span class="mono">and</span> فشلت لأن <span class="mono">has_id</span> بـ <span class="mono">False</span>، والـ <span class="mono">or</span> نجحت بواحد صح.</p></div>
+<div class="blk keepnext"><p class="sub-head">النوع الرابع: while</p></div>
+<div class="blk"><p class="qlab">سؤال 5</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">n = <span class="tk-n">1</span>
+count = <span class="tk-n">0</span>
+<span class="tk-k">while</span> n &lt; <span class="tk-n">100</span>:
+    n *= <span class="tk-n">3</span>
+    count += <span class="tk-n">1</span>
+<span class="tk-b">print</span>(count)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">5</span></p><p class="tx">القيم: 1، 3، 9، 27، 81، 243. خمس لفات، وفي الخامسة <span class="mono">n</span> عدّى 100.</p></div>
+<div class="blk"><p class="qlab">سؤال 6</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">i = <span class="tk-n">10</span>
+<span class="tk-k">while</span> i &gt; <span class="tk-n">0</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Hi"</span>)
+    i -= <span class="tk-n">4</span></pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">3</span></p><p class="tx"><span class="mono">i</span>: 10 ثم 6 ثم 2 ثم -2. تلات طباعات وبعدها الشرط بقى غلط.</p></div>
+<div class="blk"><p class="qlab">سؤال 7</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">i = <span class="tk-n">0</span>
+<span class="tk-k">while</span> i &lt; <span class="tk-n">5</span>:
+    <span class="tk-b">print</span>(i)</pre></div><p class="ansgreen"><span class="alab">المشكلة: </span><span class="aval" dir="auto">حلقة لا نهائية (Infinite Loop)</span></p><p class="tx"><span class="mono">i</span> ثابت على 0 ومش بيتغير، فالشرط دايمًا صح. الحل: نضيف <span class="mono">i += 1</span> جوه اللوب.</p></div>
+<div class="blk keepnext"><p class="sub-head">النوع الخامس: break و continue</p></div>
+<div class="blk"><p class="qlab">سؤال 8</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">10</span>):
+    <span class="tk-k">if</span> i % <span class="tk-n">2</span> == <span class="tk-n">0</span>:
+        <span class="tk-k">continue</span>
+    <span class="tk-k">if</span> i &gt; <span class="tk-n">6</span>:
+        <span class="tk-k">break</span>
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">1 3 5</span></p><p class="tx">الزوجي بيتخطى، والفردي بيتطبع، وعند 7 الـ <span class="mono">break</span> وقفت اللوب قبل الطباعة.</p></div>
+<div class="blk keepnext"><p class="sub-head">النوع السادس: دوال و return</p></div>
+<div class="blk"><p class="qlab">سؤال 9</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">square</span>(x):
+    <span class="tk-k">return</span> x * x
+
+<span class="tk-b">print</span>(<span class="tk-f">square</span>(<span class="tk-n">4</span>) + <span class="tk-f">square</span>(<span class="tk-n">2</span>))</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">20</span></p><p class="tx">16 + 4.</p></div>
+<div class="blk"><p class="qlab">سؤال 10</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">greet</span>(name):
+    <span class="tk-b">print</span>(<span class="tk-s">"Hello"</span>, name)
+
+result = <span class="tk-f">greet</span>(<span class="tk-s">"Sara"</span>)
+<span class="tk-b">print</span>(result)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">Hello Sara ثم None</span></p><p class="tx">الدالة طبعت وبس، ومفيش <span class="mono">return</span>، فـ <span class="mono">result</span> بقى <span class="mono">None</span>.</p></div>
+<div class="blk"><p class="qlab">سؤال 11</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">min_max</span>(nums):
+    <span class="tk-k">return</span> <span class="tk-b">min</span>(nums), <span class="tk-b">max</span>(nums)
+
+a, b = <span class="tk-f">min_max</span>([<span class="tk-n">4</span>, <span class="tk-n">9</span>, <span class="tk-n">1</span>, <span class="tk-n">7</span>])
+<span class="tk-b">print</span>(a, b)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">1 9</span></p><p class="tx">الدالة ترجّع <span class="mono">tuple</span>، والسطر بيفكّه بالترتيب.</p></div>
+<div class="blk"><p class="qlab">سؤال 12</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">count_even_odd</span>(nums):
+    even = <span class="tk-n">0</span>
+    <span class="tk-k">for</span> n <span class="tk-k">in</span> nums:
+        <span class="tk-k">if</span> n % <span class="tk-n">2</span> == <span class="tk-n">0</span>:
+            even += <span class="tk-n">1</span>
+    <span class="tk-k">return</span> even
+
+e = count_even([<span class="tk-n">2</span>, <span class="tk-n">5</span>, <span class="tk-n">8</span>, <span class="tk-n">11</span>, <span class="tk-n">14</span>])
+<span class="tk-b">print</span>(e)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">3</span></p><p class="tx">الزوجي في القائمة: 2 و8 و14. بس خد بالك: الكود بينادي <span class="mono">count_even</span> والدالة اسمها <span class="mono">count_even_odd</span>، فلو سِبتها كده بايثون هتطلع <span class="mono">NameError</span>. لو صحّحت الاسم، الناتج 3. ولو السؤال مش طالب منك تصلّح، اكتب الناتج واكتب معاه الملاحظة دي.</p></div>
+<div class="blk"><p class="qlab">سؤال 24</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">greet</span>(name, greeting=<span class="tk-s">"Hello"</span>):
+    message = <span class="tk-s">f"{greeting}, {name}!"</span>
+    <span class="tk-k">return</span> message
+
+<span class="tk-f">greet</span>(<span class="tk-s">"Ali"</span>, greeting=<span class="tk-s">"Welcome"</span>)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">Welcome, Ali!</span></p><p class="tx">مفيش <span class="mono">print</span> في الكود، فالإجابة هي القيمة اللي الدالة بترجّعها.</p></div>
+<div class="blk"><p class="qlab">سؤال 25</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">calc_grade</span>(score):
+    <span class="tk-k">if</span> score &gt;= <span class="tk-n">90</span>: <span class="tk-k">return</span> <span class="tk-s">"A"</span>
+    <span class="tk-k">if</span> score &gt;= <span class="tk-n">75</span>: <span class="tk-k">return</span> <span class="tk-s">"B"</span>
+    <span class="tk-k">if</span> score &gt;= <span class="tk-n">60</span>: <span class="tk-k">return</span> <span class="tk-s">"C"</span>
+    <span class="tk-k">return</span> <span class="tk-s">"F"</span>
+
+<span class="tk-k">for</span> s <span class="tk-k">in</span> [<span class="tk-n">95</span>, <span class="tk-n">74</span>, <span class="tk-n">60</span>]:
+    <span class="tk-b">print</span>(<span class="tk-f">calc_grade</span>(s), end=<span class="tk-s">" "</span>)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">A C C</span></p><p class="tx">95 تاخد A. 74 مش 90 ولا 75، بس 74 أكبر من 60 فـ C. و60 تاخد C لأن 60 >= 60.</p></div>
+<div class="blk"><p class="qlab">سؤال 26</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">greet</span>(name, greeting=<span class="tk-s">"Hello"</span>):
+    message = <span class="tk-s">f"{greeting}, {name}!"</span>
+    <span class="tk-k">return</span> message
+
+<span class="tk-b">print</span>(<span class="tk-f">greet</span>(greeting=<span class="tk-s">"Hi"</span>, name=<span class="tk-s">"Sara"</span>))</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">Hi, Sara!</span></p><p class="tx">الاستدعاء بالأسماء بيربط كل قيمة باسمها، فالترتيب مش مهم.</p></div>
+<div class="blk keepnext"><p class="sub-head">النوع السابع: نطاق المتغير</p></div>
+<div class="blk"><p class="qlab">سؤال 13</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">x = <span class="tk-n">5</span>
+<span class="tk-k">def</span> <span class="tk-f">change</span>():
+    x = <span class="tk-n">10</span>
+    <span class="tk-b">print</span>(x, end=<span class="tk-s">" "</span>)
+
+<span class="tk-f">change</span>()
+<span class="tk-b">print</span>(x)</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">10 5</span></p><p class="tx">اللي جوه الدالة محلي وبيمسح بعد ما تخلص، واللي برّه زي ما هو.</p></div>
+<div class="blk"><p class="qlab">سؤال 14</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">total = <span class="tk-n">10</span>
+<span class="tk-k">def</span> <span class="tk-f">add</span>():
+    total = total + <span class="tk-n">5</span>
+    <span class="tk-k">return</span> total
+
+<span class="tk-b">print</span>(<span class="tk-f">add</span>())</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">UnboundLocalError</span></p><p class="tx">التعديل جوه الدالة بيخلي <span class="mono">total</span> محلي، فبيقرأه قبل ما يتعرّف. الحل <span class="mono">global total</span>.</p></div>
+<div class="blk keepnext"><p class="sub-head">النوع التامن: نصوص و form و json و xml</p></div>
+<div class="blk"><p class="qlab">سؤال 15</p><p class="tx">إيه الغرض من السطر <span class="mono">if request.method == "POST":</span> جوه دالة المسار؟</p><p class="ansgreen"><span class="alab">الغرض: </span><span class="aval" dir="auto">تنفيذ الكود بس لما الفورم يتبعت، مش أول ما الصفحة تفتح</span></p><p class="tx"><span class="mono">GET</span> معناها المستخدم فتح الصفحة، و <span class="mono">POST</span> معناها إنه بعت الفورم. من غير الشرط ده، كود المعالجة كان هيشتغل مع فتح الصفحة نفسها.</p></div>
+<div class="blk"><p class="qlab">سؤال 16</p><p class="tx">المستخدم كتب <span class="mono">" Ahmed"</span> في حقل <span class="mono">username</span>:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">username = request.form[<span class="tk-s">"username"</span>].<span class="tk-b">strip</span>()</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">"Ahmed"</span></p><p class="tx"><span class="mono">strip()</span> شالت المسافة اللي في الأول.</p></div>
+<div class="blk"><p class="qlab">سؤال 17</p><p class="tx">المستخدم كتب <span class="mono">"Sara.Ali@Gmail.COM"</span>:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">email = request.form[<span class="tk-s">"email"</span>].<span class="tk-b">strip</span>().<span class="tk-b">lower</span>()</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">"sara.ali@gmail.com"</span></p></div>
+<div class="blk"><p class="qlab">سؤال 18</p><p class="tx">في <span class="mono">&lt;input type="email" id="user_mail" name="email"&gt;</span>، إيه اللي Flask بيقرأ بيه القيمة؟</p><p class="ansgreen"><span class="alab">الإجابة: </span><span class="aval" dir="auto">السمة <span class="mono">name</span></span></p><p class="tx">الـ <span class="mono">id</span> للصفحة والـ CSS والـ JS، والـ <span class="mono">name</span> هو اللي بيتبعت للسيرفر.</p></div>
+<div class="blk"><p class="qlab">سؤال 19</p><p class="tx">الدالة <span class="mono">len(password)</span> في الكود بتعمل إيه؟</p><p class="ansgreen"><span class="alab">الإجابة: </span><span class="aval" dir="auto">بتحسب عدد الأحرف في كلمة المرور</span></p></div>
+<div class="blk"><p class="qlab">سؤال 20</p><p class="tx">ليه بنستخدم <span class="mono">lower()</span> مع الإيميل قبل حفظه؟</p><p class="ansgreen"><span class="alab">الإجابة: </span><span class="aval" dir="auto">عشان توحّد شكل الإيميل كله حروف صغيرة</span></p><p class="tx">من غيرها نفس الإيميل ممكن يتسجل مرتين، والبحث والمقارنة يبوظوا.</p></div>
+<div class="blk"><p class="qlab">سؤال 21</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">import</span> json
+
+data = <span class="tk-s">'{"name": "Mona", "skills": ["Python", "SQL"]}'</span>
+user = json.<span class="tk-b">loads</span>(data)
+<span class="tk-b">print</span>(user[<span class="tk-s">"skills"</span>][<span class="tk-n">1</span>])</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">SQL</span></p></div>
+<div class="blk"><p class="qlab">سؤال 22</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">import</span> json
+
+student = {<span class="tk-s">"name"</span>: <span class="tk-s">"Ali"</span>, <span class="tk-s">"passed"</span>: <span class="tk-k">True</span>}
+text = json.<span class="tk-b">dumps</span>(student)
+<span class="tk-b">print</span>(text)
+<span class="tk-b">print</span>(<span class="tk-b">type</span>(text))</pre></div><p class="ansgreen"><span class="alab">الناتج: </span><span class="aval" dir="auto">{"name": "Ali", "passed": true} ثم str</span></p><p class="tx"><span class="mono">True</span> بقت <span class="mono">true</span>، والناتج نص مش قاموس.</p></div>
+<div class="blk"><p class="qlab">سؤال 23</p><p class="tx">في <span class="mono">&lt;student id="5"&gt;</span>، الجزء <span class="mono">id="5"</span> اسمه إيه؟</p><p class="ansgreen"><span class="alab">الإجابة: </span><span class="aval" dir="auto">سمة (Attribute)</span></p><p class="tx"><span class="mono">name</span> و <span class="mono">grade</span> عناصر، أما <span class="mono">id</span> فسمة جوه التاج.</p></div>
+<div class="blk keepnext"><p class="sub-head">أسئلة كتابة البرنامج</p></div>
+<div class="blk"><p class="tx">الستة أسئلة كلهم نفس الحلقة: اقرأ المطلوب، حدد المدخلات، اكتب الكود، وجرّبه بمثال. والحل الكامل لكل واحد تحت.</p></div>
+<div class="blk"><p class="qlab">سؤال 1</p><p class="qtext">اكتب دالة <span class="mono">calc_grade</span> تستقبل <span class="mono">score</span> وترجّع التقدير حسب الجدول.</p><table class="tbl tbl-50 txl"><thead><tr><th>الدرجة</th><th>التقدير</th></tr></thead><tbody><tr><td>من 90 فأكثر</td><td>A</td></tr><tr><td>من 75 لأقل من 90</td><td>B</td></tr><tr><td>من 60 لأقل من 75</td><td>C</td></tr><tr><td>أقل من 60</td><td>F</td></tr></tbody></table><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">calc_grade</span>(score):
+    <span class="tk-k">if</span> score &gt;= <span class="tk-n">90</span>:
+        <span class="tk-k">return</span> <span class="tk-s">"A"</span>
+    <span class="tk-k">if</span> score &gt;= <span class="tk-n">75</span>:
+        <span class="tk-k">return</span> <span class="tk-s">"B"</span>
+    <span class="tk-k">if</span> score &gt;= <span class="tk-n">60</span>:
+        <span class="tk-k">return</span> <span class="tk-s">"C"</span>
+    <span class="tk-k">return</span> <span class="tk-s">"F"</span>
+
+<span class="tk-b">print</span>(<span class="tk-f">calc_grade</span>(<span class="tk-n">82</span>))</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">B</span></div><p class="tx">الترتيب من الأعلى للأقل. لو بدأت بـ <span class="mono">60</span>، أي درجة فوق 60 كانت هتاخد C، حتى 95.</p></div>
+<div class="blk"><p class="qlab">سؤال 2</p><p class="qtext">اكتب دالة <span class="mono">count_even</span> ترجّع عدد الأعداد الزوجية في قائمة، واستدعيها على <span class="mono">nums = [6, 15, 8, 11, 10]</span> واطبع الناتج.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">count_even</span>(nums):
+    count = <span class="tk-n">0</span>
+    <span class="tk-k">for</span> n <span class="tk-k">in</span> nums:
+        <span class="tk-k">if</span> n % <span class="tk-n">2</span> == <span class="tk-n">0</span>:
+            count += <span class="tk-n">1</span>
+    <span class="tk-k">return</span> count
+
+nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="tk-n">8</span>, <span class="tk-n">11</span>, <span class="tk-n">10</span>]
+<span class="tk-b">print</span>(<span class="tk-f">count_even</span>(nums))</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">3</span></div></div>
+<div class="blk"><p class="qlab">سؤال 3</p><p class="qtext">برنامج يطلب كلمة مرور، ويطبع <span class="mono">Invalid</span> لو أقل من 8 أحرف، وإلا <span class="mono">Valid</span>.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">password = <span class="tk-b">input</span>(<span class="tk-s">"Enter password: "</span>)
+<span class="tk-k">if</span> <span class="tk-b">len</span>(password) &lt; <span class="tk-n">8</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Invalid"</span>)
+<span class="tk-k">else</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"Valid"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span><pre class="oout">Enter password: abc12345
+Valid</pre></div><p class="tx">لو المستخدم كتب <span class="mono">abc123</span> (6 حروف) الناتج <span class="mono">Invalid</span>، ولو كتب <span class="mono">abc12345</span> (8 حروف) الناتج <span class="mono">Valid</span>.</p></div>
+<div class="blk"><p class="qlab">سؤال 4</p><p class="qtext">اكتب برنامج يطبع الأعداد الزوجية من 1 لـ 20 باستخدام حلقة for.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">2</span>, <span class="tk-n">21</span>, <span class="tk-n">2</span>):
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">2 4 6 8 10 12 14 16 18 20</span></div><p class="tx">وينفع كمان بـ <span class="mono">range(1, 21)</span> مع شرط <span class="mono">if i % 2 == 0</span>، والناتج نفسه.</p></div>
+<div class="blk"><p class="qlab">سؤال 5</p><p class="qtext">برنامج يضع <span class="mono">x = 15</span> ويطبع A لو أكبر من 10، وB لو أكبر من 5، وC غير كده.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">x = <span class="tk-n">15</span>
+<span class="tk-k">if</span> x &gt; <span class="tk-n">10</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"A"</span>)
+<span class="tk-k">elif</span> x &gt; <span class="tk-n">5</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"B"</span>)
+<span class="tk-k">else</span>:
+    <span class="tk-b">print</span>(<span class="tk-s">"C"</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">A</span></div><p class="tx">ولو كانت <span class="mono">x = 7</span> كان طبع B، ولو كانت 3 كان طبع C.</p></div>
+<div class="blk"><p class="qlab">سؤال 6</p><p class="qtext">برنامج يطبع الأعداد من 1 لـ 10 ويتخطى العدد 5 باستخدام continue.</p><p class="sol-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">for</span> i <span class="tk-k">in</span> <span class="tk-b">range</span>(<span class="tk-n">1</span>, <span class="tk-n">11</span>):
+    <span class="tk-k">if</span> i == <span class="tk-n">5</span>:
+        <span class="tk-k">continue</span>
+    <span class="tk-b">print</span>(i, end=<span class="tk-s">" "</span>)</pre></div><div class="outbox"><span class="olab">الناتج:</span> <span class="omon">1 2 3 4 6 7 8 9 10</span></div><p class="tx">لو كتبت <span class="mono">break</span> مكان <span class="mono">continue</span>، كانت اللوب وقفت عند 5 خالص وماكنتش طبعت 6 لـ 10.</p></div>
+<div class="blk"><p class="sec-head" style="background:#FFF3B0;color:#97100C"><span>قبل ما تقفل الملف</span></p></div>
+<div class="blk"><ul class="ul"><li>لو السؤال فيه لوب، الجدول هو الحل. مش دماغك.</li><li>لو السؤال فيه دالة، اسأل: فيه <span class="mono">return</span> ولا لأ؟</li><li>لو السؤال فيه <span class="mono">end=</span>، الإجابة على سطر واحد.</li><li>لو السؤال فيه <span class="mono">while</span> ومفيش حاجة بتغيّر المتغير، الإجابة حلقة لا نهائية.</li><li>لو السؤال فيه <span class="mono">input</span>، القيمة اللي كتبها المستخدم هي اللي تحسبها، وهي نص.</li></ul></div>
+<div class="blk"><p class="tx">وخلّي في بالك: الدرجة في المقالي على الأجزاء. لو نسيت خطوة واحدة، الباقي بيتحسب. متسيبش سؤال فاضي.</p></div>
+<div class="blk endblk"><div class="endline"><span>خلصنا</span></div><p class="endnote-salah">صَلِّ على النبي</p></div>
+</div></div>
+
+<script>
+(function () {
+  var flow = document.getElementById('flow');
+  if (!flow) { return; }
+  var doc = document.getElementById('doc');
+  var pn = 1, content = null;
+
+  function newPage() {
+    pn++;
+    var p = document.createElement('section');
+    p.className = 'page';
+    var f = document.createElement('div');
+    f.className = 'frame';
+    var w = document.createElement('div');
+    w.className = 'wm';
+    content = document.createElement('main');
+    content.className = 'content';
+    var foot = document.createElement('div');
+    foot.className = 'foot';
+    foot.innerHTML = '<div class="page-num">' + pn + '</div>';
+    p.appendChild(f);
+    p.appendChild(w);
+    p.appendChild(content);
+    p.appendChild(foot);
+    doc.appendChild(p);
+  }
+
+  function fits() {
+    return content.scrollHeight <= content.clientHeight + 1;
+  }
+
+  function paginate() {
+    newPage();
+    var blocks = [].slice.call(flow.children);
+    for (var i = 0; i < blocks.length; i++) {
+      var b = blocks[i];
+      if (content.children.length > 0 && b.classList.contains('newpage')) { newPage(); }
+      content.appendChild(b);
+      if (!fits() && content.children.length > 1) {
+        content.removeChild(b);
+        newPage();
+        content.appendChild(b);
+      }
+      if (b.classList.contains('keepnext') && blocks[i + 1]) {
+        var nb = blocks[i + 1];
+        content.appendChild(nb);
+        if (!fits() && content.children.length > 1) {
+          content.removeChild(nb);
+          content.removeChild(b);
+          newPage();
+          content.appendChild(b);
+          content.appendChild(nb);
+          if (!fits() && content.children.length > 2) {
+            content.removeChild(nb);
+            newPage();
+          }
+          i++;
+        } else {
+          i++;
+        }
+      }
+    }
+    flow.parentNode.removeChild(flow);
+    if (doc.firstChild) { doc.firstChild.className += ' page-cover'; }
+    var tag = document.createElement('div');
+    tag.id = 'pagemark';
+    tag.style.display = 'none';
+    tag.textContent = 'PAGES=' + pn;
+    document.body.appendChild(tag);
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { setTimeout(paginate, 60); });
+  } else {
+    setTimeout(paginate, 300);
+  }
+})();
+</script>
+
+<script id="fit-to-screen">
+(function(){
+  var W = 794;
+  function fit(){
+    var doc = document.getElementById('doc');
+    if (!doc) { return; }
+    var vw = document.documentElement.clientWidth || window.innerWidth || W;
+    var s = vw / W;
+    if (s >= 0.995) {
+      doc.style.position=''; doc.style.top=''; doc.style.left=''; doc.style.width='';
+      doc.style.transform=''; doc.style.transformOrigin='';
+      document.body.style.height=''; document.body.style.position='';
+      document.documentElement.style.overflowX=''; document.body.style.overflowX='';
+      return;
+    }
+    document.body.style.position = 'relative';
+    document.body.style.height = '0';
+    doc.style.position = 'absolute';
+    doc.style.top = '0';
+    doc.style.left = '0';
+    doc.style.width = W + 'px';
+    doc.style.transformOrigin = 'top left';
+    doc.style.transform = 'scale(' + s + ')';
+    var h = doc.scrollHeight || doc.offsetHeight || 0;
+    document.body.style.height = Math.ceil(h * s) + 'px';
+    document.documentElement.style.overflowX = 'hidden';
+    document.body.style.overflowX = 'hidden';
+  }
+  function later(){ setTimeout(fit,50); setTimeout(fit,300); setTimeout(fit,900); setTimeout(fit,2000); }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', later); } else { later(); }
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', function(){ setTimeout(fit,250); });
+  try { new ResizeObserver(fit).observe(document.documentElement); } catch(e){}
+})();
+</script>
+</body></html>
