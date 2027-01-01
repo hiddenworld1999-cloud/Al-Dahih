@@ -429,19 +429,22 @@
         .quick-comments-jump-btn:active { transform: scale(0.94); }
 
         .quick-comment-bar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
             display: flex;
             align-items: center;
             gap: 6px;
-            background: var(--light-grey);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 7px 8px;
-            margin-bottom: 16px;
+            background: var(--card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 16px 12px;
+            margin: -20px -20px 16px -20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
         }
         .quick-comment-input {
             flex: 1;
             min-width: 0;
-            background: var(--card);
+            background: var(--light-grey);
             border: 1px solid var(--border-color);
             border-radius: 12px;
             padding: 7px 10px;
@@ -467,7 +470,7 @@
         }
         .quick-comment-send:active { transform: scale(0.92); }
         .quick-like-btn {
-            background: var(--card);
+            background: var(--light-grey);
             color: var(--grey);
             border: 1px solid var(--border-color);
             border-radius: 12px;
@@ -496,6 +499,7 @@
             margin-top: 25px;
             padding-top: 20px;
             border-top: 2px dashed var(--border-color);
+            scroll-margin-top: 75px;
         }
         .comments-header-row {
             display: flex;
