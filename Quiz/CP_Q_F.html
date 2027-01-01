@@ -275,6 +275,7 @@ pre.code{
   
   .ovl{display:none !important}
   @page{size:A4; margin:0}
+.page{width:209.6mm !important; height:296.4mm !important; overflow:hidden !important; margin:0 !important}
 }
 
 .endblk{margin-top:6mm}
@@ -334,6 +335,15 @@ pre.code{
   @media print {
     #watermarkGrid, #antiScreenshotShield { display: none !important; }
   }
+</style>
+<style>
+.adata{display:block !important}
+.content{bottom:26mm !important}
+.adata{margin-top:1mm; padding-top:0; padding-bottom:1.4mm; border-top:none; border-bottom:.3mm dashed #C7CEC7; margin-bottom:2.2mm}
+.adata .a-exp{margin:0; color:#1B4FD8; font-size:11.4pt; line-height:1.55}
+.adata .a-val{color:#0F7A3D; font-weight:700}
+.abtn{display:none !important}
+.blk{break-inside:avoid !important; page-break-inside:avoid !important}
 </style>
 </head>
 <body>
@@ -486,7 +496,7 @@ greet(<span class="tk-s">"Ali"</span>, greeting=<span class="tk-s">"Welcome"</sp
     <span class="tk-k">if</span> score &gt;= <span class="tk-n">90</span>: <span class="tk-k">return</span> <span class="tk-s">"A"</span>
     <span class="tk-k">if</span> score &gt;= <span class="tk-n">75</span>: <span class="tk-k">return</span> <span class="tk-s">"B"</span>
     <span class="tk-k">if</span> score &gt;= <span class="tk-n">60</span>: <span class="tk-k">return</span> <span class="tk-s">"C"</span>
-    <span class="tk-k">return</span> <span class="tk-s">"F"</span></pre></div><p class="a-exp">بنستقبل الدرجة في score، وبنشوفها بالترتيب من الأعلى للأقل: لو 90 أو أكتر نرجع A ونخرج من الدالة. لو لأ نشوف 75 أو أكتر نرجع B، وبعدها 60 أو أكتر نرجع C، وأي حاجة أقل من 60 ترجع F. مع 82: شرط الـ 90 غلط، وشرط الـ 75 صح فنرجع B. مهم جدًا: الترتيب من الأعلى للأقل، لأن لو بدأنا بـ 60 الأول أي درجة فوق 60 كانت هتاخد C غلط.</p></div></div><div class="blk"><div class="q q-prog"><p class="stem"><span class="qn">2.</span> اكتب دالة باسم <span class="mono">count_even</span> تستقبل قائمة أعداد وتُرجع عدد الأعداد الزوجية فيها، ثم استدعِ الدالة على القائمة <span class="mono">nums</span> التالية واطبع النتيجة:<button class="abtn" type="button" data-a="a-prog-1" aria-label="اعرض الإجابة والشرح" title="الإجابة والشرح"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.6 12S5.6 5.4 12 5.4 22.4 12 22.4 12 S18.4 18.6 12 18.6 1.6 12 1.6 12z"></path><circle cx="12" cy="12" r="3.1"></circle></svg></button></p></div><div class="adata" id="a-prog-1" hidden=""><p class="a-line"><span class="a-tag">الناتج</span> <span class="a-val" dir="auto">3</span></p><p class="a-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">count_even</span>(nums):
+    <span class="tk-k">return</span> <span class="tk-s">"F"</span></pre></div><p class="a-exp">بنستقبل الدرجة في score، وبنشوفها بالترتيب من الأعلى للأقل: لو 90 أو أكتر نرجع A ونخرج من الدالة. لو لأ نشوف 75 أو أكتر نرجع B، وبعدها 60 أو أكتر نرجع C، وأي حاجة أقل من 60 ترجع F. مع 82: شرط الـ 90 غلط، وشرط الـ 75 صح فنرجع B. مهم جدًا: الترتيب من الأعلى للأقل، لأن لو بدأنا بـ 60 الأول أي درجة فوق 60 كانت هتاخد C غلط.</p></div></div><div class="blk"><div class="q q-prog"><p class="stem"><span class="qn">2.</span> اكتب دالة باسم <span class="mono">count_even</span> تستقبل قائمة أعداد وتُرجع عدد الأعداد الزوجية فيها، ثم استدعِ الدالة على القائمة <span class="mono">nums</span> التالية واطبع النتيجة:<button class="abtn" type="button" data-a="a-prog-1" aria-label="اعرض الإجابة والشرح" title="الإجابة والشرح"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.6 12S5.6 5.4 12 5.4 22.4 12 22.4 12 S18.4 18.6 12 18.6 1.6 12 1.6 12z"></path><circle cx="12" cy="12" r="3.1"></circle></svg></button></p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code">nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="tk-n">8</span>, <span class="tk-n">11</span>, <span class="tk-n">10</span>]</pre></div></div><div class="adata" id="a-prog-1" hidden=""><p class="a-line"><span class="a-tag">الناتج</span> <span class="a-val" dir="auto">3</span></p><p class="a-lab">الحل:</p><div class="term"><div class="bar"><i></i><i></i><i></i><em>python</em></div><pre class="code"><span class="tk-k">def</span> <span class="tk-f">count_even</span>(nums):
     count = <span class="tk-n">0</span>
     <span class="tk-k">for</span> n <span class="tk-k">in</span> nums:
         <span class="tk-k">if</span> n % <span class="tk-n">2</span> == <span class="tk-n">0</span>:
@@ -633,6 +643,10 @@ nums = [<span class="tk-n">6</span>, <span class="tk-n">15</span>, <span class="
     if (e.key === 'Escape' || e.keyCode === 27) { closeModal(); }
   });
 
+  /* keep each question with its explanation */
+  [].slice.call(document.querySelectorAll('.adata')).forEach(function(d){
+    var p = d.previousElementSibling; if (p) { p.classList.add('keepnext'); }
+  });
   /* ---- pagination: runs once, on the un-paginated source file ---- */
   var flow = document.getElementById('flow');
   if (!flow) { return; }
