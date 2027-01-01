@@ -428,6 +428,69 @@
         }
         .quick-comments-jump-btn:active { transform: scale(0.94); }
 
+        .quick-comment-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--light-grey);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 7px 8px;
+            margin-bottom: 16px;
+        }
+        .quick-comment-input {
+            flex: 1;
+            min-width: 0;
+            background: var(--card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 7px 10px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.84rem;
+            outline: none;
+        }
+        .quick-comment-input:focus { border-color: var(--primary); }
+        .quick-comment-send {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .quick-comment-send:active { transform: scale(0.92); }
+        .quick-like-btn {
+            background: var(--card);
+            color: var(--grey);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            height: 34px;
+            padding: 0 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .quick-like-btn:active { transform: scale(0.9); }
+        .quick-like-btn.liked {
+            background: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.35);
+        }
+
         /* ================= قسم التعليقات ================= */
         .comments-section-wrapper {
             margin-top: 25px;
@@ -708,15 +771,28 @@
         </div>
 
         <div class="video-playlist-scroll" id="videoPlaylistScrollArea">
+            <!-- شريط التعليق السريع + زر اللايك جنب زر التعليقات -->
+            <div class="quick-comment-bar">
+                <button class="quick-comments-jump-btn" onclick="scrollToCommentsSection(false)" style="padding: 7px 10px; font-size: 0.78rem; flex-shrink: 0;">
+                    <span class="material-icons" style="font-size:15px;">chat</span>
+                    <span>التعليقات</span>
+                    <span id="topCommentsCountBadge" style="opacity:0.9;">(0)</span>
+                </button>
+                <input type="text" id="quickCommentInput" class="quick-comment-input" placeholder="اكتب تعليقك..." onkeydown="if(event.key==='Enter'){submitVideoComment('quickCommentInput');}">
+                <button class="quick-comment-send" onclick="submitVideoComment('quickCommentInput')" title="إرسال التعليق">
+                    <span class="material-icons" style="font-size:18px;">send</span>
+                </button>
+                <button class="quick-like-btn" id="videoLikeBtn" onclick="toggleVideoLike()" title="إعجاب بالفيديو">
+                    <span class="material-icons" id="videoLikeIcon" style="font-size:18px;">favorite_border</span>
+                    <span id="videoLikeCount">0</span>
+                </button>
+            </div>
+
             <div class="video-section-title">
                 <div style="display:flex; align-items:center; gap:8px;">
                     <span>📚 باقي المحاضرات</span>
                     <span style="font-size:0.8rem; color:var(--grey); font-weight:700;" id="vPlaylistCount"></span>
                 </div>
-                <button class="quick-comments-jump-btn" onclick="scrollToCommentsSection()">
-                    <span class="material-icons" style="font-size:16px;">chat</span>
-                    <span>التعليقات</span>
-                </button>
             </div>
             
             <div id="videoPlaylistContainer"></div>
@@ -1595,26 +1671,112 @@
             }
         }
 
-        function scrollToCommentsSection() {
+        const VIDEO_LIKE_MARKER = '❤️ [إعجاب بالفيديو]';
+
+        function scrollToCommentsSection(focusInput = true) {
             const scrollArea = document.getElementById('videoPlaylistScrollArea');
             const target = document.getElementById('commentsWrapperTarget');
             const inputField = document.getElementById('commentTextInput');
             if (target && scrollArea) {
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                if (inputField) {
+                if (focusInput && inputField) {
                     setTimeout(() => inputField.focus(), 400);
                 }
             }
         }
 
+        function updateVideoLikeUI(allItems) {
+            const likeBtn = document.getElementById('videoLikeBtn');
+            const likeIcon = document.getElementById('videoLikeIcon');
+            const likeCountEl = document.getElementById('videoLikeCount');
+            if (!likeBtn || !likeIcon || !likeCountEl) return;
+
+            const likeLocalKey = `daheeh_liked_vid_${courseId}_${currentVideoLecNum}`;
+            const myCode = (localStorage.getItem('studentCode') || '').trim().toUpperCase();
+            const myName = (localStorage.getItem('studentName') || '').trim();
+            const likedUsers = new Set();
+
+            (allItems || []).forEach((c, idx) => {
+                if ((c.comment || '').trim() === VIDEO_LIKE_MARKER) {
+                    const key = (c.studentCode && c.studentCode.toString().trim())
+                        ? c.studentCode.toString().trim().toUpperCase()
+                        : ((c.studentName || '').trim() || `user_${idx}`);
+                    likedUsers.add(key);
+                }
+            });
+
+            const likedFromSheet = (myCode && likedUsers.has(myCode)) || (myName && likedUsers.has(myName));
+            if (likedFromSheet) {
+                localStorage.setItem(likeLocalKey, 'true');
+            }
+            const isLiked = likedFromSheet || (localStorage.getItem(likeLocalKey) === 'true');
+            const finalCount = isLiked ? Math.max(1, likedUsers.size) : likedUsers.size;
+
+            likeCountEl.innerText = finalCount;
+            if (isLiked) {
+                likeBtn.classList.add('liked');
+                likeIcon.innerText = 'favorite';
+            } else {
+                likeBtn.classList.remove('liked');
+                likeIcon.innerText = 'favorite_border';
+            }
+        }
+
+        function toggleVideoLike() {
+            const likeLocalKey = `daheeh_liked_vid_${courseId}_${currentVideoLecNum}`;
+            if (localStorage.getItem(likeLocalKey) === 'true') {
+                return;
+            }
+
+            const sCode = localStorage.getItem('studentCode') || '';
+            const sName = localStorage.getItem('studentName') || 'طالب دحيح';
+            const sAvatar = localStorage.getItem('daheehUserAvatar') || '';
+            const cacheKey = `daheeh_comments_${courseId}_${currentVideoLecNum}`;
+            const container = document.getElementById('commentsStreamContainer');
+            const badge = document.getElementById('commentsCountBadge');
+
+            localStorage.setItem(likeLocalKey, 'true');
+
+            let currentList = [];
+            try { currentList = JSON.parse(localStorage.getItem(cacheKey)) || []; } catch(e) {}
+            currentList.unshift({
+                studentCode: sCode,
+                studentName: sName,
+                avatar: sAvatar,
+                comment: VIDEO_LIKE_MARKER,
+                timestamp: "الآن"
+            });
+            localStorage.setItem(cacheKey, JSON.stringify(currentList));
+            renderCommentsHTML(currentList, container, badge);
+
+            const url = `${SCRIPT_URL}?action=addComment&code=${encodeURIComponent(sCode)}&studentCode=${encodeURIComponent(sCode)}&studentName=${encodeURIComponent(sName)}&courseId=${encodeURIComponent(courseId)}&lectureNum=${encodeURIComponent(currentVideoLecNum)}&comment=${encodeURIComponent(VIDEO_LIKE_MARKER)}&avatar=${encodeURIComponent(sAvatar)}`;
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        loadLectureComments(courseId, currentVideoLecNum);
+                    }
+                })
+                .catch(() => {
+                    setTimeout(() => loadLectureComments(courseId, currentVideoLecNum), 1500);
+                });
+        }
+
         function renderCommentsHTML(comments, container, badge) {
-            if(badge) badge.innerText = `(${comments.length})`;
-            if (comments.length === 0) {
+            updateVideoLikeUI(comments);
+            const realComments = (comments || []).filter(c => (c.comment || '').trim() !== VIDEO_LIKE_MARKER);
+
+            if(badge) badge.innerText = `(${realComments.length})`;
+            const topBadge = document.getElementById('topCommentsCountBadge');
+            if(topBadge) topBadge.innerText = `(${realComments.length})`;
+
+            if (realComments.length === 0) {
                 container.innerHTML = `<p style="text-align:center; color:var(--grey); font-size:0.85rem; padding:15px 0;">لا توجد تعليقات حتى الآن. كن أول من يطرح سؤاله! 💡</p>`;
                 return;
             }
             let html = '';
-            comments.forEach(c => {
+            realComments.forEach(c => {
                 const avatarUrl = c.avatar || 'logo.png';
                 html += `
                 <div class="comment-card">
@@ -1645,6 +1807,10 @@
                     renderCommentsHTML(parsed, container, badge);
                 } catch(e) {}
             } else {
+                updateVideoLikeUI([]);
+                if(badge) badge.innerText = `(0)`;
+                const topBadge = document.getElementById('topCommentsCountBadge');
+                if(topBadge) topBadge.innerText = `(0)`;
                 container.innerHTML = `<div style="text-align:center; padding:12px; color:var(--grey);"><span class="material-icons" style="animation:pulse 1s infinite; font-size:22px;">autorenew</span><p style="margin-top:4px; font-weight:600; font-size:0.82rem;">جاري جلب التعليقات...</p></div>`;
             }
 
@@ -1663,11 +1829,13 @@
                 });
         }
 
-        function submitVideoComment() {
-            const input = document.getElementById('commentTextInput');
+        function submitVideoComment(inputId = 'commentTextInput') {
+            const input = document.getElementById(inputId);
+            if (!input) return;
             const text = input.value.trim();
             if (!text) return;
 
+            const isQuickBox = (inputId === 'quickCommentInput');
             const sCode = localStorage.getItem('studentCode') || '';
             const sName = localStorage.getItem('studentName') || 'طالب دحيح';
             const sAvatar = localStorage.getItem('daheehUserAvatar') || '';
@@ -1676,6 +1844,7 @@
             const badge = document.getElementById('commentsCountBadge');
 
             input.value = '';
+            if (isQuickBox) input.blur();
 
             let currentList = [];
             try { currentList = JSON.parse(localStorage.getItem(cacheKey)) || []; } catch(e) {}
@@ -1689,6 +1858,10 @@
             currentList.unshift(newCommentObj);
             localStorage.setItem(cacheKey, JSON.stringify(currentList));
             renderCommentsHTML(currentList, container, badge);
+
+            if (isQuickBox) {
+                setTimeout(() => scrollToCommentsSection(false), 120);
+            }
 
             const url = `${SCRIPT_URL}?action=addComment&code=${encodeURIComponent(sCode)}&studentCode=${encodeURIComponent(sCode)}&studentName=${encodeURIComponent(sName)}&courseId=${encodeURIComponent(courseId)}&lectureNum=${encodeURIComponent(currentVideoLecNum)}&comment=${encodeURIComponent(text)}&avatar=${encodeURIComponent(sAvatar)}`;
 
